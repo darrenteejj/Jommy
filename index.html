@@ -186,7 +186,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 .hcard{position:relative;display:block;height:clamp(176px,48vw,210px);border-radius:30px;overflow:hidden;color:#26221f;text-decoration:none;box-shadow:0 10px 26px rgba(70,40,50,.10),0 1px 3px rgba(70,40,50,.08),inset 0 0 0 1px rgba(255,255,255,.7);animation:pickIn .5s both;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
 .hcard:nth-child(2){animation-delay:.07s}.hcard:nth-child(3){animation-delay:.14s}
 .hcard:active{transform:scale(.985)}.hcard:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
-.hcard[data-id=permas]{background:#e4f8c8}.hcard[data-id=ksl]{background:#c2e5fc}.hcard[data-id=pelangi]{background:#fdf6cc}
+.hcard[data-id=permas]{background:#e4f8c8}.hcard[data-id=southkey]{background:#f8d4dc;--wash:rgba(249,214,222,.9)}.hcard[data-id=ksl]{background:#c2e5fc}.hcard[data-id=pelangi]{background:#fdf6cc}
 .hcard .hmap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 .hcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--wash) 0,var(--wash) 36%,transparent 68%)}
 .hcard[data-id=permas]{--wash:rgba(236,250,216,.96)}.hcard[data-id=ksl]{--wash:rgba(214,237,253,.96)}.hcard[data-id=pelangi]{--wash:rgba(254,248,218,.96)}
@@ -273,6 +273,8 @@ const MAPS = {
   pelangi: { id: "pelangi", title: "Taman Pelangi", sub: "Taman Pelangi · 彩虹花园", en: "Taman Pelangi", zh: "彩虹花园", world: "pelangi/world.json", shot: "maps/pelangi.webp", blurb: "Jalan Sri Pelangi cafés, Pelangi Leisure Mall and the Jalan Biru food centre",
     data: () => window.PELANGI },
 };
+// maps that live in their own page (indoor malls): shown on the level select and in the map menu, opened by link
+const EXTRA_MAPS = [{ id: "southkey", title: "Mid Valley Southkey", html: "Mid Valley<br>Southkey", sub: "Mall · G, 1F, 2F", href: "southkey/", count: 19 }];
 const qs = new URLSearchParams(location.search);
 function choose(id) {
   const u = new URLSearchParams(location.search); u.set("map", id);
@@ -285,7 +287,8 @@ function showPicker() {
   const MASCOT = { permas: "home/mascot-permas.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp" };
   $("#maps").innerHTML = Object.values(MAPS).map((m) => { let n = "—"; try { const d = m.data(); if (d && d.restaurants) n = d.restaurants.filter((r) => r.lat != null).length; } catch (e) {}
     return `<a class="hcard" data-id="${m.id}" href="#${m.id}"><img class="hmap" src="home/map-${m.id}.webp" alt="" draggable="false">${MASCOT[m.id] ? `<img class="hmascot" src="${MASCOT[m.id]}" alt="" draggable="false">` : ""}<span class="htext"><h3>${esc(m.title).replace(" &amp; ", " &amp;<br>").replace(/^(Permas|Taman) /, "$1<br>")}</h3><span class="hcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg>${n} local favourites</span><span class="hgo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.2 15.3 10l-4.8 4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>`; }).join("");
-  $("#maps").querySelectorAll(".hcard").forEach((b) => b.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; const sel = getSelection && getSelection().toString(); if (sel) { e.preventDefault(); return; } e.preventDefault(); choose(b.dataset.id); }));
+  $("#maps").insertAdjacentHTML("beforeend", EXTRA_MAPS.map((m) => `<a class="hcard" data-id="${m.id}" data-href="${m.href}" href="${m.href}"><img class="hmap" src="home/map-${m.id}.webp" alt="" draggable="false"><span class="htext"><h3>${m.html}</h3><span class="hcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg>${m.count} local favourites</span><span class="hgo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.2 15.3 10l-4.8 4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>`).join(""));
+  $("#maps").querySelectorAll(".hcard:not([data-href])").forEach((b) => b.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; const sel = getSelection && getSelection().toString(); if (sel) { e.preventDefault(); return; } e.preventDefault(); choose(b.dataset.id); }));
   $("#picker").hidden = false;
 }
 
@@ -2401,6 +2404,7 @@ function initCarousel(current) {
   const paint = () => { bar.dataset.id = cur; $("#mName").textContent = MAPS[cur].title; $("#mCount").textContent = label(count(cur)); const mm = $("#mMascot"); if (!mm.src.endsWith(MASC[cur])) mm.src = MASC[cur]; fitName();
     menu.querySelectorAll(".mitem[data-id]").forEach((b) => { const on = b.dataset.id === cur; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); b.querySelector(".tick").textContent = on ? "✓" : ""; }); };
   menu.innerHTML = ids.map((id) => `<button class="mitem" role="menuitemradio" data-id="${id}"><img src="${MASC[id]}" alt=""><span><b>${esc(MAPS[id].title)}</b><small>${label(count(id))}</small></span><span class="tick"></span></button>`).join("")
+    + EXTRA_MAPS.map((m) => `<a class="mitem" role="menuitem" data-extra="${m.id}" href="${m.href}" style="text-decoration:none"><img src="maps/${m.id}.webp" alt="" style="object-fit:cover"><span><b>${esc(m.title)}</b><small>${m.count} local favourites · ${esc(m.sub)}</small></span><span class="tick"></span></a>`).join("")
     + `<button class="mitem all" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><b>All maps</b></span></button>`;
   function fitName() { const b = $("#mName"); b.style.fontSize = ""; let f = 21; while (f > 15 && b.scrollWidth > b.clientWidth + 1) { f -= 0.5; b.style.fontSize = f + "px"; } }
   addEventListener("resize", fitName, { signal: KEEP.signal }); if (document.fonts) document.fonts.ready.then(fitName);
@@ -2449,6 +2453,7 @@ const SHARE_BASE = "https://claude.ai/artifact/GQdZ1APafGPr2Jv9jeHgqN";
 const hashPick = () => { const h = decodeURIComponent(location.hash.slice(1)); const i = h.indexOf("--"); if (i < 1) return null; const m = h.slice(0, i), r = h.slice(i + 2); return MAPS[m] && r ? { m, r } : null; };
 let PENDING = hashPick();
 const hashMap = () => { const h = decodeURIComponent(location.hash.slice(1)); return MAPS[h] ? h : null; };
+if (location.hash === "#southkey") location.replace("southkey/");
 { const m0 = PENDING ? PENDING.m : hashMap() || qs.get("map"); if (location.hash === "#maps") showPicker(); else if (m0 && MAPS[m0]) choose(m0); else showPicker(); }
 // switching map or going home = set the hash and reload (only a plain #name survives inside claude.ai)
 addEventListener("hashchange", () => { const p = hashPick(), cur = window.__pj && window.__pj.mapId;

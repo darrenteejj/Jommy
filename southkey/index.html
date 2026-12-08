@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jommy · Mid Valley Southkey</title>
+<meta name="apple-mobile-web-app-title" content="Jommy">
+<meta name="description" content="A toy-diorama 3D map of Mid Valley Southkey mall in Johor Bahru: Ground, First and Second floors stacked on one screen, with clay dishes floating over every restaurant, café and dessert shop.">
+<link rel="icon" href="../home/jommy-mark.webp">
+<style>
+/*
+VOICE: a cheerful toy diorama of a mall, warm and calm, food first.
+IDEA: the mall directory board rebuilt as three miniature floors stacked like a dollhouse, clay dishes on paper tickets.
+PICTURE: the live 3D stack fills the screen; UI floats on top like paper cards; a lift panel picks the floor.
+COLOUR and TYPE: ivory #F5EEDF table, warm grey corridors, pastel shop blocks, yellow floor numbers; SF/system sans.
+LAYOUT: header pill and chips on top, lift buttons on the left, round buttons bottom right, sheet card from the bottom.
+*/
+:root{--ivory:#F5EEDF;--card:#FFFAF2;--ink:#2b2118;--muted:#7a6a58;--plum:#8a1350;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--ivory);color:var(--ink);font:15px/1.4 var(--sf);overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f6b98b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{position:fixed;inset:0;touch-action:none}
+#stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%}
+.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}#lmLayer{z-index:3}#pinLayer{z-index:5}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600;z-index:2}
+.top{position:absolute;left:0;right:0;top:0;z-index:30;pointer-events:none}
+.mbar{pointer-events:auto;margin:calc(var(--safe-top) + 8px) 12px 0;height:72px;border-radius:36px;display:flex;align-items:center;padding:0 8px;background:linear-gradient(90deg,#fff 0%,#fff 45%,#f7dfe6 100%);box-shadow:0 6px 18px rgba(40,30,30,.16),inset 0 0 0 1px rgba(255,255,255,.7)}
+.mlogo{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(40,20,30,.10);display:grid;place-items:center}.mlogo img{width:38px;height:38px}
+.msep{flex:none;width:1px;height:40px;background:rgba(60,40,40,.14);margin:0 12px}
+.mtitle{flex:1}.mtitle b{display:block;font:700 20px/1.1 var(--sf);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcount{display:flex;align-items:center;gap:6px;margin-top:5px;font:400 13.5px/1.2 var(--sf);color:#3d3a37;white-space:nowrap}.mcount svg{width:14px;height:14px}
+.chips{display:flex;gap:8px;padding:12px 14px 0;pointer-events:auto;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 15px;border:0;border-radius:99px;background:rgba(255,255,255,.96);box-shadow:0 4px 12px rgba(30,20,30,.16);font:600 14.5px/1 var(--sf);color:#2a2626;cursor:pointer}
+.chip[aria-pressed="true"]{background:#f8dbe8;color:var(--plum)}
+.lift{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:26px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 16px rgba(30,10,20,.16)}
+.lift button{width:42px;height:42px;border-radius:50%;border:0;background:#f4efe6;font:800 15px/1 var(--sf);color:#4a3a2a;cursor:pointer;display:grid;place-items:center}
+.lift button[aria-pressed="true"]{background:#FFD100;color:#4a3300;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.lift button svg{width:20px;height:20px}
+</style>
+<div class="app" id="app">
+  <div id="stage" aria-label="3D map of Mid Valley Southkey, three floors"></div>
+  <div class="loading" id="loading">Building Mid Valley Southkey…</div>
+  <div class="layer" id="lmLayer" aria-hidden="true"></div>
+  <div class="layer" id="pinLayer"></div>
+  <header class="top">
+    <div class="mbar">
+      <a class="mlogo" href="../#maps" aria-label="All Jommy maps"><img src="../home/jommy-mark.webp" alt="Jommy"></a>
+      <span class="msep" aria-hidden="true"></span>
+      <div class="mtitle"><b>Mid Valley Southkey</b><span class="mcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg><span id="count">local favourites</span></span></div>
+    </div>
+    <nav class="chips" id="chips" aria-label="Filter"></nav>
+  </header>
+  <nav class="lift" id="lift" aria-label="Floors">
+    <button data-f="all" aria-pressed="true" aria-label="All floors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></button>
+    <button data-f="2" aria-pressed="false" aria-label="Second floor">2</button>
+    <button data-f="1" aria-pressed="false" aria-label="First floor">1</button>
+    <button data-f="G" aria-pressed="false" aria-label="Ground floor">G</button>
+  </nav>
+</div>
+
+<style>
+.lm{position:absolute;left:0;top:0;background:rgba(255,250,242,.93);color:#3a2a18;font-size:10px;font-weight:650;letter-spacing:.03em;padding:3px 8px;border-radius:6px;border:1px solid rgba(90,60,30,.14);white-space:nowrap;box-shadow:0 1px 4px rgba(73,52,28,.16);transition:opacity .25s}
+.lm.court{width:24px;height:24px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px/1 var(--sf);border:2px solid #fff}
+.lm.ent{background:#FFD100;color:#4a3300;border-color:rgba(0,0,0,.06)}
+.lm.flr{background:none;border:0;box-shadow:none;padding:0;font:800 34px/1 var(--sf);color:#FFC400;-webkit-text-stroke:1.5px #fff;text-shadow:0 2px 6px rgba(90,60,0,.25);letter-spacing:-.02em;pointer-events:auto;cursor:pointer}
+.lm.flr small{display:block;font:700 10px/1.2 var(--sf);color:#9a7a3a;-webkit-text-stroke:0;letter-spacing:.06em;text-transform:uppercase}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;will-change:transform}
+.pin-head{display:flex;flex-direction:column;align-items:center;animation:bob 3.6s ease-in-out infinite}
+.pin-art{width:var(--s);height:var(--s);transition:transform .2s}
+.pin-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(80,52,22,.28)) drop-shadow(0 1px 1px rgba(80,52,22,.2));pointer-events:none}
+.ticket{position:relative;margin-top:-4px;filter:drop-shadow(0 3px 6px rgba(30,20,20,.22))}
+.ticket::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.ticket>span{display:flex;flex-direction:column;align-items:flex-start;padding:5px 10px 6px;background:#fff;border-radius:12px;white-space:nowrap}
+.ticket b{font:700 12px/1.15 var(--sf);color:#1f1d1b;letter-spacing:-.01em}
+.ticket i{font:500 9.5px/1.25 var(--sf);font-style:normal;color:#5a5551}
+.stem{display:flex;flex-direction:column;align-items:center;padding:5px 0 0}
+.stem::before{content:"";width:2px;height:var(--stem,16px);background:linear-gradient(#fff,rgba(255,255,255,.4))}
+.anchor{width:12px;height:12px;border-radius:50%;background:#f5b301;border:2.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pin.is-selected .pin-art{transform:scale(1.18)}.pin.is-selected .pin-head{animation:none}
+.pin.is-selected .anchor{box-shadow:0 0 0 5px rgba(240,120,45,.25),0 1px 3px rgba(0,0,0,.3)}
+.pin.small .ticket{display:none}.pin.small .stem::before{height:6px}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.fabs{position:absolute;right:10px;bottom:calc(var(--safe-bottom) + 30px);z-index:25;display:flex;flex-direction:column;gap:6px;padding:5px;border-radius:24px;background:rgba(120,70,95,.34);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 6px 16px rgba(30,10,20,.18)}
+.fab{width:40px;height:40px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}.fab svg{width:18px;height:18px}
+.attrib{position:absolute;left:8px;bottom:calc(var(--safe-bottom) + 6px);z-index:24;font-size:10px;color:#8b7f6d;background:rgba(251,246,236,.88);padding:2px 6px;border-radius:6px;max-width:62%}
+.sheet{position:absolute;left:8px;right:8px;bottom:calc(var(--safe-bottom) + 8px);z-index:35;max-width:520px;margin:0 auto;background:var(--card);border-radius:26px;box-shadow:0 -4px 30px rgba(73,52,28,.18);padding:10px 16px 16px;animation:rise .24s cubic-bezier(.2,.9,.3,1);max-height:70%;overflow:auto}
+@keyframes rise{from{transform:translateY(30px);opacity:.4}}
+.close{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:#f3eadc;display:grid;place-items:center;cursor:pointer}.close svg{width:16px;height:16px}
+.sheet-main{display:flex;gap:12px;align-items:center;padding-right:36px}
+.thumb{flex:none;width:96px;height:96px}.thumb img{width:100%;height:100%;object-fit:contain}
+.sheet h2{margin:0;font:700 20px/1.15 var(--sf);letter-spacing:-.02em}
+.sheet .dish{margin:3px 0 0;font-weight:650;color:#c95a17}
+.sheet .meta{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.sheet .note{margin:12px 0 0;font-size:14px;color:#4a3c2e}
+.sheet .src{margin:10px 0 0;font-size:12px;color:#8a7764}.sheet .src a{color:inherit}
+.actions{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;height:46px;border-radius:23px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.primary{background:#F0782D;color:#fff}.btn.ghost{background:#f3eadc;color:#3a2a1c}
+</style>
+<div class="fabs" id="fabs">
+  <button class="fab" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="fab" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+  <button class="fab" id="spin" aria-label="Rotate view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+  <button class="fab" id="home" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg></button>
+</div>
+<div class="attrib">Floor plans traced from the mall's directory map (Nov 2026). Food outlets checked against the mall's tenant pages.</div>
+<section class="sheet" id="sheet" hidden aria-live="polite"></section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { MapControls } from "three/addons/controls/MapControls.js";
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gmaps = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q + " Mid Valley Southkey Johor Bahru");
+const T = (slug, id, kind = "EAT") => `https://www.midvalleysouthkey.com/tenant/${slug}/${id}/${kind}`;
+
+/* Food on G, 1F and 2F, from the mall's directory map. Never invent hours or dishes: unknown = null.
+   at = [x, y] in plan units (map px ÷ 10), the shop label's spot on the mall's own map. */
+const FOOD = [
+  // ---- Ground floor
+  { id:"chigui", f:"G", at:[73.6,18.8], name:"Chi-Gui Mala Hot Pot", lot:"G-058", type:"meal", dish:"Mala Hotpot", img:"chigui-mala",
+    hours:"10am – 10pm daily", note:"Sichuan mala hotpot, best known for the rich spicy and herbal chicken broths; the green mala is the milder pick. Near the North Entrance.",
+    src:[["Mall tenant page",T("ChiGuiMalaHotPot","da1dbdb4-5b02-4d4b-8851-a2cca37620cb","SHOP")],["Eatbook","https://eatbook.sg/mid-valley-southkey-jb-food/"]] },
+  { id:"baskin", f:"G", at:[83.8,44.8], name:"Baskin Robbins", lot:"G-059B", type:"sweet", dish:"Ice Cream Scoops", img:"baskin-scoops",
+    hours:"10am – 10pm daily", note:"The ice cream chain with the pink spoons: scoops, sundaes, shakes and ice cream cakes.",
+    src:[["Mall tenant page",T("BaskinRobbins","8b0e22d3-69bb-4042-afff-7bf086888362")]] },
+  { id:"antipodean", f:"G", at:[147.4,27.2], name:"Antipodean", lot:"G-072", type:"meal", dish:"All Day Breakfast", img:"antipodean-breakfast",
+    hours:"8am – 10pm daily", note:"Aussie-style café by the East Entrance with an al fresco area. Known for the all-day breakfast, pancakes and lamb kebabs; coffee is roasted by Merdeka Coffee.",
+    src:[["Eatbook","https://eatbook.sg/mid-valley-southkey-jb-food/"],["SethLui","https://sethlui.com/antipodean-mid-valley-southkey-malaysia/"]] },
+  { id:"cbtl", f:"G", at:[263.2,25.6], name:"The Coffee Bean & Tea Leaf", lot:"G-016", type:"drink", dish:"Original Ice Blended", img:"coffeebean-iceblended",
+    hours:"10am – 10pm daily", note:"Home of The Original Ice Blended drink, plus coffee, teas, bagels and cakes. Spacious seating near the South Court.",
+    src:[["Mall tenant page",T("TheCoffeeBeanTeaLeaf","e6c91981-ef20-4f15-8cff-6ee84db79f77","SHOP")]] },
+  { id:"dipndip", f:"G", at:[274.6,40.0], name:"dipndip", lot:"G-017", type:"sweet", dish:"Fettuccine Crepe", img:"dipndip-crepe",
+    hours:"10am – 10pm daily", note:"Belgian chocolate dessert café. The Fettuccine Crepe is shredded crepe drenched in milk chocolate with vanilla ice cream.",
+    src:[["Mall tenant page",T("dipndip","11141919-2c69-4a59-9af9-4877bd4cf780")],["Eatbook","https://eatbook.sg/mid-valley-southkey-jb-food/"]] },
+  { id:"mamaison", f:"G", at:[289.4,49.6], name:"Tonkatsu by Ma Maison", lot:"G-018", type:"meal", dish:"Tonkatsu Set", img:"mamaison-tonkatsu",
+    hours:"10am – 10pm daily", note:"Nagoya-born tonkatsu specialist: thick, juicy breaded pork cutlets with shredded cabbage, rice and miso soup. Not halal.",
+    src:[["Mall tenant page",T("TonkatsubyMaMaison","60822a85-a220-4480-b6a9-ee0b5bcfd352")]] },
+  { id:"lapisan", f:"G", at:[71.2,68.6], name:"Lapisan Pâtisserie", lot:"G-049", type:"sweet", dish:"Honey Toast", img:"lapisan-honeytoast",
+    hours:"10am – 10pm daily", note:"French-style pâtisserie with Malaysian flavours. Fan favourites include the Honey Toast; the JB outlet added the Pistachio Bowtie Croissant.",
+    src:[["Mall tenant page",T("LapisanPatisserie","e884a5b9-78a9-44fa-80af-1c4691bd4a80")],["RiseMalaysia","https://newswav.com/article/lapisan-pâtisserie-opens-in-johor-bahru-A2506_B8LYHX"]] },
+  { id:"founders", f:"G", at:[58.6,84.4], name:"The Founders Cafe", lot:"G-050", type:"meal", dish:"Bagels & Brunch", img:"founders-bagel",
+    hours:"10am – 10pm daily", note:"The JB café famous for its bagels, with an all-day brunch menu here at the North Entrance.",
+    src:[["Mall tenant page",T("TheFoundersCafe","db429963-645a-4548-a3c7-123eaa0c1ca6")],["Eatbook","https://eatbook.sg/mid-valley-southkey-jb-food/"]] },
+  // ---- First floor
+  { id:"koi", f:"1", at:[86.3,33.7], name:"KOI Thé", lot:"F-044", type:"drink", dish:"Golden Bubble Milk Tea", img:"koi-golden",
+    hours:"10am – 10pm daily", note:"Taiwanese bubble tea; the signature is milk tea with KOI's golden bubbles. Small seating area at the back.",
+    src:[["Mall tenant page",T("KOIThe","53672b6a-7ee5-487b-aeb8-b0a211ed7064")]] },
+  { id:"tgi", f:"1", at:[152,28.4], name:"TGI Fridays", lot:"F-056", type:"meal", dish:"Glazed Ribs", img:"tgi-ribs",
+    hours:"10am – 10pm daily", note:"American diner classics by the East Outdoor Terrace. Regulars come for the grilled ribs.",
+    src:[["Mall tenant page",T("TGIFridays","9573d834-ea4b-4d1a-a0d4-a01a42ebad7c","SHOP")]] },
+  { id:"mk", f:"1", at:[185.3,31.3], name:"Madam Kwan's", lot:"F-001", type:"meal", dish:"Nasi Lemak", img:"madamkwan-nasilemak",
+    hours:null, note:"Malaysian classics. The nasi lemak comes with rendang chicken, hard-boiled egg, shrimp floss and sambal ikan bilis.",
+    src:[["Little Big Red Dot","https://littlebigreddot.com/madam-kwans-mid-valley-southkey-good-malaysian-food-in-a-nice-environment/"]] },
+  { id:"lj", f:"1", at:[262.6,26], name:"Longjing", lot:"F-013 & 013A", type:"meal", dish:"Longjing Roast Chicken", img:"longjing-chicken",
+    hours:null, note:"Hangzhou (Zhejiang) cooking in a West Lake–style room. Signatures include Longjing roast chicken, Dongpo pork belly and the ice cream toast.",
+    src:[["Mall homepage","https://www.midvalleysouthkey.com/"]] },
+  { id:"pd", f:"1", at:[178.6,87.8], name:"Paradise Dynasty", lot:"F-027", type:"meal", dish:"8-Flavour Xiao Long Bao", img:"paradise-xlb",
+    hours:"10am – 10pm daily", note:"Northern and southern Chinese dishes, famous for the eight-flavour xiao long bao. Reopened in May 2026.",
+    src:[["Mall tenant page",T("ParadiseDynastyBeautyInThePot","6a8ec3e9-a2ef-4ee8-bd11-e3abd1776419","SHOP")]] },
+  { id:"bitp", f:"1", at:[194,87.8], name:"Beauty in The Pot", lot:"F-027", type:"meal", dish:"Beauty Hotpot", img:"bitp-hotpot",
+    hours:"10am – 10pm daily", note:"Health-and-beauty hotpot with six homemade broths. Shares the F-027 frontage with Paradise Dynasty.",
+    src:[["Mall tenant page",T("ParadiseDynastyBeautyInThePot","6a8ec3e9-a2ef-4ee8-bd11-e3abd1776419","SHOP")]] },
+  { id:"sobi", f:"1", at:[158.6,89.3], name:"Sobi Botanical Cuisine", lot:"F-028", type:"meal", dish:"Menu to confirm", img:"sobi-cloche",
+    hours:null, note:"Listed on the mall's map, but there's no online listing or menu for it yet, so no dish is shown. Check Google Maps before you go.",
+    src:[["Mall directory map (PDF)","https://www.midvalleysouthkey.com/pdf/shop-mall-map.pdf"]] },
+  // ---- Second floor
+  { id:"vivo", f:"2", at:[69.6,20.6], name:"Vivo American Pizza & Panini", lot:"S-038", type:"meal", dish:"Pizza & Panini", img:"vivo-pizza",
+    hours:null, note:"American-style pizzas and pressed paninis, by the north lifts. The mall's map shows it as \"Vivo Cafe\".",
+    src:[["Mall tenant page",T("VivoAmericanPizzaPanini","43346f75-1022-4d4e-b0f9-bd565870fe78")]] },
+  { id:"chagee", f:"2", at:[85.2,21], name:"CHAGEE", lot:"S-038A", type:"drink", dish:"Jasmine Green Milk Tea", img:"chagee-jasmine",
+    hours:null, note:"Chinese tea-latte chain. Its signature is the Jasmine Green Milk Tea; White Peach Oolong Milk Tea is another favourite. Expect a wait at peak times.",
+    src:[["Wanderlog","https://wanderlog.com/place/details/6263209/chagee--mid-valley-southkey-jb"],["Parkway Parade","https://parkwayparade.com.sg/store-directory/chagee"]] },
+  { id:"jangwon", f:"2", at:[262.2,26], name:"Jang Won Korea BBQ", lot:"S-011 & 011A", type:"meal", dish:"Pork Belly BBQ", img:"jangwon-bbq",
+    hours:"10am – 10pm daily", note:"Korean charcoal barbecue with banchan; the samgyeopsal pork belly is a staple. Not halal.",
+    src:[["Mall tenant page",T("JangWonKoreaBBQ","d3a379d4-8c7d-43d2-be60-a2a5b6f36392")],["foodpanda menu","https://www.foodpanda.my/restaurant/z7oz/jang-won-korea-bbq-charcoal"]] },
+  { id:"taro", f:"2", at:[207.8,78], name:"Taro Yuan", lot:"S-018B", type:"sweet", dish:"Taro Ball Shaved Ice", img:"taroyuan-taroballs",
+    hours:"10am – 10pm daily", note:"Taiwanese taro dessert chain, first in Malaysia. Handmade taro balls with red beans, sago and pearls over brown-sugar shaved ice, plus hot desserts.",
+    src:[["Mall tenant page",T("TaroYuan","3b5e0f50-5f44-4d0e-9398-71ec85a4e71f")]] }
+];
+const ORDER = ["G", "1", "2"], GAP = innerHeight > innerWidth ? 150 : 78, FLOOR_NAME = { G:"Ground floor", 1:"First floor", 2:"Second floor" }, TAG = { G:"G", 1:"1F", 2:"2F" };
+const fy = (f) => ORDER.indexOf(f) * GAP;
+$("#count").textContent = `${FOOD.length} local favourites · 3 floors`;
+
+/* ---------- renderer ---------- */
+const stage = $("#stage");
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#F5EEDF");
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 3000);
+const controls = new MapControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .09; controls.screenSpacePanning = true;
+controls.minDistance = 35; controls.maxDistance = 1700; controls.minPolarAngle = .15; controls.maxPolarAngle = 1.3;
+controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+scene.add(new THREE.HemisphereLight("#fffaf0", "#d9c7aa", 1.6));
+const sun = new THREE.DirectionalLight("#fff3df", 2.0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left:-170, right:170, top:110, bottom:-110, near:10, far:600 });
+sun.shadow.bias = -.0006; sun.shadow.normalBias = .4;
+scene.add(sun, sun.target);
+
+const W = (p) => [p[0] - 150, p[1] - 65];
+const shapeOf = (pts) => new THREE.Shape(pts.map(p => { const [x, z] = W(p); return new THREE.Vector2(x, -z); }));
+const area = (pts) => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
+const norm = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+function inset(pts, d) { const s = area(pts) > 0 ? 1 : -1, n = pts.length, out = [];
+  for (let i = 0; i < n; i++) { const a = pts[(i - 1 + n) % n], b = pts[i], c = pts[(i + 1) % n];
+    const e1 = norm([b[0] - a[0], b[1] - a[1]]), e2 = norm([c[0] - b[0], c[1] - b[1]]);
+    const n1 = [-e1[1] * s, e1[0] * s], n2 = [-e2[1] * s, e2[0] * s], m = norm([n1[0] + n2[0], n1[1] + n2[1]]);
+    const cos = Math.max(.35, m[0] * n1[0] + m[1] * n1[1]); out.push([b[0] + m[0] * d / cos, b[1] + m[1] * d / cos]); }
+  return out; }
+const bbox = (pts) => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return { x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys) }; };
+const PASTEL = ["#F3C9A8","#A9D7C6","#F6E2A8","#BFD4EE","#F2B9B1","#CFE4B6","#E3CDEB","#F7D8BF","#B9DDE0","#F0CFDA"];
+const shade = (hex, f) => { const c = new THREE.Color(hex); c.offsetHSL(0, -.05, -f); return c; };
+const FLOORMATS = { G:[], 1:[], 2:[] }, FLOORMESH = { G:[], 1:[], 2:[] };
+const mat = (f, c, o = {}) => { const m = new THREE.MeshStandardMaterial({ color:c, roughness:.92, ...o }); FLOORMATS[f].push(m); return m; };
+const add = (f, m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; m.userData.cast = cast; FLOORMESH[f].push(m); scene.add(m); return m; };
+
+function roofTex(pts, fill, name, code, food) {
+  const b = bbox(pts), w = b.x1 - b.x0, h = b.y1 - b.y0, k = Math.min(12, 800 / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.max(4, Math.ceil(w * k)); c.height = Math.max(4, Math.ceil(h * k));
+  const g = c.getContext("2d"); g.fillStyle = fill; g.fillRect(0, 0, c.width, c.height);
+  g.save(); g.beginPath(); pts.forEach((p, i) => { const x = (p[0] - b.x0) * k, y = (p[1] - b.y0) * k; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath();
+  g.lineWidth = k * .5; g.strokeStyle = "rgba(255,255,255,.55)"; g.stroke(); g.clip();
+  if (food) { g.fillStyle = "rgba(255,255,255,.22)"; for (let x = -c.height; x < c.width; x += k * 2.4) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + k * 1.2, 0); g.lineTo(x + k * 1.2 + c.height, c.height); g.lineTo(x + c.height, c.height); g.fill(); } }
+  if (name) {
+    const vertical = h > w * 1.45; g.translate(c.width / 2, c.height / 2); if (vertical) g.rotate(-Math.PI / 2);
+    const span = (vertical ? h : w) * k * .86, room = (vertical ? w : h) * k; let fs = Math.min(room * .3, k * 2.6);
+    const font = (s, wgt = 700) => `${wgt} ${s}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;
+    g.font = font(fs); const tw = g.measureText(name).width; if (tw > span) { fs *= span / tw; g.font = font(fs); }
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "rgba(48,34,22,.78)";
+    const showCode = code && fs > k * .9 && room > k * 3.2; g.fillText(name, 0, showCode ? -fs * .3 : 0);
+    if (showCode) { g.font = font(fs * .55, 600); g.fillStyle = "rgba(48,34,22,.5)"; g.fillText(code, 0, fs * .62); }
+  }
+  g.restore(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function fixCapUV(geo, wx0, wz0, w, h) { const uv = geo.attributes.uv, pos = geo.attributes.position, nrm = geo.attributes.normal;
+  for (let i = 0; i < uv.count; i++) { if (Math.abs(nrm.getY(i)) < .9) continue; uv.setXY(i, (pos.getX(i) - wx0) / w, 1 - (pos.getZ(i) - wz0) / h); } uv.needsUpdate = true; }
+function extrude(pts, h, bevel = .18) { const g = new THREE.ExtrudeGeometry(shapeOf(pts), { depth:h, bevelEnabled:true, bevelSize:bevel, bevelThickness:bevel, bevelSegments:1 }); g.rotateX(-Math.PI / 2); return g; }
+const winTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
+  g.fillStyle = "#AFC0CE"; g.fillRect(0, 0, 64, 64); g.fillStyle = "#7f97ab"; for (let y = 6; y < 64; y += 16) for (let x = 4; x < 64; x += 12) g.fillRect(x, y, 8, 9);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(.12, .12); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const ringTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  g.fillStyle = "#F6F1E8"; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill(); g.setLineDash([10, 9]); g.lineWidth = 4; g.strokeStyle = "#b9946a"; g.beginPath(); g.arc(128, 128, 96, 0, 7); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const parkTex = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 128; const g = c.getContext("2d");
+  g.fillStyle = "#B9BCBF"; g.fillRect(0, 0, 512, 128); g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 3; for (let x = 8; x < 512; x += 22) { g.beginPath(); g.moveTo(x, 6); g.lineTo(x, 40); g.moveTo(x, 88); g.lineTo(x, 122); g.stroke(); }
+  g.fillStyle = "#3b3b3d"; g.fillRect(220, 46, 36, 36); g.fillStyle = "#fff"; g.font = "800 30px Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("P", 238, 65);
+  g.fillStyle = "#3b3b3d"; g.font = "700 18px Arial"; g.textAlign = "left"; g.fillText("Upper Level parking", 264, 65);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+
+const LMS = [];
+function lm(f, html, cls, p, y, style) { const e = document.createElement("div"); e.className = "lm " + (cls || ""); if (style) e.style.cssText = style; e.innerHTML = html; $("#lmLayer").appendChild(e);
+  const [x, z] = W(p); const l = { f, el:e, v:new THREE.Vector3(x, fy(f) + y, z), cls }; LMS.push(l); return l; }
+
+const COURTS = { G:[[72.2,57],[169.8,57.4],[263,57.4]], 1:[[77.6,54.6],[169.8,55],[262.2,57.8]], 2:[[77.4,54.6],[169.8,55],[262.2,57.8]] };
+const COURTCOL = ["#3d7a6a", "#F5A000", "#1E6BB8"];
+const ESC = [[[77.6,42.6],.9],[[122.6,61.4],-.6],[[169.8,72.6],-.6],[[217.6,65.6],-.6],[[262.6,42.6],.9]];
+const PLANTS = [[94,46],[140,50],[196,52],[232,55],[246,51],[64,66],[276,62]];
+const ENTR = { G:[["North Entrance",[38,88]],["East Entrance",[169.8,14]],["South Entrance",[300,57.6]]], 1:[["East Outdoor Terrace",[169.8,6]],["West Entrance",[169.5,104.5]]], 2:[] };
+
+function buildFloor(f, F) {
+  const y0 = fy(f), foodSet = new Set(FOOD.filter(r => r.f === f).map(r => r.lot.split(" ")[0]));
+  { const g = new THREE.ExtrudeGeometry(shapeOf(F.floor), { depth:3, bevelEnabled:true, bevelSize:.6, bevelThickness:.6, bevelSegments:2 }); g.rotateX(-Math.PI / 2); g.translate(0, y0 - 3, 0);
+    add(f, new THREE.Mesh(g, [mat(f, "#EEE7DC", { roughness:.85 }), mat(f, "#E3D2B6")]), false); }
+  for (const [i, u] of F.units.entries()) {
+    const kiosk = /^[GFS]K|Kiosk/.test(u.u), food = foodSet.has(u.u), h = u.a ? 7 : kiosk ? 1.8 : food ? 4.6 : 3 + ((i * 37) % 9) / 10;
+    const pts = inset(u.p, kiosk ? .15 : .35), b = bbox(pts), [wx0, wz0] = W([b.x0, b.y0]);
+    const col = u.a ? (u.n === "SOGO" ? "#E6E0D6" : "#D8E6DC") : food ? "#FFC79C" : PASTEL[(i * 7 + f.charCodeAt(0)) % PASTEL.length];
+    const g = extrude(pts, h); fixCapUV(g, wx0, wz0, b.x1 - b.x0, b.y1 - b.y0); g.translate(0, y0, 0);
+    const top = new THREE.MeshStandardMaterial({ map:roofTex(pts, col, u.n, u.u, food), roughness:.9 }); FLOORMATS[f].push(top);
+    add(f, new THREE.Mesh(g, [top, mat(f, shade(col, .1))]));
+  }
+  for (const p of F.greys) {
+    const b = bbox(p), w = b.x1 - b.x0, d = b.y1 - b.y0, park = w > 120, wc = d < 6, hotel = f === "G" && b.x0 < 20;
+    const h = park ? 1.2 : wc ? 2.4 : d > 18 && b.y0 > 70 ? 9 : 6;
+    const g = extrude(inset(p, .3), h, .2); g.translate(0, y0, 0);
+    let top;
+    if (park) { const pb = bbox(p), [wx0, wz0] = W([pb.x0, pb.y0]); const tt = parkTex.clone(); tt.needsUpdate = true; top = new THREE.MeshStandardMaterial({ map:tt, roughness:.9 }); FLOORMATS[f].push(top); const gg = g; gg.translate(0, -y0, 0); fixCapUV(gg, wx0, wz0, w, d); gg.translate(0, y0, 0); }
+    else top = mat(f, wc ? "#C8A47E" : "#D7DADD");
+    const side = wc ? mat(f, "#B38D66") : park ? mat(f, "#9EA2A6") : (() => { const m = new THREE.MeshStandardMaterial({ map:winTex, roughness:.6 }); FLOORMATS[f].push(m); return m; })();
+    add(f, new THREE.Mesh(g, [top, side]));
+    if (hotel) lm(f, "St. Giles Hotel", "", [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2], h + .5);
+  }
+  COURTS[f].forEach(([x, z], i) => { const [wx, wz] = W([x, z]); const m = new THREE.MeshStandardMaterial({ map:ringTex, transparent:true, roughness:.8 }); FLOORMATS[f].push(m);
+    const d = new THREE.Mesh(new THREE.CircleGeometry(6.2, 48), m); d.rotation.x = -Math.PI / 2; d.position.set(wx, y0 + .05, wz); add(f, d, false);
+    lm(f, "NCS"[i], "court", [x, z], .3, `background:${COURTCOL[i]}`); });
+  const escM = mat(f, "#8a6a4c"), railM = mat(f, "#3a2d24");
+  for (const [p, r] of ESC) { const [x, z] = W(p); const s = new THREE.Mesh(new THREE.BoxGeometry(7, .6, 1.8), escM); s.rotation.set(0, r, .32); s.position.set(x, y0 + 1.2, z); add(f, s);
+    for (const off of [-1, 1]) { const rl = new THREE.Mesh(new THREE.BoxGeometry(7.2, .35, .25), railM); rl.rotation.set(0, r, .32); rl.position.set(x + Math.sin(r) * off * .95, y0 + 2, z + Math.cos(r) * off * .95); add(f, rl); } }
+  const leaf = mat(f, "#7DB46C"), pot = mat(f, "#D9A27A");
+  for (const p of PLANTS) { const [x, z] = W(p); const pt = new THREE.Mesh(new THREE.CylinderGeometry(.75, .6, 1, 12), pot); pt.position.set(x, y0 + .5, z); add(f, pt);
+    const b1 = new THREE.Mesh(new THREE.SphereGeometry(1.25, 14, 10), leaf); b1.position.set(x, y0 + 2.1, z); add(f, b1); }
+  for (const [t, p] of ENTR[f]) lm(f, esc(t), "ent", p, 0);
+  const tag = lm(f, `${TAG[f]}<small>${FLOOR_NAME[f]}</small>`, "flr", innerHeight > innerWidth ? [150, 118] : [292, 108], 0); tag.el.addEventListener("click", () => focusFloor(f));
+}
+
+/* ---------- pins ---------- */
+for (const r of FOOD) {
+  const [x, z] = W(r.at); r.v = new THREE.Vector3(x, fy(r.f) + 4.9, z);
+  const el = document.createElement("button"); el.className = "pin"; el.type = "button"; el.setAttribute("aria-label", `${r.name}, ${r.dish}, ${FLOOR_NAME[r.f]}`);
+  el.innerHTML = `<div class="pin-head" style="animation-delay:-${(r.id.length % 7) * .5}s"><div class="pin-art"><img src="dishes/${esc(r.img)}.webp" alt=""></div><div class="ticket"><span><b>${esc(r.dish)}</b><i>${esc(r.name)}</i></span></div></div><div class="stem"><span class="anchor"></span></div>`;
+  el.addEventListener("click", (e) => { e.stopPropagation(); select(r); });
+  $("#pinLayer").appendChild(el); r.el = el;
+}
+
+/* ---------- filters ---------- */
+const FILTERS = [["all", "All food"], ["meal", "Meals"], ["drink", "Drinks"], ["sweet", "Desserts"]];
+let filter = "all", floor = "all", selected = null;
+$("#chips").innerHTML = FILTERS.map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${k === "all"}">${t}</button>`).join("");
+$("#chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.k;
+  for (const c of document.querySelectorAll(".chip")) c.setAttribute("aria-pressed", String(c === b)); });
+const visible = (r) => (filter === "all" || r.type === filter) && (floor === "all" || r.f === floor);
+$("#lift").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; b.dataset.f === "all" ? showAll(true) : focusFloor(b.dataset.f); });
+
+/* ---------- floors: fade the others ---------- */
+let fade = { G:1, 1:1, 2:1 }, fadeTo = { G:1, 1:1, 2:1 };
+function applyFade() {
+  for (const f of ORDER) { const o = fade[f];
+    for (const m of FLOORMATS[f]) { const t = o < .999; m.transparent = t || m.map === ringTex; m.opacity = o; m.depthWrite = o > .5; m.needsUpdate = true; }
+    for (const m of FLOORMESH[f]) { m.visible = o > .02; m.castShadow = m.userData.cast && o > .9 && (floor !== "all" || f === "G"); } }
+}
+function setFloorUI() { for (const b of document.querySelectorAll("#lift button")) b.setAttribute("aria-pressed", String(b.dataset.f === floor)); }
+function focusFloor(f, keepSheet) {
+  floor = f; setFloorUI(); for (const g of ORDER) fadeTo[g] = g === f ? 1 : .1;
+  if (!keepSheet) close();
+  sun.position.set(-90, fy(f) + 160, 110); sun.target.position.set(0, fy(f), 0);
+  const portrait = innerHeight > innerWidth, wantW = portrait ? 135 : 300;
+  flyTo(new THREE.Vector3(portrait ? 8 : 0, fy(f), portrait ? 6 : 4), distFor(wantW), .82);
+}
+function showAll(animate) {
+  floor = "all"; setFloorUI(); for (const g of ORDER) fadeTo[g] = 1; close();
+  sun.position.set(-60, 360, 80); sun.target.position.set(0, 0, 0);
+  const portrait = innerHeight > innerWidth;
+  flyTo(new THREE.Vector3(portrait ? 6 : 0, GAP + (portrait ? 0 : 6), portrait ? 8 : 0), distFor(portrait ? 285 : 330) * 1.05, portrait ? .92 : 1.02, !animate);
+}
+function distFor(wantW) { const hfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect); return Math.min(controls.maxDistance, (wantW / 2) / Math.tan(hfov / 2) * 1.05); }
+
+/* ---------- sheet ---------- */
+const sheet = $("#sheet");
+function select(r) {
+  if (floor !== r.f) focusFloor(r.f, true);
+  selected = r; for (const g of FOOD) g.el.classList.toggle("is-selected", g === r);
+  sheet.innerHTML = `<button class="close" id="closeSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="sheet-main"><div class="thumb"><img src="dishes/${esc(r.img)}.webp" alt=""></div><div>
+  <h2>${esc(r.name)}</h2><p class="dish">${esc(r.dish)}</p>
+  <p class="meta">${FLOOR_NAME[r.f]} · ${esc(r.lot)}<br>${r.hours ? esc(r.hours) : "Hours not confirmed online"}</p></div></div>
+  <p class="note">${esc(r.note)}</p>
+  <div class="actions"><a class="btn primary" href="${esc(gmaps(r.name))}" target="_blank" rel="noopener">Google Maps</a><button class="btn ghost" id="flyTo">Show on map</button></div>
+  <p class="src">Sources: ${r.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`;
+  sheet.hidden = false; $("#closeSheet").onclick = close; $("#flyTo").onclick = () => flyTo(new THREE.Vector3(r.v.x, fy(r.f), r.v.z + 8), 70, .82);
+  flyTo(new THREE.Vector3(r.v.x, fy(r.f), r.v.z + (innerWidth < 700 ? 10 : 0)), 110, .82);
+}
+function close() { sheet.hidden = true; selected = null; for (const g of FOOD) g.el.classList.remove("is-selected"); }
+
+/* ---------- camera moves ---------- */
+let fly = null;
+function flyTo(tgt, dist, tilt, now) {
+  const az = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z) || 0;
+  const dir = new THREE.Vector3(Math.sin(az) * Math.sin(tilt), Math.cos(tilt), Math.cos(az) * Math.sin(tilt));
+  const pos = tgt.clone().add(dir.multiplyScalar(dist));
+  if (now) { camera.position.copy(pos); controls.target.copy(tgt); fly = null; return; }
+  fly = { t:0, fromT:controls.target.clone(), toT:tgt, fromP:camera.position.clone(), toP:pos };
+}
+function zoom(k) { const d = camera.position.clone().sub(controls.target); d.setLength(THREE.MathUtils.clamp(d.length() * k, controls.minDistance, controls.maxDistance)); fly = { t:0, fromT:controls.target.clone(), toT:controls.target.clone(), fromP:camera.position.clone(), toP:controls.target.clone().add(d) }; }
+function spin() { const d = camera.position.clone().sub(controls.target); d.applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4); fly = { t:0, fromT:controls.target.clone(), toT:controls.target.clone(), fromP:camera.position.clone(), toP:controls.target.clone().add(d) }; }
+$("#zin").onclick = () => zoom(.7); $("#zout").onclick = () => zoom(1.4); $("#spin").onclick = spin; $("#home").onclick = () => floor === "all" ? showAll(true) : focusFloor(floor);
+renderer.domElement.addEventListener("pointerdown", () => { fly = null; });
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+
+/* ---------- loop ---------- */
+const v = new THREE.Vector3(), ease = (t) => 1 - Math.pow(1 - t, 3);
+function place(el, vec, w, h, extra = "") { v.copy(vec).project(camera); if (v.z > 1 || v.z < -1) { el.style.visibility = "hidden"; return null; }
+  el.style.visibility = ""; const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)${extra}`; return [x, y]; }
+function frame() {
+  if (fly) { fly.t = Math.min(1, fly.t + .045); const e = ease(fly.t); controls.target.lerpVectors(fly.fromT, fly.toT, e); camera.position.lerpVectors(fly.fromP, fly.toP, e); if (fly.t >= 1) fly = null; }
+  let moved = false; for (const f of ORDER) { const d = fadeTo[f] - fade[f]; if (Math.abs(d) > .002) { fade[f] += d * .18; moved = true; } else if (fade[f] !== fadeTo[f]) { fade[f] = fadeTo[f]; moved = true; } }
+  if (moved) applyFade();
+  controls.update(); renderer.render(scene, camera);
+  const w = stage.clientWidth, h = stage.clientHeight, dist = camera.position.distanceTo(controls.target);
+  const t = THREE.MathUtils.clamp((dist - 60) / 380, 0, 1), s = Math.round(THREE.MathUtils.lerp(78, floor === "all" && w < 600 ? 32 : 40, t));
+  for (const r of FOOD) {
+    const show = visible(r); r.el.hidden = !show; if (!show) continue;
+    r.el.style.setProperty("--s", s + "px"); r.el.style.setProperty("--stem", Math.round(THREE.MathUtils.lerp(22, 8, t)) + "px");
+    r.el.classList.toggle("small", (dist > 520 || floor === "all") && r !== selected);
+    const p = place(r.el, r.v, w, h, " translateY(7px)"); if (p) r.el.style.zIndex = Math.round(p[1]);
+  }
+  for (const l of LMS) { const on = floor === "all" ? l.cls === "flr" : l.f === floor; l.el.style.opacity = on ? 1 : 0; if (on) place(l.el, l.v, w, h, l.cls === "court" ? " translateY(50%)" : l.cls === "flr" ? " translate(-40%,10%)" : ""); }
+  requestAnimationFrame(frame);
+}
+
+(async () => {
+  try {
+    const F = await (await fetch("floors.json")).json();
+    for (const f of ORDER) buildFloor(f, F[f]);
+    applyFade();
+    const want = (location.hash || "").slice(1).toUpperCase();
+    showAll(false); if (["G", "1", "2"].includes(want)) focusFloor(want);
+    $("#loading").remove(); frame();
+  } catch (e) { console.error(e); $("#loading").textContent = "The mall couldn't load: " + e.message; }
+})();
+}
+</script>
+</body>
+</html>
