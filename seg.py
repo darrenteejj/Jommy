@@ -21,6 +21,17 @@ for key,(y0,y1,fid) in bands.items():
     im=np.frombuffer(pix.samples,np.uint8).reshape(pix.height,pix.width,pix.n)[:,:,:3].astype(int)
     dist=np.min(np.stack([np.abs(im-c).sum(2) for c in PAL]),0)
     shop=dist<45
+    cut=np.zeros(shop.shape,np.uint8)
+    for d in D:
+        r=d['rect']
+        if r.y0>=y0-8 and r.y1<=y1+8 and d.get('color') is not None and tuple(round(v,2) for v in d['color'])==(1.0,1.0,1.0) and (d.get('width') or 0)<1:
+            for it in d['items']:
+                if it[0] in ('l','c'):
+                    a_=it[1]; b_=it[-1]
+                    cv2.line(cut,(int(a_.x*Z),int((a_.y-clip.y0)*Z)),(int(b_.x*Z),int((b_.y-clip.y0)*Z)),1,max(2,int(round(0.9*Z))))
+                elif it[0]=='re':
+                    q=it[1]; cv2.rectangle(cut,(int(q.x0*Z),int((q.y0-clip.y0)*Z)),(int(q.x1*Z),int((q.y1-clip.y0)*Z)),1,max(2,int(round(0.9*Z))))
+    shop&=cut==0
     filled=ndi.binary_fill_holes(shop)
     lab,n=ndi.label(filled)
     names=floor_items(fid); res=[]
