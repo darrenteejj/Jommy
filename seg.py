@@ -24,7 +24,7 @@ for key,(y0,y1,fid) in bands.items():
     cut=np.zeros(shop.shape,np.uint8)
     for d in D:
         r=d['rect']
-        if r.y0>=y0-8 and r.y1<=y1+8 and d.get('color') is not None and tuple(round(v,2) for v in d['color'])==(1.0,1.0,1.0) and (d.get('width') or 0)<1:
+        if r.y0>=y0-8 and r.y1<=y1+8 and d.get('color') is not None and tuple(round(v,2) for v in d['color'])==(1.0,1.0,1.0) and (d.get('width') or 0)<=2:
             for it in d['items']:
                 if it[0] in ('l','c'):
                     a_=it[1]; b_=it[-1]
