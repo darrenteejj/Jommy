@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 /* header */
 .top{position:absolute;left:0;right:0;top:0;z-index:30;pointer-events:none;--plum:#8a1350;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;font-family:var(--sf)}
 .mbar{pointer-events:auto;position:relative;margin:calc(var(--safe-top) + 8px) 12px 0;height:76px;border-radius:38px;display:flex;align-items:center;gap:0;padding:0 8px;background:linear-gradient(90deg,#fff 0%,#fff 42%,var(--tint,#E3E8D5) 100%);box-shadow:0 6px 18px rgba(40,30,30,.16),inset 0 0 0 1px rgba(255,255,255,.7)}
-.mbar[data-id=ksl]{--tint:#d4e8f7}.mbar[data-id=pelangi]{--tint:#f8f0cf}
+.mbar[data-id=ksl]{--tint:#d4e8f7}.mbar[data-id=pelangi]{--tint:#f8f0cf}.mbar[data-id=molek]{--tint:#ece2f8}
 .mlogo{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(40,20,30,.10);display:grid;place-items:center;padding:0;cursor:pointer}.mlogo img{width:40px;height:40px}
 .msep{flex:none;width:1px;height:42px;background:rgba(60,40,40,.14);margin:0 12px 0 12px}
 .mtitle{flex:1;min-width:0;border:0;background:none;padding:0 108px 0 0;text-align:left;cursor:pointer;color:#1f1d1b;font-family:var(--sf);position:relative;z-index:2}
@@ -46,7 +46,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 .mmenu{pointer-events:auto;position:absolute;left:12px;right:12px;top:calc(var(--safe-top) + 92px);background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 12px 30px rgba(40,20,30,.22);padding:8px;display:flex;flex-direction:column;gap:4px}
 .mmenu[hidden]{display:none}
 .mitem{display:flex;align-items:center;gap:12px;border:0;background:none;padding:8px 10px;border-radius:16px;text-align:left;cursor:pointer;font-family:var(--sf);color:#1f1d1b}
-.mitem:active,.mitem.on{background:var(--tint,#f3eef0)}.mitem[data-id=permas]{--tint:#E3E8D5}.mitem[data-id=ksl]{--tint:#d4e8f7}.mitem[data-id=pelangi]{--tint:#f8f0cf}
+.mitem:active,.mitem.on{background:var(--tint,#f3eef0)}.mitem[data-id=permas]{--tint:#E3E8D5}.mitem[data-id=ksl]{--tint:#d4e8f7}.mitem[data-id=pelangi]{--tint:#f8f0cf}.mitem[data-id=molek]{--tint:#ece2f8}
 .mitem img{width:46px;height:46px;object-fit:contain;border-radius:14px;background:var(--tint,#f3eef0)}
 .mitem b{display:block;font:600 16.5px/1.2 var(--sf);letter-spacing:-.015em}.mitem small{display:block;font:400 13px/1.3 var(--sf);color:#6a6360;margin-top:2px}
 .mitem .tick{margin-left:auto;color:var(--plum);font-weight:700}
@@ -186,10 +186,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 .hcard{position:relative;display:block;height:clamp(176px,48vw,210px);border-radius:30px;overflow:hidden;color:#26221f;text-decoration:none;box-shadow:0 10px 26px rgba(70,40,50,.10),0 1px 3px rgba(70,40,50,.08),inset 0 0 0 1px rgba(255,255,255,.7);animation:pickIn .5s both;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
 .hcard:nth-child(2){animation-delay:.07s}.hcard:nth-child(3){animation-delay:.14s}
 .hcard:active{transform:scale(.985)}.hcard:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
-.hcard[data-id=permas]{background:#e4f8c8}.hcard[data-id=southkey]{background:#f8d4dc;--wash:rgba(249,214,222,.9)}.hcard[data-id=ksl]{background:#c2e5fc}.hcard[data-id=pelangi]{background:#fdf6cc}
+.hcard[data-id=permas]{background:#e4f8c8}.hcard[data-id=southkey]{background:#f8d4dc;--wash:rgba(249,214,222,.9)}.hcard[data-id=ksl]{background:#c2e5fc}.hcard[data-id=pelangi]{background:#fdf6cc}.hcard[data-id=molek]{background:#e6dafa}
 .hcard .hmap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 .hcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--wash) 0,var(--wash) 36%,transparent 68%)}
-.hcard[data-id=permas]{--wash:rgba(236,250,216,.96)}.hcard[data-id=ksl]{--wash:rgba(214,237,253,.96)}.hcard[data-id=pelangi]{--wash:rgba(254,248,218,.96)}
+.hcard[data-id=permas]{--wash:rgba(236,250,216,.96)}.hcard[data-id=ksl]{--wash:rgba(214,237,253,.96)}.hcard[data-id=pelangi]{--wash:rgba(254,248,218,.96)}.hcard[data-id=molek]{--wash:rgba(238,230,252,.96)}
 .hcard .hmascot{position:absolute;z-index:2;width:auto;filter:drop-shadow(0 6px 10px rgba(40,20,20,.20));pointer-events:none}
 .hcard[data-id=permas] .hmascot{right:-4%;bottom:-6%;height:100%}
 .hcard[data-id=ksl] .hmascot{right:-2px;bottom:-2px;height:96%}
@@ -256,6 +256,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 <script src="core.js"></script>
 <script src="ksl/food.js"></script>
 <script src="pelangi/food.js"></script>
+<script src="molek/food.js"></script>
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -272,6 +273,8 @@ const MAPS = {
     data: () => window.KSL },
   pelangi: { id: "pelangi", title: "Taman Pelangi", sub: "Taman Pelangi · 彩虹花园", en: "Taman Pelangi", zh: "彩虹花园", world: "pelangi/world.json", shot: "maps/pelangi.webp", blurb: "Jalan Sri Pelangi cafés, Pelangi Leisure Mall and the Jalan Biru food centre",
     data: () => window.PELANGI },
+  molek: { id: "molek", title: "Taman Molek", sub: "Taman Molek · 百合花园", en: "Taman Molek", zh: "百合花园", world: "molek/world.json", shot: "maps/molek.webp", blurb: "Jalan Molek shophouse rows, kopitiams and late-night supper spots",
+    data: () => window.MOLEK },
 };
 // maps that live in their own page (indoor malls): shown on the level select and in the map menu, opened by link
 const EXTRA_MAPS = [{ id: "southkey", title: "Mid Valley Southkey", html: "Mid Valley<br>Southkey", sub: "Mall · LG to 3M", href: "southkey/index.html", count: 38 }];
@@ -1800,7 +1803,9 @@ async function main(MAP) {
   q.addEventListener("focus", renderSuggest); q.addEventListener("blur", () => setTimeout(() => (sug.hidden = true), 180));
   $("#clearQ").addEventListener("click", () => { q.value = ""; filters.query = ""; $("#clearQ").hidden = true; rebuild(); q.focus(); });
   // ---------- Google Maps ratings, read from each place's Google Maps listing on 2 Dec 2026 ----------
-  const RATINGS = { // id: [stars, review count]
+  const RATINGS = {
+    // Taman Molek (checked 9 Dec 2026)
+    "hijrah": [4.7, 10933, "9 Dec 2026"], "good-family": [4.5, 1594, "9 Dec 2026"], "lao-qing-chao": [4.8, 1027, "9 Dec 2026"], "taison": [4.6, 861, "9 Dec 2026"], "hock-kee-molek": [4.4, 753, "9 Dec 2026"], "kopilicious": [4.2, 724, "9 Dec 2026"], "brew-orchestra": [4.3, 701, "9 Dec 2026"], "hua-tea": [4.6, 619, "9 Dec 2026"], "sarawak-taste": [4.7, 531, "9 Dec 2026"], "my-liberica": [4.4, 483, "9 Dec 2026"], "wen-hua": [4.2, 402, "9 Dec 2026"], "la-belle-vie": [4.7, 394, "9 Dec 2026"], "lemon-tree-molek": [4, 381, "9 Dec 2026"], "k-chelin": [4.6, 361, "9 Dec 2026"], "kemuri": [4.3, 329, "9 Dec 2026"], "menya-hono": [4.6, 328, "9 Dec 2026"], "han-korea": [4.7, 289, "9 Dec 2026"], "thesalts": [4.4, 279, "9 Dec 2026"], "jire": [4.7, 177, "9 Dec 2026"], // id: [stars, review count]
     "br-food-court": [3.9, 849], "sin-soon-li": [4.2, 396], "jiang-feng-bkt": [4.1, 370], "uncle-heng-ribs": [4.8, 87], "wanri-noodle-permas": [4.2, 60],
     "bei-shang-nan-xia": [4.8, 43], "jia-cheng-mhk": [3.6, 25], "atelier-bean": [4.4, 141], "thai-hom": [4.8, 166], "kiang": [3.9, 382], "on-kee": [4.1, 483],
     "shi-wah-bkt": [3.8, 501], "anna-noodle-house": [4.6, 703], "dshanghai-permas": [4.0, 882], "old-street-2": [3.9, 1218], "honbin-seafood": [4.0, 320],
@@ -1971,7 +1976,7 @@ async function main(MAP) {
     const nm = ZH && e.nameZh ? e.nameZh : e.name, gq = encodeURIComponent(`${e.name}`) + `/@${e.lat},${e.lng},19z`;
     sheetEl.innerHTML = `<div class="sheet-grab"></div><button class="close" id="sheetClose" aria-label="Close">${ICON.x}</button>
       <div class="xsheet"><h2>${esc(nm)}${e.rating ? ` <span class="xr">★ ${e.rating[0].toFixed(1)}</span>` : ""}</h2>${e.rating ? `<p class="rating">★ ${e.rating[0].toFixed(1)}/5 · ${e.rating[1].toLocaleString("en")} Google reviews <span>(checked ${e.rating[2]})</span></p>` : ""}<p class="xk">${esc(ZH ? KZ[e.kind] || "" : KIND[e.kind] || "")}${e.cuisine ? " · " + esc(e.cuisine) : ""}</p>
-      <p class="xnote">${e.rating ? (ZH ? "评分低于 4.0，所以只显示为小圆点。" : "Rated below 4.0, so it shows as a dot rather than a food pin.") : (ZH ? "还没有收录招牌菜。名称来自 OpenStreetMap，可能已过时。" : "Not one of our picks yet, so no dish or price here. Name from OpenStreetMap, may be out of date.")}</p>
+      <p class="xnote">${e.rating && e.rating[0] < 4 ? (ZH ? "评分低于 4.0，所以只显示为小圆点。" : "Rated below 4.0, so it shows as a dot rather than a food pin.") : e.rating ? (ZH ? "还没有收录招牌菜：我们只收录有独立食评佐证的招牌菜。" : "Not one of our picks yet: we only add a dish once an independent review backs it up.") : (ZH ? "还没有收录招牌菜。名称来自 OpenStreetMap，可能已过时。" : "Not one of our picks yet, so no dish or price here. Name from OpenStreetMap, may be out of date.")}</p>
       <div class="actions"><a class="btn solid" href="https://www.google.com/maps/search/${gq}" target="_blank" rel="noopener noreferrer">${ICON.pin} ${ZH ? "在 Google 地图查看" : "Check on Google Maps"}</a></div></div>`;
     sheetEl.hidden = false; $("#sheetClose").onclick = closeSheet;
     fabs.classList.add("away");
