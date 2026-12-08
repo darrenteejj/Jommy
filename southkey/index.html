@@ -26,7 +26,7 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3
 <style>
 .app{position:fixed;inset:0;touch-action:none}
 #stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%}
-.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}#lmLayer{z-index:3}#pinLayer{z-index:5}
+.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}#lmLayer{z-index:3}#pinLayer{z-index:5}#flrLayer{z-index:6}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600;z-index:2}
 .top{position:absolute;left:0;right:0;top:0;z-index:30;pointer-events:none}
 .mbar{pointer-events:auto;margin:calc(var(--safe-top) + 8px) 12px 0;height:72px;border-radius:36px;display:flex;align-items:center;padding:0 8px;background:linear-gradient(90deg,#fff 0%,#fff 45%,#f7dfe6 100%);box-shadow:0 6px 18px rgba(40,30,30,.16),inset 0 0 0 1px rgba(255,255,255,.7)}
@@ -59,6 +59,7 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3
   <div id="stage" aria-label="3D map of Mid Valley Southkey, three floors"></div>
   <div class="loading" id="loading">Building Mid Valley Southkey…</div>
   <div class="layer" id="lmLayer" aria-hidden="true"></div>
+  <div class="layer" id="flrLayer"></div>
   <div class="layer" id="pinLayer"></div>
   <header class="top">
     <div class="mbar">
@@ -91,6 +92,9 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3
 <style>
 .lm{position:absolute;left:0;top:0;background:rgba(255,250,242,.93);color:#3a2a18;font-size:10px;font-weight:650;letter-spacing:.03em;padding:3px 8px;border-radius:6px;border:1px solid rgba(90,60,30,.14);white-space:nowrap;box-shadow:0 1px 4px rgba(73,52,28,.16);transition:opacity .25s}
 .lm.court{width:24px;height:24px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px/1 var(--sf);border:2px solid #fff}
+body.allv .lm.flr{font:800 13px/1 var(--sf);color:#7a5500;-webkit-text-stroke:0;text-shadow:none;background:#FFD54A;border:2px solid #fff;border-radius:999px;padding:4px 8px;box-shadow:0 2px 6px rgba(90,60,0,.25);letter-spacing:0}
+body.allv .lm.flr small{display:none}
+body.allv .lm.lmk img{width:34px}body.allv .lm.lmk span{display:none}
 .lm.lmk{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;transform-origin:50% 100%}
 .lm.lmk img{width:58px;height:auto;filter:drop-shadow(0 3px 4px rgba(73,52,28,.28))}
 .lm.lmk span{background:rgba(255,250,242,.95);border-radius:6px;padding:2px 7px;font:750 9.5px/1.2 var(--sf);letter-spacing:.04em;text-transform:uppercase;color:#6a4a2a;box-shadow:0 1px 3px rgba(73,52,28,.16)}
@@ -354,7 +358,7 @@ const parkTex = (() => { const c = document.createElement("canvas"); c.width = 5
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 
 const LMS = [];
-function lm(f, html, cls, p, y, style) { const e = document.createElement("div"); e.className = "lm " + (cls || ""); if (style) e.style.cssText = style; e.innerHTML = html; $("#lmLayer").appendChild(e);
+function lm(f, html, cls, p, y, style) { const e = document.createElement("div"); e.className = "lm " + (cls || ""); if (style) e.style.cssText = style; e.innerHTML = html; $(cls === "flr" ? "#flrLayer" : "#lmLayer").appendChild(e);
   const [x, z] = W(p); const l = { f, el:e, v:new THREE.Vector3(x, fy(f) + y, z), cls }; LMS.push(l); return l; }
 
 const COURTS = { G:[[72.2,57],[169.8,57.4],[263,57.4]], 1:[[77.6,54.6],[169.8,55],[262.2,57.8]], 2:[[77.4,54.6],[169.8,55],[262.2,57.8]], LG:[], 3:[], "3M":[] };
@@ -397,7 +401,7 @@ function buildFloor(f, F) {
   for (const p of PLANTS) { const [x, z] = W(p); const pt = new THREE.Mesh(new THREE.CylinderGeometry(.75, .6, 1, 12), pot); pt.position.set(x, y0 + .5, z); add(f, pt);
     const b1 = new THREE.Mesh(new THREE.SphereGeometry(1.25, 14, 10), leaf); b1.position.set(x, y0 + 2.1, z); add(f, b1); }
   for (const [t, p] of ENTR[f]) lm(f, esc(t), "ent", p, 0);
-  const tag = lm(f, `${TAG[f]}<small>${FLOOR_NAME[f]}</small>`, "flr", innerHeight > innerWidth ? [150, 118] : [292, 108], 0); tag.el.addEventListener("click", () => focusFloor(f));
+  const tag = lm(f, `${TAG[f]}<small>${FLOOR_NAME[f]}</small>`, "flr", innerHeight > innerWidth ? [150, 118] : [292, 108], 0); { const [ax, az] = W([302, 62]); tag.vAll = new THREE.Vector3(ax, fy(f) + 2, az); } tag.el.addEventListener("click", () => focusFloor(f));
 }
 
 /* ---------- pins ---------- */
@@ -425,7 +429,7 @@ function applyFade() {
     for (const m of FLOORMATS[f]) { const t = o < .999; m.transparent = t || m.map === ringTex; m.opacity = o; m.depthWrite = o > .5; m.needsUpdate = true; }
     for (const m of FLOORMESH[f]) { m.visible = o > .02; m.castShadow = m.userData.cast && o > .9 && (floor !== "all" || f === "G"); } }
 }
-function setFloorUI() { for (const b of document.querySelectorAll("#lift button")) b.setAttribute("aria-pressed", String(b.dataset.f === floor)); }
+function setFloorUI() { document.body.classList.toggle("allv", floor === "all"); for (const b of document.querySelectorAll("#lift button")) b.setAttribute("aria-pressed", String(b.dataset.f === floor)); }
 function focusFloor(f, keepSheet) {
   floor = f; setFloorUI(); for (const g of ORDER) fadeTo[g] = g === f ? 1 : .1;
   if (!keepSheet) close();
@@ -484,14 +488,14 @@ function frame() {
   if (moved) applyFade();
   controls.update(); renderer.render(scene, camera);
   const w = stage.clientWidth, h = stage.clientHeight, dist = camera.position.distanceTo(controls.target);
-  const t = THREE.MathUtils.clamp((dist - 60) / 380, 0, 1), s = Math.round(THREE.MathUtils.lerp(78, floor === "all" && w < 600 ? 32 : 40, t));
+  const t = THREE.MathUtils.clamp((dist - 60) / 380, 0, 1), s = Math.round(THREE.MathUtils.lerp(78, floor === "all" && w < 600 ? 27 : 40, t));
   for (const r of FOOD) {
     const show = visible(r); r.el.hidden = !show; if (!show) continue;
     r.el.style.setProperty("--s", s + "px"); r.el.style.setProperty("--stem", Math.round(THREE.MathUtils.lerp(22, 8, t)) + "px");
     r.el.classList.toggle("small", (dist > 520 || floor === "all") && r !== selected);
     const p = place(r.el, r.v, w, h, " translateY(7px)"); if (p) r.el.style.zIndex = Math.round(p[1]);
   }
-  for (const l of LMS) { const on = floor === "all" ? (l.cls === "flr" || l.cls === "lmk") : l.f === floor; l.el.style.opacity = on ? 1 : 0; if (on) place(l.el, l.v, w, h, l.cls === "court" ? " translateY(50%)" : l.cls === "flr" ? " translate(-40%,10%)" : ""); }
+  for (const l of LMS) { const on = floor === "all" ? (l.cls === "flr" || l.cls === "lmk") : l.f === floor; l.el.style.opacity = on ? 1 : 0; if (on) place(l.el, floor === "all" && l.vAll ? l.vAll : l.v, w, h, l.cls === "court" ? " translateY(50%)" : l.cls === "flr" ? (floor === "all" ? " translate(calc(50% + 2px),50%)" : " translate(-40%,10%)") : ""); }
   requestAnimationFrame(frame);
 }
 
