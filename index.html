@@ -274,7 +274,7 @@ const MAPS = {
     data: () => window.PELANGI },
 };
 // maps that live in their own page (indoor malls): shown on the level select and in the map menu, opened by link
-const EXTRA_MAPS = [{ id: "southkey", title: "Mid Valley Southkey", html: "Mid Valley<br>Southkey", sub: "Mall · G, 1F, 2F", href: "southkey/", count: 19 }];
+const EXTRA_MAPS = [{ id: "southkey", title: "Mid Valley Southkey", html: "Mid Valley<br>Southkey", sub: "Mall · G, 1F, 2F", href: "southkey/index.html", count: 19 }];
 const qs = new URLSearchParams(location.search);
 function choose(id) {
   const u = new URLSearchParams(location.search); u.set("map", id);
@@ -2453,7 +2453,7 @@ const SHARE_BASE = "https://claude.ai/artifact/GQdZ1APafGPr2Jv9jeHgqN";
 const hashPick = () => { const h = decodeURIComponent(location.hash.slice(1)); const i = h.indexOf("--"); if (i < 1) return null; const m = h.slice(0, i), r = h.slice(i + 2); return MAPS[m] && r ? { m, r } : null; };
 let PENDING = hashPick();
 const hashMap = () => { const h = decodeURIComponent(location.hash.slice(1)); return MAPS[h] ? h : null; };
-if (location.hash === "#southkey") location.replace("southkey/");
+if (location.hash === "#southkey") location.replace("southkey/index.html");
 { const m0 = PENDING ? PENDING.m : hashMap() || qs.get("map"); if (location.hash === "#maps") showPicker(); else if (m0 && MAPS[m0]) choose(m0); else showPicker(); }
 // switching map or going home = set the hash and reload (only a plain #name survives inside claude.ai)
 addEventListener("hashchange", () => { const p = hashPick(), cur = window.__pj && window.__pj.mapId;
