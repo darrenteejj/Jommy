@@ -127,6 +127,8 @@ body.allv .lm.lmk img{width:34px}body.allv .lm.lmk span{display:none}
 .thumb{flex:none;width:96px;height:96px}.thumb img{width:100%;height:100%;object-fit:contain}
 .sheet h2{margin:0;font:700 20px/1.15 var(--sf);letter-spacing:-.02em}
 .sheet .dish{margin:3px 0 0;font-weight:650;color:#c95a17}
+.sheet .rating{margin:2px 0 0;font-size:13px;font-weight:700;color:#B8741E}.sheet .rating span{font-weight:500;color:var(--muted)}
+.ticket i em{font-style:normal;font-weight:700;color:#B8741E;margin-left:3px}
 .sheet .meta{margin:6px 0 0;color:var(--muted);font-size:13.5px}
 .sheet .note{margin:12px 0 0;font-size:14px;color:#4a3c2e}
 .sheet .src{margin:10px 0 0;font-size:12px;color:#8a7764}.sheet .src a{color:inherit}
@@ -284,6 +286,9 @@ const FOOD = [
     hours:null, note:"Chinese tea brand that popularised cheese-foam fruit teas.",
     src:[["Mall tenant page",T("HEYTEA","37824ac3-17d7-489c-94ad-b3649f7d7a66","SHOP")]] }
 ];
+const RATINGS = { // id: [stars, Google review count] for the exact Southkey outlet, checked 9 Dec 2026
+  chigui:[4.3, 1400], baskin:[3.1, 88], antipodean:[4.6, 1177], cbtl:[4.3, 381], dipndip:[4.1, 304], mamaison:[4.5, 759], lapisan:[3.8, 144], founders:[4.7, 796], koi:[3.9, 289], tgi:[4.4, 2798], mk:[4.6, 2431], lj:[4.4, 310], pd:[4.9, 609], bitp:[4.4, 396], vivo:[4.8, 2967], chagee:[3.3, 978], jangwon:[4.2, 514], taro:[4.3, 319], din:[4.6, 1490], makschee:[3.6, 140], fuiyoh:[4.0, 1425], nandos:[3.7, 307], mengmeng:[3.4, 840], popiah:[4.4, 152], zanmai:[3.6, 695], arashi:[4.8, 1596], palsaik:[4.3, 657], bankara:[4.2, 655], sinmankee:[3.9, 323], namheong:[3.5, 1190], fixbl:[4.2, 913], absthai:[2.9, 158], bbqplaza:[4.7, 1467], dakgalbi:[4.8, 3963], nonggengji:[4.6, 557], sukiya:[1.8, 126], heytea:[4.9, 2083] };
+const RATED = "9 Dec 2026";
 const ORDER = ["LG", "G", "1", "2", "3", "3M"], GAP = innerHeight > innerWidth ? 112 : 62, FLOOR_NAME = { LG:"Lower ground", G:"Ground floor", 1:"First floor", 2:"Second floor", 3:"Third floor", "3M":"Level 3M" }, TAG = { LG:"LG", G:"G", 1:"1F", 2:"2F", 3:"3F", "3M":"3M" };
 const fy = (f) => ORDER.indexOf(f) * GAP;
 $("#count").textContent = `${FOOD.length} local favourites · 6 floors`;
@@ -407,8 +412,8 @@ function buildFloor(f, F) {
 /* ---------- pins ---------- */
 for (const r of FOOD) {
   const [x, z] = W(r.at); r.v = new THREE.Vector3(x, fy(r.f) + 4.9, z);
-  const el = document.createElement("button"); el.className = "pin"; el.type = "button"; el.setAttribute("aria-label", `${r.name}, ${r.dish}, ${FLOOR_NAME[r.f]}`);
-  el.innerHTML = `<div class="pin-head" style="animation-delay:-${(r.id.length % 7) * .5}s"><div class="pin-art"><img src="dishes/${esc(r.img)}.webp" alt=""></div><div class="ticket"><span><b>${esc(r.dish)}</b><i>${esc(r.name)}</i></span></div></div><div class="stem"><span class="anchor"></span></div>`;
+  const el = document.createElement("button"); el.className = "pin"; el.type = "button"; el.setAttribute("aria-label", `${r.name}, ${r.dish}, ${FLOOR_NAME[r.f]}${RATINGS[r.id] ? `, ${RATINGS[r.id][0].toFixed(1)}/5` : ""}`);
+  el.innerHTML = `<div class="pin-head" style="animation-delay:-${(r.id.length % 7) * .5}s"><div class="pin-art"><img src="dishes/${esc(r.img)}.webp" alt=""></div><div class="ticket"><span><b>${esc(r.dish)}</b><i>${esc(r.name)}${RATINGS[r.id] ? ` <em>★ ${RATINGS[r.id][0].toFixed(1)}</em>` : ""}</i></span></div></div><div class="stem"><span class="anchor"></span></div>`;
   el.addEventListener("click", (e) => { e.stopPropagation(); select(r); });
   $("#pinLayer").appendChild(el); r.el = el;
 }
@@ -452,7 +457,7 @@ function select(r) {
   selected = r; for (const g of FOOD) g.el.classList.toggle("is-selected", g === r);
   sheet.innerHTML = `<button class="close" id="closeSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="sheet-main"><div class="thumb"><img src="dishes/${esc(r.img)}.webp" alt=""></div><div>
-  <h2>${esc(r.name)}</h2><p class="dish">${esc(r.dish)}</p>
+  <h2>${esc(r.name)}</h2>${RATINGS[r.id] ? `<p class="rating">★ ${RATINGS[r.id][0].toFixed(1)}/5 · ${RATINGS[r.id][1].toLocaleString("en")} Google reviews <span>(checked ${RATED})</span></p>` : `<p class="rating"><span>No Google Maps listing found for this outlet</span></p>`}<p class="dish">${esc(r.dish)}</p>
   <p class="meta">${FLOOR_NAME[r.f]} · ${esc(r.lot)}<br>${r.hours ? esc(r.hours) : "Hours not confirmed online"}</p></div></div>
   <p class="note">${esc(r.note)}</p>
   <div class="actions"><a class="btn primary" href="${esc(gmaps(r.name))}" target="_blank" rel="noopener">Google Maps</a><button class="btn ghost" id="flyTo">Show on map</button></div>
