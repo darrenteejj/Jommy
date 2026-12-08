@@ -40,9 +40,15 @@ for k in FL:
                 if key in bylot: hit=bylot[key];lot=key;break
             if hit: break
         if hit: stats[0]+=1
-        elif e['n']:
-            m=[t for t in T if t[0]==e['n']]
-            if m: hit=(m[0][0],m[0][1],m[0][2]); lot=(m[0][3] or [None])[0]; stats[1]+=1
+        else:
+            tl=re.sub(r'[^a-z0-9 ]',' ',e['ocr'].lower()); toks=set(tl.split()); bs=0; bn=None
+            for t in T:
+                nl=re.sub(r'[^a-z0-9 ]',' ',t[0].lower()); w=[x for x in nl.split() if len(x)>2] or nl.split()
+                if not w: continue
+                s=sum(1 for x in w if x in toks or (len(x)>4 and x in tl))/len(w)
+                s+=0.3*max((difflib.SequenceMatcher(None,nl.replace(' ',''),z).ratio() for z in tl.split() if len(z)>3),default=0)
+                if s>bs: bs,bn=s,t
+            if bn and bs>=0.75: hit=(bn[0],bn[1],bn[2]); lot=(bn[3] or [None])[0]; stats[1]+=1
         if not hit:
             stats[2]+=1; lot=cand[0] if cand else None
         units.append({'n':hit[0] if hit else '','u':lot or '','f':bool(hit and hit[2]),'h':hit[1] if hit else '','a':round(e['a']),'o':e['ocr'][:40],'p':[[round(x,1),round(y,1)] for x,y in e['p']]})
