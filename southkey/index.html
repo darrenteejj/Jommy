@@ -73,24 +73,27 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3
     <a class="mitem" role="menuitem" href="../index.html#permas" data-id="permas"><img src="../home/mascot-permas.webp" alt=""><span><b>Permas Jaya</b></span><span class="tick"></span></a>
     <a class="mitem" role="menuitem" href="../index.html#ksl" data-id="ksl"><img src="../home/mascot-ksl.webp" alt=""><span><b>KSL &amp; Taman Abad</b></span><span class="tick"></span></a>
     <a class="mitem" role="menuitem" href="../index.html#pelangi" data-id="pelangi"><img src="../home/mascot-pelangi.webp" alt=""><span><b>Taman Pelangi</b></span><span class="tick"></span></a>
-    <a class="mitem on" role="menuitem" href="#" data-id="southkey" aria-current="page"><img src="../home/mascot-southkey.webp" alt=""><span><b>Mid Valley Southkey</b><small>Mall · B1 to L4</small></span><span class="tick">✓</span></a>
+    <a class="mitem on" role="menuitem" href="#" data-id="southkey" aria-current="page"><img src="../home/mascot-southkey.webp" alt=""><span><b>Mid Valley Southkey</b><small>Mall · LG to 3M</small></span><span class="tick">✓</span></a>
     <a class="mitem all" role="menuitem" href="../index.html#maps"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><b>All maps</b></span></a>
   </div>
 
   <nav class="lift" id="lift" aria-label="Floors">
     <button data-f="all" aria-pressed="true" aria-label="All floors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></button>
-    <button data-f="L4" aria-pressed="false" aria-label="Level 4">L4</button>
-    <button data-f="L3" aria-pressed="false" aria-label="Level 3">L3</button>
+    <button data-f="3M" aria-pressed="false" aria-label="Level 3M">3M</button>
+    <button data-f="3" aria-pressed="false" aria-label="Level 3">3</button>
     <button data-f="2" aria-pressed="false" aria-label="Second floor">2</button>
     <button data-f="1" aria-pressed="false" aria-label="First floor">1</button>
     <button data-f="G" aria-pressed="false" aria-label="Ground floor">G</button>
-    <button data-f="B1" aria-pressed="false" aria-label="Basement (LG)">B1</button>
+    <button data-f="LG" aria-pressed="false" aria-label="Lower ground">LG</button>
   </nav>
 </div>
 
 <style>
 .lm{position:absolute;left:0;top:0;background:rgba(255,250,242,.93);color:#3a2a18;font-size:10px;font-weight:650;letter-spacing:.03em;padding:3px 8px;border-radius:6px;border:1px solid rgba(90,60,30,.14);white-space:nowrap;box-shadow:0 1px 4px rgba(73,52,28,.16);transition:opacity .25s}
 .lm.court{width:24px;height:24px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px/1 var(--sf);border:2px solid #fff}
+.lm.lmk{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;transform-origin:50% 100%}
+.lm.lmk img{width:58px;height:auto;filter:drop-shadow(0 3px 4px rgba(73,52,28,.28))}
+.lm.lmk span{background:rgba(255,250,242,.95);border-radius:6px;padding:2px 7px;font:750 9.5px/1.2 var(--sf);letter-spacing:.04em;text-transform:uppercase;color:#6a4a2a;box-shadow:0 1px 3px rgba(73,52,28,.16)}
 .lm.ent{background:#FFD100;color:#4a3300;border-color:rgba(0,0,0,.06)}
 .lm.flr{background:none;border:0;box-shadow:none;padding:0;font:800 34px/1 var(--sf);color:#FFC400;-webkit-text-stroke:1.5px #fff;text-shadow:0 2px 6px rgba(90,60,0,.25);letter-spacing:-.02em;pointer-events:auto;cursor:pointer}
 .lm.flr small{display:block;font:700 10px/1.2 var(--sf);color:#9a7a3a;-webkit-text-stroke:0;letter-spacing:.06em;text-transform:uppercase}
@@ -217,67 +220,67 @@ const FOOD = [
     hours:"10am – 10pm daily", note:"Taiwanese taro dessert chain, first in Malaysia. Handmade taro balls with red beans, sago and pearls over brown-sugar shaved ice, plus hot desserts.",
     src:[["Mall tenant page",T("TaroYuan","3b5e0f50-5f44-4d0e-9398-71ec85a4e71f")]] },
   // ---- Basement (LG) (added 8 Dec 2026 from the mall's directory map and tenant list)
-  { id:"din", f:"B1", at:[215.1, 48.4], name:"Din by Din Tai Fung", lot:"LG-005&006", type:"meal", dish:"Xiao Long Bao", img:"din-xlb",
+  { id:"din", f:"LG", at:[215.1, 48.4], name:"Din by Din Tai Fung", lot:"LG-005&006", type:"meal", dish:"Xiao Long Bao", img:"din-xlb",
     hours:null, note:"Halal sister brand of Din Tai Fung: xiao long bao, dumplings and Shanghainese noodles.",
     src:[["Mall tenant page",T("DinbyDinTaiFung","86ddab2e-f751-48f1-b08e-124123a5141f","SHOP")]] },
-  { id:"makschee", f:"B1", at:[160.6, 69.2], name:"Mak's Chee Authentic Wonton", lot:"LG-030", type:"meal", dish:"Wonton Noodles", img:"makschee-wonton",
+  { id:"makschee", f:"LG", at:[160.6, 69.2], name:"Mak's Chee Authentic Wonton", lot:"LG-030", type:"meal", dish:"Wonton Noodles", img:"makschee-wonton",
     hours:null, note:"Hong Kong wonton noodle house: springy egg noodles with shrimp wontons in clear broth.",
     src:[["Mall tenant page",T("MaksCheeAuthenticWonton","73363aad-fab4-4698-a398-701e7a87bca7","SHOP")]] },
-  { id:"fuiyoh", f:"B1", at:[142.8, 41.4], name:"FUIYOH! It's UNCLE ROGER", lot:"LG-055", type:"meal", dish:"Egg Fried Rice", img:"fuiyoh-friedrice",
+  { id:"fuiyoh", f:"LG", at:[142.8, 41.4], name:"FUIYOH! It's UNCLE ROGER", lot:"LG-055", type:"meal", dish:"Egg Fried Rice", img:"fuiyoh-friedrice",
     hours:null, note:"Uncle Roger's restaurant; egg fried rice is the dish it is built around.",
     src:[["Mall tenant page",T("FUIYOHItsUNCLEROGER","68a6e806-32fd-4571-a994-d41c97ceb09f","SHOP")]] },
-  { id:"nandos", f:"B1", at:[108.1, 36.3], name:"Nando's", lot:"LG-049", type:"meal", dish:"Peri-Peri Chicken", img:"nandos-chicken",
+  { id:"nandos", f:"LG", at:[108.1, 36.3], name:"Nando's", lot:"LG-049", type:"meal", dish:"Peri-Peri Chicken", img:"nandos-chicken",
     hours:null, note:"Flame-grilled peri-peri chicken, from lemon & herb to extra hot.",
     src:[["Mall tenant page",T("Nandos","cb6154c3-d38b-42bd-95e8-88ef637840e3","SHOP")]] },
-  { id:"mengmeng", f:"B1", at:[262.7, 45.8], name:"Meng Meng Roasted Duck", lot:"LG-012 & 013", type:"meal", dish:"Roast Duck Rice", img:"mengmeng-duck",
+  { id:"mengmeng", f:"LG", at:[262.7, 45.8], name:"Meng Meng Roasted Duck", lot:"LG-012 & 013", type:"meal", dish:"Roast Duck Rice", img:"mengmeng-duck",
     hours:null, note:"Cantonese roast duck specialist.",
     src:[["Mall tenant page",T("MengMengRoastedDuck","025852ed-e93a-437c-9b55-084320893f47","SHOP")]] },
-  { id:"popiah", f:"B1", at:[98.9, 54.8], name:"Sisters Crispy Popiah", lot:"LG floor", type:"snack", dish:"Crispy Popiah", img:"sisters-popiah",
+  { id:"popiah", f:"LG", at:[98.9, 54.8], name:"Sisters Crispy Popiah", lot:"LG floor", type:"snack", dish:"Crispy Popiah", img:"sisters-popiah",
     hours:null, note:"Snack kiosk for crispy fried popiah rolls.",
     src:[["Mall tenant page",T("SistersCrispyPopiah","534fe910-33f2-4a0d-9027-238035dad896","SHOP")]] },
   // ---- Level 3 (added 8 Dec 2026 from the mall's directory map and tenant list)
-  { id:"zanmai", f:"L3", at:[84.6, 43.2], name:"Sushi Zanmai", lot:"T-046", type:"meal", dish:"Sushi", img:"zanmai-sushi",
+  { id:"zanmai", f:"3", at:[84.6, 43.2], name:"Sushi Zanmai", lot:"T-046", type:"meal", dish:"Sushi", img:"zanmai-sushi",
     hours:null, note:"Japanese sushi chain: nigiri, sashimi and rolls.",
     src:[["Mall tenant page",T("SushiZanmai","b2a76052-bdcd-4364-9ec4-0f033d1b66a6","SHOP")]] },
-  { id:"arashi", f:"L3", at:[203.2, 70.1], name:"Arashi Shabu-Shabu", lot:"T-022&023", type:"meal", dish:"Shabu-Shabu", img:"arashi-shabu",
+  { id:"arashi", f:"3", at:[203.2, 70.1], name:"Arashi Shabu-Shabu", lot:"T-022&023", type:"meal", dish:"Shabu-Shabu", img:"arashi-shabu",
     hours:null, note:"Japanese shabu-shabu hot pot with thin-sliced meats.",
     src:[["Mall tenant page",T("ArashiShabuShabu","c3c0a686-fdcd-473d-81f6-739a0f89bdae","SHOP")]] },
-  { id:"palsaik", f:"L3", at:[97.9, 40.5], name:"Palsaik Korean BBQ", lot:"T-048 & 049", type:"meal", dish:"8-Colour Pork Belly", img:"palsaik-8colour",
+  { id:"palsaik", f:"3", at:[97.9, 40.5], name:"Palsaik Korean BBQ", lot:"T-048 & 049", type:"meal", dish:"8-Colour Pork Belly", img:"palsaik-8colour",
     hours:null, note:"Korean BBQ known for its eight-flavour pork belly set.",
     src:[["Mall tenant page",T("PalsaikKoreanBBQ","0afbae87-c358-43ec-bfec-6f6fc75e3221","SHOP")]] },
-  { id:"bankara", f:"L3", at:[88.7, 64.1], name:"RA-MEN BANKARA", lot:"T-039", type:"meal", dish:"Tonkotsu Ramen", img:"bankara-ramen",
+  { id:"bankara", f:"3", at:[88.7, 64.1], name:"RA-MEN BANKARA", lot:"T-039", type:"meal", dish:"Tonkotsu Ramen", img:"bankara-ramen",
     hours:null, note:"Tokyo ramen chain with rich pork-bone (tonkotsu) broth.",
     src:[["Mall tenant page",T("RAMENBANKARA","5d9468cc-492c-4055-9d0e-a1dfa89baffb","SHOP")]] },
-  { id:"sinmankee", f:"L3", at:[122.8, 43.2], name:"Sin Man Kee HK Char Chan Teng", lot:"T-052", type:"meal", dish:"Pineapple Bun & Milk Tea", img:"sinmankee-bolo",
+  { id:"sinmankee", f:"3", at:[122.8, 43.2], name:"Sin Man Kee HK Char Chan Teng", lot:"T-052", type:"meal", dish:"Pineapple Bun & Milk Tea", img:"sinmankee-bolo",
     hours:null, note:"Hong Kong-style café: pineapple buns, milk tea and cha chaan teng rice and noodles.",
     src:[["Mall tenant page",T("SinManKeeHKCharChanTeng","73590d9c-7ff7-4132-8e2c-53e6e3a402db","SHOP")]] },
-  { id:"namheong", f:"L3", at:[80.7, 69.5], name:"Nam Heong Ipoh", lot:"T-040", type:"drink", dish:"Ipoh White Coffee & Egg Tarts", img:"namheong-whitecoffee",
+  { id:"namheong", f:"3", at:[80.7, 69.5], name:"Nam Heong Ipoh", lot:"T-040", type:"drink", dish:"Ipoh White Coffee & Egg Tarts", img:"namheong-whitecoffee",
     hours:null, note:"Ipoh kopitiam brand known for white coffee and egg tarts.",
     src:[["Mall tenant page",T("NamHeongIpoh","1fc744d1-21c0-4325-978c-8fbe17302374","SHOP")]] },
-  { id:"fixbl", f:"L3", at:[271.5, 24.4], name:"Fix Banana Leaf", lot:"T-011 & 012", type:"meal", dish:"Banana Leaf Rice", img:"fix-bananaleaf",
+  { id:"fixbl", f:"3", at:[271.5, 24.4], name:"Fix Banana Leaf", lot:"T-011 & 012", type:"meal", dish:"Banana Leaf Rice", img:"fix-bananaleaf",
     hours:null, note:"South Indian banana leaf rice with curries and sides.",
     src:[["Mall tenant page",T("FixBananaLeaf","32a1ee9d-c035-42c6-8052-19eb23ae29b6","SHOP")]] },
-  { id:"absthai", f:"L3", at:[108.9, 75.5], name:"Absolute Thai", lot:"T-035", type:"meal", dish:"Green Curry", img:"absthai-greencurry",
+  { id:"absthai", f:"3", at:[108.9, 75.5], name:"Absolute Thai", lot:"T-035", type:"meal", dish:"Green Curry", img:"absthai-greencurry",
     hours:null, note:"Thai restaurant: curries, tom yum and stir-fries.",
     src:[["Mall tenant page",T("AbsoluteThai","4b347544-7e2b-4ccf-887a-fefa07bf7536","SHOP")]] },
   // ---- Level 4 (added 8 Dec 2026 from the mall's directory map and tenant list)
-  { id:"bbqplaza", f:"L4", at:[98.8, 64.4], name:"Bar.B.Q Plaza", lot:"TM-028", type:"meal", dish:"Tabletop Grill", img:"bbqplaza-grill",
+  { id:"bbqplaza", f:"3M", at:[98.8, 64.4], name:"Bar.B.Q Plaza", lot:"TM-028", type:"meal", dish:"Tabletop Grill", img:"bbqplaza-grill",
     hours:null, note:"Thai-style tabletop grill-and-soup restaurant.",
     src:[["Mall tenant page",T("BarBQPlaza","a4d896ea-d851-4047-9d64-a00eb809dcf5","SHOP")]] },
-  { id:"dakgalbi", f:"L4", at:[78.0, 68.7], name:"Mr Dakgalbi Restaurant", lot:"TM-031", type:"meal", dish:"Cheese Dakgalbi", img:"dakgalbi-cheese",
+  { id:"dakgalbi", f:"3M", at:[78.0, 68.7], name:"Mr Dakgalbi Restaurant", lot:"TM-031", type:"meal", dish:"Cheese Dakgalbi", img:"dakgalbi-cheese",
     hours:null, note:"Korean spicy stir-fried chicken cooked on a big iron pan, often with melted cheese.",
     src:[["Mall tenant page",T("MrDakgalbiRestaurant","da5ec499-2a08-4c16-b8b5-211f1a72b385","SHOP")]] },
-  { id:"nonggengji", f:"L4", at:[180.7, 41.1], name:"Nong Geng Ji Hunan Cuisine", lot:"TM-001 & 002", type:"meal", dish:"Chilli Fried Pork", img:"nonggengji-chillipork",
+  { id:"nonggengji", f:"3M", at:[180.7, 41.1], name:"Nong Geng Ji Hunan Cuisine", lot:"TM-001 & 002", type:"meal", dish:"Chilli Fried Pork", img:"nonggengji-chillipork",
     hours:null, note:"Hunan chain known for chilli-fried pork and other spicy Hunanese dishes.",
     src:[["Mall tenant page",T("NongGengJiHunanCuisine","72e14aca-dea5-4724-bd77-41a49b6582b4","SHOP")]] },
-  { id:"sukiya", f:"L4", at:[134.3, 44.2], name:"Sukiya", lot:"TM-041", type:"meal", dish:"Gyudon", img:"sukiya-gyudon",
+  { id:"sukiya", f:"3M", at:[134.3, 44.2], name:"Sukiya", lot:"TM-041", type:"meal", dish:"Gyudon", img:"sukiya-gyudon",
     hours:null, note:"Japanese beef bowl (gyudon) chain.",
     src:[["Mall tenant page",T("Sukiya","b89b963e-5e9a-4037-a1be-a1b8873284a7","SHOP")]] },
-  { id:"heytea", f:"L4", at:[232.3, 78.1], name:"HEYTEA", lot:"TM-016", type:"drink", dish:"Cheese Foam Fruit Tea", img:"heytea-cheesetea",
+  { id:"heytea", f:"3M", at:[232.3, 78.1], name:"HEYTEA", lot:"TM-016", type:"drink", dish:"Cheese Foam Fruit Tea", img:"heytea-cheesetea",
     hours:null, note:"Chinese tea brand that popularised cheese-foam fruit teas.",
     src:[["Mall tenant page",T("HEYTEA","37824ac3-17d7-489c-94ad-b3649f7d7a66","SHOP")]] }
 ];
-const ORDER = ["B1", "G", "1", "2", "L3", "L4"], GAP = innerHeight > innerWidth ? 112 : 62, FLOOR_NAME = { B1:"Basement (LG)", G:"Ground floor", 1:"First floor", 2:"Second floor", L3:"Level 3", L4:"Level 4" }, TAG = { B1:"B1", G:"G", 1:"1F", 2:"2F", L3:"L3", L4:"L4" };
+const ORDER = ["LG", "G", "1", "2", "3", "3M"], GAP = innerHeight > innerWidth ? 112 : 62, FLOOR_NAME = { LG:"Lower ground", G:"Ground floor", 1:"First floor", 2:"Second floor", 3:"Third floor", "3M":"Level 3M" }, TAG = { LG:"LG", G:"G", 1:"1F", 2:"2F", 3:"3F", "3M":"3M" };
 const fy = (f) => ORDER.indexOf(f) * GAP;
 $("#count").textContent = `${FOOD.length} local favourites · 6 floors`;
 
@@ -313,7 +316,7 @@ function inset(pts, d) { const s = area(pts) > 0 ? 1 : -1, n = pts.length, out =
 const bbox = (pts) => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return { x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys) }; };
 const PASTEL = ["#F3C9A8","#A9D7C6","#F6E2A8","#BFD4EE","#F2B9B1","#CFE4B6","#E3CDEB","#F7D8BF","#B9DDE0","#F0CFDA"];
 const shade = (hex, f) => { const c = new THREE.Color(hex); c.offsetHSL(0, -.05, -f); return c; };
-const FLOORMATS = { B1:[], G:[], 1:[], 2:[], L3:[], L4:[] }, FLOORMESH = { B1:[], G:[], 1:[], 2:[], L3:[], L4:[] };
+const FLOORMATS = { LG:[], G:[], 1:[], 2:[], 3:[], "3M":[] }, FLOORMESH = { LG:[], G:[], 1:[], 2:[], 3:[], "3M":[] };
 const mat = (f, c, o = {}) => { const m = new THREE.MeshStandardMaterial({ color:c, roughness:.92, ...o }); FLOORMATS[f].push(m); return m; };
 const add = (f, m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; m.userData.cast = cast; FLOORMESH[f].push(m); scene.add(m); return m; };
 
@@ -354,23 +357,24 @@ const LMS = [];
 function lm(f, html, cls, p, y, style) { const e = document.createElement("div"); e.className = "lm " + (cls || ""); if (style) e.style.cssText = style; e.innerHTML = html; $("#lmLayer").appendChild(e);
   const [x, z] = W(p); const l = { f, el:e, v:new THREE.Vector3(x, fy(f) + y, z), cls }; LMS.push(l); return l; }
 
-const COURTS = { G:[[72.2,57],[169.8,57.4],[263,57.4]], 1:[[77.6,54.6],[169.8,55],[262.2,57.8]], 2:[[77.4,54.6],[169.8,55],[262.2,57.8]], B1:[], L3:[], L4:[] };
+const COURTS = { G:[[72.2,57],[169.8,57.4],[263,57.4]], 1:[[77.6,54.6],[169.8,55],[262.2,57.8]], 2:[[77.4,54.6],[169.8,55],[262.2,57.8]], LG:[], 3:[], "3M":[] };
 const COURTCOL = ["#3d7a6a", "#F5A000", "#1E6BB8"];
 const ESC = [[[77.6,42.6],.9],[[122.6,61.4],-.6],[[169.8,72.6],-.6],[[217.6,65.6],-.6],[[262.6,42.6],.9]];
 const PLANTS = [[94,46],[140,50],[196,52],[232,55],[246,51],[64,66],[276,62]];
-const ENTR = { G:[["North Entrance",[38,88]],["East Entrance",[169.8,14]],["South Entrance",[300,57.6]]], 1:[["East Outdoor Terrace",[169.8,6]],["West Entrance",[169.5,104.5]]], 2:[], B1:[], L3:[], L4:[] };
+const ENTR = { G:[["North Entrance",[38,88]],["East Entrance",[169.8,14]],["South Entrance",[300,57.6]]], 1:[["East Outdoor Terrace",[169.8,6]],["West Entrance",[169.5,104.5]]], 2:[], LG:[], 3:[], "3M":[] };
 
 function buildFloor(f, F) {
-  const y0 = fy(f), foodSet = new Set(FOOD.filter(r => r.f === f).map(r => r.lot.split(" ")[0]));
+  const y0 = fy(f), foodSet = new Set(FOOD.filter(r => r.f === f).flatMap(r => [r.lot.split(" ")[0], r.name]));
   { const g = new THREE.ExtrudeGeometry(shapeOf(F.floor), { depth:3, bevelEnabled:true, bevelSize:.6, bevelThickness:.6, bevelSegments:2 }); g.rotateX(-Math.PI / 2); g.translate(0, y0 - 3, 0);
     add(f, new THREE.Mesh(g, [mat(f, "#EEE7DC", { roughness:.85 }), mat(f, "#E3D2B6")]), false); }
   for (const [i, u] of F.units.entries()) {
-    const kiosk = /^[GFS]K|Kiosk/.test(u.u), food = foodSet.has(u.u), h = u.a ? 7 : kiosk ? 1.8 : food ? 4.6 : 3 + ((i * 37) % 9) / 10;
+    const kiosk = /^[GFS]K|Kiosk/.test(u.u), food = !u.lm && (foodSet.has(u.u) || foodSet.has(u.n)), h = u.lm ? 8 : u.a ? 7 : kiosk ? 1.8 : food ? 4.6 : 3 + ((i * 37) % 9) / 10;
     const pts = inset(u.p, kiosk ? .15 : .35), b = bbox(pts), [wx0, wz0] = W([b.x0, b.y0]);
-    const col = u.a ? (u.n === "SOGO" ? "#E6E0D6" : "#D8E6DC") : food ? "#FFC79C" : PASTEL[(i * 7 + f.charCodeAt(0)) % PASTEL.length];
+    const col = u.lm === "cinema" ? "#F2C6C2" : u.lm === "exhibition" ? "#CFE3F2" : u.a ? (u.n === "SOGO" ? "#E6E0D6" : "#D8E6DC") : food ? "#FFC79C" : PASTEL[(i * 7 + f.charCodeAt(0)) % PASTEL.length];
     const g = extrude(pts, h); fixCapUV(g, wx0, wz0, b.x1 - b.x0, b.y1 - b.y0); g.translate(0, y0, 0);
     const top = new THREE.MeshStandardMaterial({ map:roofTex(pts, col, u.n, u.u, food), roughness:.9 }); FLOORMATS[f].push(top);
     add(f, new THREE.Mesh(g, [top, mat(f, shade(col, .1))]));
+    if (u.lm) lm(f, `<img src="dishes/landmark-${u.lm}.webp" alt=""><span>${esc(u.lm === "cinema" ? "Cinema" : "Exhibition")}</span>`, "lmk", u.c, h + .6);
   }
   for (const p of F.greys) {
     const b = bbox(p), w = b.x1 - b.x0, d = b.y1 - b.y0, park = w > 120, wc = d < 6, hotel = f === "G" && b.x0 < 20;
@@ -415,7 +419,7 @@ const visible = (r) => (filter === "all" || r.type === filter) && (floor === "al
 $("#lift").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; b.dataset.f === "all" ? showAll(true) : focusFloor(b.dataset.f); });
 
 /* ---------- floors: fade the others ---------- */
-let fade = { B1:1, G:1, 1:1, 2:1, L3:1, L4:1 }, fadeTo = { B1:1, G:1, 1:1, 2:1, L3:1, L4:1 };
+let fade = { LG:1, G:1, 1:1, 2:1, 3:1, "3M":1 }, fadeTo = { LG:1, G:1, 1:1, 2:1, 3:1, "3M":1 };
 function applyFade() {
   for (const f of ORDER) { const o = fade[f];
     for (const m of FLOORMATS[f]) { const t = o < .999; m.transparent = t || m.map === ringTex; m.opacity = o; m.depthWrite = o > .5; m.needsUpdate = true; }
@@ -487,7 +491,7 @@ function frame() {
     r.el.classList.toggle("small", (dist > 520 || floor === "all") && r !== selected);
     const p = place(r.el, r.v, w, h, " translateY(7px)"); if (p) r.el.style.zIndex = Math.round(p[1]);
   }
-  for (const l of LMS) { const on = floor === "all" ? l.cls === "flr" : l.f === floor; l.el.style.opacity = on ? 1 : 0; if (on) place(l.el, l.v, w, h, l.cls === "court" ? " translateY(50%)" : l.cls === "flr" ? " translate(-40%,10%)" : ""); }
+  for (const l of LMS) { const on = floor === "all" ? (l.cls === "flr" || l.cls === "lmk") : l.f === floor; l.el.style.opacity = on ? 1 : 0; if (on) place(l.el, l.v, w, h, l.cls === "court" ? " translateY(50%)" : l.cls === "flr" ? " translate(-40%,10%)" : ""); }
   requestAnimationFrame(frame);
 }
 
