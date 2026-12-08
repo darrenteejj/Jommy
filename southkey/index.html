@@ -30,6 +30,8 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600;z-index:2}
 .top{position:absolute;left:0;right:0;top:0;z-index:30;pointer-events:none}
 .mbar{pointer-events:auto;margin:calc(var(--safe-top) + 8px) 12px 0;height:72px;border-radius:36px;display:flex;align-items:center;padding:0 8px;background:linear-gradient(90deg,#fff 0%,#fff 45%,#f7dfe6 100%);box-shadow:0 6px 18px rgba(40,30,30,.16),inset 0 0 0 1px rgba(255,255,255,.7)}
+.mbar{position:relative}.mtitle{padding-right:70px;min-width:0}.mtitle b{font-size:18.5px!important}
+.mmascot{position:absolute;right:14px;bottom:0;height:90px;width:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(40,20,20,.22));z-index:1}
 .mlogo{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(40,20,30,.10);display:grid;place-items:center}.mlogo img{width:38px;height:38px}
 .msep{flex:none;width:1px;height:40px;background:rgba(60,40,40,.14);margin:0 12px}
 .mtitle{flex:1}.mtitle b{display:block;font:700 20px/1.1 var(--sf);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -51,7 +53,9 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3
     <div class="mbar">
       <a class="mlogo" href="../index.html#maps" aria-label="All Jommy maps"><img src="../home/jommy-mark.webp" alt="Jommy"></a>
       <span class="msep" aria-hidden="true"></span>
-      <div class="mtitle"><b>Mid Valley Southkey</b><span class="mcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg><span id="count">local favourites</span></span></div>
+      <div class="mtitle"><b>Mid Valley Southkey</b><span class="mcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg><span id="count">local favourites</span></span>
+      <img class="mmascot" src="../home/mascot-southkey.webp" alt="" draggable="false">
+    </div>
     </div>
     <nav class="chips" id="chips" aria-label="Filter"></nav>
   </header>
