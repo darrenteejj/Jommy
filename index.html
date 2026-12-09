@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 /* header */
 .top{position:absolute;left:0;right:0;top:0;z-index:30;pointer-events:none;--plum:#8a1350;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;font-family:var(--sf)}
 .mbar{pointer-events:auto;position:relative;margin:calc(var(--safe-top) + 8px) 12px 0;height:76px;border-radius:38px;display:flex;align-items:center;gap:0;padding:0 8px;background:linear-gradient(90deg,#fff 0%,#fff 42%,var(--tint,#E3E8D5) 100%);box-shadow:0 6px 18px rgba(40,30,30,.16),inset 0 0 0 1px rgba(255,255,255,.7)}
-.mbar[data-id=ksl]{--tint:#d4e8f7}.mbar[data-id=pelangi]{--tint:#f8f0cf}.mbar[data-id=molek]{--tint:#ece2f8}
+.mbar[data-id=ksl]{--tint:#d4e8f7}.mbar[data-id=pelangi]{--tint:#f8f0cf}.mbar[data-id=molek]{--tint:#fbe3d6}
 .mlogo{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(40,20,30,.10);display:grid;place-items:center;padding:0;cursor:pointer}.mlogo img{width:40px;height:40px}
 .msep{flex:none;width:1px;height:42px;background:rgba(60,40,40,.14);margin:0 12px 0 12px}
 .mtitle{flex:1;min-width:0;border:0;background:none;padding:0 108px 0 0;text-align:left;cursor:pointer;color:#1f1d1b;font-family:var(--sf);position:relative;z-index:2}
@@ -46,7 +46,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 .mmenu{pointer-events:auto;position:absolute;left:12px;right:12px;top:calc(var(--safe-top) + 92px);background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 12px 30px rgba(40,20,30,.22);padding:8px;display:flex;flex-direction:column;gap:4px}
 .mmenu[hidden]{display:none}
 .mitem{display:flex;align-items:center;gap:12px;border:0;background:none;padding:8px 10px;border-radius:16px;text-align:left;cursor:pointer;font-family:var(--sf);color:#1f1d1b}
-.mitem:active,.mitem.on{background:var(--tint,#f3eef0)}.mitem[data-id=permas]{--tint:#E3E8D5}.mitem[data-id=ksl]{--tint:#d4e8f7}.mitem[data-id=pelangi]{--tint:#f8f0cf}.mitem[data-id=molek]{--tint:#ece2f8}
+.mitem:active,.mitem.on{background:var(--tint,#f3eef0)}.mitem[data-id=permas]{--tint:#E3E8D5}.mitem[data-id=ksl]{--tint:#d4e8f7}.mitem[data-id=pelangi]{--tint:#f8f0cf}.mitem[data-id=molek]{--tint:#fbe3d6}
 .mitem img{width:46px;height:46px;object-fit:contain;border-radius:14px;background:var(--tint,#f3eef0)}
 .mitem b{display:block;font:600 16.5px/1.2 var(--sf);letter-spacing:-.015em}.mitem small{display:block;font:400 13px/1.3 var(--sf);color:#6a6360;margin-top:2px}
 .mitem .tick{margin-left:auto;color:var(--plum);font-weight:700}
@@ -186,14 +186,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 .hcard{position:relative;display:block;height:clamp(176px,48vw,210px);border-radius:30px;overflow:hidden;color:#26221f;text-decoration:none;box-shadow:0 10px 26px rgba(70,40,50,.10),0 1px 3px rgba(70,40,50,.08),inset 0 0 0 1px rgba(255,255,255,.7);animation:pickIn .5s both;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
 .hcard:nth-child(2){animation-delay:.07s}.hcard:nth-child(3){animation-delay:.14s}
 .hcard:active{transform:scale(.985)}.hcard:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
-.hcard[data-id=permas]{background:#e4f8c8}.hcard[data-id=southkey]{background:#f8d4dc;--wash:rgba(249,214,222,.9)}.hcard[data-id=ksl]{background:#c2e5fc}.hcard[data-id=pelangi]{background:#fdf6cc}.hcard[data-id=molek]{background:#e6dafa}
+.hcard[data-id=permas]{background:#e4f8c8}.hcard[data-id=southkey]{background:#f8d4dc;--wash:rgba(249,214,222,.9)}.hcard[data-id=ksl]{background:#c2e5fc}.hcard[data-id=pelangi]{background:#fdf6cc}.hcard[data-id=molek]{background:#fce8db}
 .hcard .hmap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 .hcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--wash) 0,var(--wash) 36%,transparent 68%)}
-.hcard[data-id=permas]{--wash:rgba(236,250,216,.96)}.hcard[data-id=ksl]{--wash:rgba(214,237,253,.96)}.hcard[data-id=pelangi]{--wash:rgba(254,248,218,.96)}.hcard[data-id=molek]{--wash:rgba(238,230,252,.96)}
+.hcard[data-id=permas]{--wash:rgba(236,250,216,.96)}.hcard[data-id=ksl]{--wash:rgba(214,237,253,.96)}.hcard[data-id=pelangi]{--wash:rgba(254,248,218,.96)}.hcard[data-id=molek]{--wash:rgba(253,236,226,.96)}
 .hcard .hmascot{position:absolute;z-index:2;width:auto;filter:drop-shadow(0 6px 10px rgba(40,20,20,.20));pointer-events:none}
 .hcard[data-id=permas] .hmascot{right:-4%;bottom:-6%;height:100%}
 .hcard[data-id=ksl] .hmascot{right:-2px;bottom:-2px;height:96%}
-.hcard[data-id=pelangi] .hmascot{right:-3%;bottom:-8%;height:98%}.hcard[data-id=southkey] .hmascot{right:-1%;bottom:-4%;height:104%}
+.hcard[data-id=pelangi] .hmascot{right:-3%;bottom:-8%;height:98%}.hcard[data-id=southkey] .hmascot{right:-1%;bottom:-4%;height:104%}.hcard[data-id=molek] .hmascot{right:1%;bottom:-6%;height:104%}
 .hcard .htext{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:0 0 0 22px;width:58%;user-select:text;-webkit-user-select:text}
 .hcard h3{margin:0;font:500 31px/1.06 var(--sf);letter-spacing:-.03em;color:#26221f}
 .hcard .hcount{display:flex;align-items:center;gap:7px;margin:12px 0 16px;font:400 15.5px/1.2 var(--sf);color:#3d3a37;letter-spacing:-.01em;white-space:nowrap}
@@ -287,7 +287,7 @@ function choose(id) {
   startMap(id).catch((e) => { console.error(e); const ld = document.getElementById("loading"); if (ld) ld.textContent = "The map couldn't load: " + e.message; });
 }
 function showPicker() {
-  const MASCOT = { permas: "home/mascot-permas.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp" };
+  const MASCOT = { permas: "home/mascot-permas.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp", molek: "home/mascot-molek.webp" };
   $("#maps").innerHTML = Object.values(MAPS).map((m) => { let n = "—"; try { const d = m.data(); if (d && d.restaurants) n = d.restaurants.filter((r) => r.lat != null).length; } catch (e) {}
     return `<a class="hcard" data-id="${m.id}" href="#${m.id}"><img class="hmap" src="home/map-${m.id}.webp" alt="" draggable="false">${MASCOT[m.id] ? `<img class="hmascot" src="${MASCOT[m.id]}" alt="" draggable="false">` : ""}<span class="htext"><h3>${esc(m.title).replace(" &amp; ", " &amp;<br>").replace(/^(Permas|Taman) /, "$1<br>")}</h3><span class="hcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg>${n} local favourites</span><span class="hgo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.2 15.3 10l-4.8 4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>`; }).join("");
   $("#maps").insertAdjacentHTML("beforeend", EXTRA_MAPS.map((m) => `<a class="hcard" data-id="${m.id}" data-href="${m.href}" href="${m.href}"><img class="hmap" src="home/map-${m.id}.webp" alt="" draggable="false"><img class="hmascot" src="home/mascot-${m.id}.webp" alt="" draggable="false"><span class="htext"><h3>${m.html}</h3><span class="hcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg>${m.count} local favourites</span><span class="hgo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.2 15.3 10l-4.8 4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>`).join(""));
@@ -2402,7 +2402,7 @@ const KEEP = new AbortController(); // listeners that live for the whole visit
 let CAR = null;
 function initCarousel(current) {
   if (CAR) { CAR.setCurrent(current); return; }
-  const ids = Object.keys(MAPS), MASC = { permas: "home/mascot-permas.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp" };
+  const ids = Object.keys(MAPS), MASC = { permas: "home/mascot-permas.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp", molek: "home/mascot-molek.webp" };
   const count = (id) => { try { return MAPS[id].data().restaurants.filter((r) => r.lat != null).length; } catch (e) { return null; } };
   const label = (n) => n == null ? "" : `${n} local favourite${n === 1 ? "" : "s"}`;
   let cur = current; const bar = $("#mbar"), pick = $("#mapPick"), menu = $("#mapMenu");
