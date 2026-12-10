@@ -989,6 +989,77 @@ async function main(MAP) {
     KHK.push("vault");
   }
   if (PJX) { for (const st of PJX.ST) petrolStation(st); vaultRoof(); }
+  // ---------- Parkland by the River: giant construction site (from Darren's street photo, 10 Dec 2026) ----------
+  // green-netted podium, a long west slab with three taller stair cores, a taller east tower, blue PARKLAND hoarding
+  // banners at the tower bases, green safety netting wrapping every tower top, three tower cranes and a site hoist
+  const PKL = MAP === "permas" ? W.landmarks.find((l) => l.id === "parkland-by-the-river") : null;
+  if (PKL) {
+    const r0 = PKL.r0 || (PKL.r0 = PKL.parts[0].r), c0 = [r0.reduce((a, q) => a + q[0], 0) / 4, r0.reduce((a, q) => a + q[1], 0) / 4];
+    const hu = [(r0[0][0] - r0[3][0]) / 2, (r0[0][1] - r0[3][1]) / 2], hv = [(r0[0][0] - r0[1][0]) / 2, (r0[0][1] - r0[1][1]) / 2];
+    const lu = Math.hypot(...hu), lv = Math.hypot(...hv), ua = [hu[0] / lu, hu[1] / lu], va = [hv[0] / lv, hv[1] / lv];
+    const F = (a, sAc) => [c0[0] + a * ua[0] + (sAc - 2) * va[0], c0[1] + a * ua[1] + (sAc - 2) * va[1]]; // along / across (m) from the site pin
+    const Q = (a0, a1, s0, s1) => [F(a1, s1), F(a1, s0), F(a0, s0), F(a0, s1)];
+    const inQ = (x, yN, a0, a1, s0, s1, m = 0) => { const dx = x - c0[0], dy = yN - c0[1]; const a = dx * ua[0] + dy * ua[1], sc = dx * va[0] + dy * va[1] + 2; return a > a0 - m && a < a1 + m && sc > s0 - m && sc < s1 + m; };
+    const SITE = [-48, 96, -16, 62];
+    W.b = W.b.filter((b) => { const n = b.r.length; const cx = b.r.reduce((a, q) => a + q[0], 0) / n, cy = b.r.reduce((a, q) => a + q[1], 0) / n; return !inQ(cx, cy, ...SITE, 4); });
+    W.trees = W.trees.filter(([x, yN]) => !inQ(x, yN, ...SITE, 2));
+    // textures
+    MATS.pkNet = new THREE.MeshLambertMaterial({ color: "#ffffff", map: canvasTex(64, 64, (g) => { g.fillStyle = "#5DB38A"; g.fillRect(0, 0, 64, 64);
+      g.fillStyle = "#4B9C76"; for (let y = 0; y < 64; y += 16) g.fillRect(0, y, 64, 3); g.fillStyle = "rgba(255,255,255,0.10)"; for (let x = 0; x < 64; x += 8) g.fillRect(x, 0, 2, 64);
+      g.fillStyle = "rgba(40,70,55,0.18)"; g.fillRect(0, 0, 3, 64); }) });
+    MATS.pkPodNet = new THREE.MeshLambertMaterial({ color: "#ffffff", map: canvasTex(64, 64, (g) => { g.fillStyle = "#66B994"; g.fillRect(0, 0, 64, 64);
+      g.fillStyle = "rgba(70,80,78,0.35)"; g.fillRect(0, 54, 64, 6); g.fillRect(0, 0, 5, 64); g.fillStyle = "#57A882"; for (let y = 0; y < 54; y += 13) g.fillRect(0, y, 64, 2);
+      g.fillStyle = "rgba(255,255,255,0.12)"; for (let x = 8; x < 64; x += 9) g.fillRect(x, 0, 2, 54); }) });
+    MATS.pkWall = new THREE.MeshLambertMaterial({ color: "#ffffff", map: canvasTex(96, 50, (g) => { g.fillStyle = "#CFCCC4"; g.fillRect(0, 0, 96, 50);
+      g.fillStyle = "#B9B6AE"; g.fillRect(0, 44, 96, 6); g.fillStyle = "#414A50"; g.fillRect(14, 10, 22, 30); g.fillRect(56, 10, 26, 30);
+      g.fillStyle = "#7F8B92"; g.fillRect(16, 12, 8, 26); g.fillRect(58, 12, 10, 26); }) });
+    MATS.pkCore = new THREE.MeshLambertMaterial({ color: "#ffffff", map: canvasTex(64, 50, (g) => { g.fillStyle = "#C3C0B8"; g.fillRect(0, 0, 64, 50);
+      g.fillStyle = "#AEAAA2"; g.fillRect(0, 46, 64, 4); g.fillStyle = "#565E63"; g.fillRect(28, 16, 8, 18); g.fillStyle = "rgba(120,110,95,0.25)"; g.fillRect(6, 0, 3, 50); }) });
+    MATS.pkBan = new THREE.MeshLambertMaterial({ color: "#ffffff", map: canvasTex(256, 96, (g) => { g.fillStyle = "#2E86D1"; g.fillRect(0, 0, 256, 96);
+      g.fillStyle = "#3D95DD"; for (let x = 0; x < 256; x += 16) g.fillRect(x, 0, 2, 96);
+      g.fillStyle = "#F4F5F6"; g.fillRect(70, 8, 120, 80); g.fillStyle = "#2B3440"; g.fillRect(122, 20, 7, 30); g.fillRect(131, 26, 7, 24);
+      g.font = "600 17px Georgia, serif"; g.textAlign = "center"; g.fillText("PARKLAND", 130, 74);
+      g.fillStyle = "#1E2A3A"; g.fillRect(210, 0, 26, 96); g.save(); g.translate(228, 60); g.rotate(-Math.PI / 2); g.fillStyle = "#fff"; g.font = "700 13px Arial, sans-serif"; g.fillText("PLYTEC", 0, 0); g.restore(); }) });
+    MATS.pkHoard = new THREE.MeshLambertMaterial({ color: "#ffffff", map: canvasTex(64, 16, (g) => { g.fillStyle = "#2F6DB5"; g.fillRect(0, 0, 64, 16); g.fillStyle = "#3C7CC4"; for (let x = 0; x < 64; x += 8) g.fillRect(x, 0, 3, 16); }) });
+    mat("pkDirt", "#C8B48E"); mat("pkConc", "#BDBAB2"); mat("pkSlab", "#D6D3CC"); mat("pkCol", "#9C988F"); mat("pkHoist", "#E8862A"); mat("pkCabin", "#F0EEE8"); mat("pkRebar", "#6F5A4A"); mat("crane", "#E8A021");
+    // ground, hoarding
+    cap(A("pkDirt"), XZ(Q(...SITE)), 0.14);
+    const ring = XZ(Q(...SITE)); walls(A("pkHoard"), ring, 0, 2.6, 8, 2.6, 0); walls(A("pkHoard"), offsetRing(ring, -0.3), 0, 2.6, 8, 2.6, 0); cap(A("pkHoard"), ring, 2.6);
+    // podium: 7 floors, wrapped in green netting
+    const POD = 24, pod = XZ(Q(-40, 88, -6, 50));
+    walls(A("pkPodNet"), pod, 0, POD, 4, 3.4, 0); cap(A("pkConc"), pod, POD);
+    for (const [a0, a1, s0, s1] of [[-36, 30, 14, 40], [36, 84, 2, 42]]) walls(A("pkBan"), XZ(Q(a0, a1, s0, s1)).map((q) => q), POD, POD + 9, 24, 9, POD); // blue PARKLAND hoarding at the tower bases
+    // west slab (lower, ~22 floors above the podium) with three taller stair cores
+    const WTOP = 86, wSlab = XZ(Q(-34, 28, 16, 38));
+    walls(A("pkWall"), wSlab, POD + 9, WTOP, 6, 3.2, POD + 9); cap(A("pkConc"), wSlab, POD + 9);
+    walls(A("pkNet"), offsetRing(wSlab, 0.6), WTOP - 4, WTOP + 9, 4, 2, WTOP); cap(A("pkConc"), wSlab, WTOP + 7);
+    for (const a of [-29, -3, 23]) { const cr = XZ(Q(a - 5, a + 5, 12, 41));
+      walls(A("pkCore"), cr, POD + 9, WTOP + 6, 5, 3.2, POD + 9); walls(A("pkNet"), offsetRing(cr, 0.6), WTOP + 2, WTOP + 15, 4, 2, WTOP + 6); cap(A("pkConc"), cr, WTOP + 13); }
+    // east tower (taller, ~26 floors above the podium)
+    const ETOP = 106, eT = XZ(Q(38, 82, 4, 40));
+    walls(A("pkWall"), eT, POD + 9, ETOP, 6, 3.2, POD + 9); cap(A("pkConc"), eT, POD + 9);
+    walls(A("pkNet"), offsetRing(eT, 0.6), ETOP - 4, ETOP + 10, 4, 2, ETOP); cap(A("pkConc"), eT, ETOP + 8);
+    for (const a of [44, 76]) { const cr = XZ(Q(a - 4, a + 4, 1, 43)); walls(A("pkNet"), offsetRing(cr, 0.6), ETOP - 4, ETOP + 10, 4, 2, ETOP); }
+    for (const a of [44, 76]) { const cr = XZ(Q(a - 4, a + 4, 1, 43)); walls(A("pkCore"), cr, POD + 9, ETOP + 3, 5, 3.2, POD + 9); cap(A("pkConc"), cr, ETOP + 3); }
+    // unfinished roofs: column starter bars poking through the netting
+    for (const [a, sc, top] of [[-20, 22, WTOP + 6], [-10, 32, WTOP + 6], [10, 22, WTOP + 6], [52, 12, ETOP + 7], [62, 30, ETOP + 7], [70, 18, ETOP + 7]]) prism(A("pkRebar"), XZ(Q(a - 0.4, a + 0.4, sc - 0.4, sc + 0.4)), top, top + 3);
+    // site hoist on the east tower's front face
+    prism(A("pkCol"), XZ(Q(57.4, 58.6, 1.6, 2.8)), 0, ETOP + 4);
+    for (const y of [38, 71]) prism(A("pkHoist"), XZ(Q(55, 61, -1.4, 2)), y, y + 3.2);
+    // a low-rise block going up in front (bare columns, three slabs)
+    for (let a = -44; a <= -12; a += 8) for (const sc of [-13, -8]) prism(A("pkCol"), XZ(Q(a - 0.4, a + 0.4, sc - 0.4, sc + 0.4)), 0, 12);
+    for (const y of [4, 8, 12]) prism(A("pkSlab"), XZ(Q(-45, -11, -14, -7)), y - 0.4, y);
+    // site cabins and a pipe stack
+    for (const [i, lvl] of [[0, 0], [1, 0], [0, 1]]) prism(A("pkCabin"), XZ(Q(66 + i * 7, 72 + i * 7, -14, -9)), lvl * 2.8 + 0.2, lvl * 2.8 + 3);
+    // three tower cranes (photo: one between the blocks, one behind, one on the west end)
+    W.cranes = W.cranes.filter((c) => !String(c.id || "").startsWith("parkland"));
+    for (const c of [{ id: "parkland-crane-m", a: 33, sc: 22, mastH: 128, jib: 60, counter: 15, phase: 0.6 }, { id: "parkland-crane-n", a: 6, sc: 50, mastH: 118, jib: 56, counter: 14, phase: 2.4 }, { id: "parkland-crane-w", a: -44, sc: 30, mastH: 104, jib: 52, counter: 13, phase: 4.1 }]) {
+      const p = F(c.a, c.sc); prism(A("crane"), XZ(Q(c.a - 1.5, c.a + 1.5, c.sc - 1.5, c.sc + 1.5)), 0, c.mastH); W.cranes.push({ id: c.id, p, mastH: c.mastH, jib: c.jib, counter: c.counter, phase: c.phase });
+    }
+    // label/top height for the overlay, and skip the old placeholder parts
+    PKL.parts = [{ k: "tower", col: "#8b8d8b", b: 0, h: ETOP + 9, r: Q(38, 82, 4, 40) }, { k: "tower", col: "#8b8d8b", b: 0, h: ETOP + 9, r: Q(-34, 28, 16, 38) }];
+    PKL.label = F(20, -10); PKL.big = true;
+  }
   // ---------- buildings ----------
   const rings = []; // for picking/collision if needed
   for (const b of W.b) {
@@ -1347,7 +1418,7 @@ async function main(MAP) {
 
   // ---------- landmarks ----------
   for (const l of W.landmarks) for (const p of l.parts) {
-    if (l.id === "renaissance-johor-bahru" || l.id === "greentree-hotel" || (PJX && PJX.skipLm.has(l.id))) continue;
+    if (l.id === "renaissance-johor-bahru" || l.id === "greentree-hotel" || l.big || (PJX && PJX.skipLm.has(l.id))) continue;
     if (p.k === "stem" && l.id === "parkland-by-the-river") { // tower-crane masts
       prism(A("crane"), XZ(p.r), p.b, p.h); MATS.crane = mat("crane", "#E8A021"); continue;
     }
