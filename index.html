@@ -926,7 +926,7 @@ async function main(MAP) {
       if (cu < 0.97 && cu > 0.2 && e.L < 8) { const key = `sr_${st}_c${Math.round(e.L * 2)}`; SR.unitTex(key, e.L, SR.DRAW[st](e.L, 0, 1, 0)); quadUV(A(key), e.a, e.b, 0, h, n); continue; } // chamfered corner
       const key = `srS_${st}`; SR.unitTex(key, 6, SR.side(scol, sband)); MATS[key].map.wrapS = THREE.RepeatWrapping; const ru = Math.max(1, Math.round(e.L / 6)); A(key).quad([e.a[0], 0, -e.a[1]], [e.b[0], 0, -e.b[1]], [e.b[0], h, -e.b[1]], [e.a[0], h, -e.a[1]], n, [[0, 0], [ru, 0], [ru, 1], [0, 1]]); }
     // roof: one consistent design per row, details after the satellite view
-    const r = XZ(R0); cap(A("srRoof_" + row.roof), r, REAL_ROWS.has(row.bi) ? h - 2.7 : h - 0.05); walls(A("srPar"), offsetRing(r, 0.15), h - 0.3, h + 0.6); cap(A("srPar"), offsetRing(r, 0.15), h + 0.6, [offsetRing(r, -0.3)]);
+    const r = XZ(R0); cap(A("srRoof_" + row.roof), r, REAL_ROWS.has(row.bi) ? h - 0.6 : h - 0.05); walls(A("srPar"), offsetRing(r, 0.15), h - 0.3, h + 0.6); cap(A("srPar"), offsetRing(r, 0.15), h + 0.6, [offsetRing(r, -0.3)]);
     const fu = row.fu, fv = [-fu[1], fu[0]]; let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (const p of R0) { const uu = p[0] * fu[0] + p[1] * fu[1], vv = p[0] * fv[0] + p[1] * fv[1]; u0 = Math.min(u0, uu); u1 = Math.max(u1, uu); v0 = Math.min(v0, vv); v1 = Math.max(v1, vv); }
     const P = (uu, vv) => [fu[0] * uu + fv[0] * vv, fu[1] * uu + fv[1] * vv];
     const box = (acc, uc, vc, du, dv, hh) => { const q = [P(uc - du / 2, vc - dv / 2), P(uc + du / 2, vc - dv / 2), P(uc + du / 2, vc + dv / 2), P(uc - du / 2, vc + dv / 2)]; prism(acc, XZ(q), h, h + hh); };
@@ -971,30 +971,15 @@ async function main(MAP) {
     for (let i = 0; i < n; i++) {
       const R = (a) => hash(row.bi * 13 + i, a * 7.3), ua = u0 + i * uw + 0.18, ub = u0 + (i + 1) * uw - 0.18, end = i === 0 || i === n - 1;
       const k = Math.floor(R(1) * RV.length), age = Math.floor(R(2) * 3), tex = A(roofTexFor(k, age));
-      // main roof over the front 55-72%, falling from the parapet toward the back
-      const t0 = end ? 3.3 / D : 0.03, tm = 0.55 + R(3) * 0.17, yF = h + 0.35 + R(4) * 0.3, yB = h - 0.55;
-      face(tex, V3(ua, t0, yF), V3(ub, t0, yF), V3(ub, tm, yB), V3(ua, tm, yB), UV);
-      inner(A("rrWallD"), rect(ua, ub, t0, tm), h - 2.7, yB); // the drop at its back edge, seen from the well
-      // the back half: open light well, a zinc lean-to, or a one-storey-lower kitchen add-on
-      const kind = R(5), tb = 0.985;
-      if (kind < 0.15) { // light well with a lean-to over half of it
-        const ts = tm + (tb - tm) * (0.45 + R(6) * 0.2); face(A(roofTexFor(Math.floor(R(7) * RV.length), 1)), V3(ua, ts, h - 1.3), V3(ub, ts, h - 1.3), V3(ub, tb, h - 1.9), V3(ua, tb, h - 1.9));
-        cap(A("rrFloor"), rect(ua, ub, tm, ts), h - 2.65); inner(A("rrWall"), rect(ua, ub, tm, tb), h - 2.7, h - 0.05);
-        prism(A("rrAC"), rect(ua + 0.4, ua + 1.3, ts + 0.02, ts + 0.08), h - 1.3, h - 0.7); }
-      else if (kind < 0.85) { // flat zinc lean-to over the whole back, a step down
-        face(A(roofTexFor(Math.floor(R(7) * RV.length), 1)), V3(ua, tm + 0.01, h - 0.9), V3(ub, tm + 0.01, h - 0.9), V3(ub, tb, h - 1.4), V3(ua, tb, h - 1.4));
-        inner(A("rrWall"), rect(ua, ub, tm, tb), h - 1.4, h - 0.05);
-        for (let j = 0; j < 1 + Math.floor(R(8) * 3); j++) { const uc = ua + 0.6 + R(9 + j) * (ub - ua - 1.6), tc = tm + 0.04 + R(12 + j) * (tb - tm - 0.12); prism(A("rrAC"), rect(uc, uc + 0.9, tc, tc + 0.6 / D), h - 1.1, h - 0.45); } }
-      else { // kitchen add-on: its own small pitched roof one storey down
-        const k2 = Math.floor(R(14) * RV.length); face(A(roofTexFor(k2, 2)), V3(ua, tm + 0.01, h - 2.1), V3(ub, tm + 0.01, h - 2.1), V3(ub, tb, h - 3.0), V3(ua, tb, h - 3.0), UV);
-        inner(A("rrWall"), rect(ua, ub, tm, tb), h - 3.0, h - 0.05); }
-      // water tank on the main roof (cylinder), sometimes two
-      { const uc = (ua + ub) / 2 + (R(30) - 0.5) * 1.2, tc = 0.30 + R(31) * 0.12; prism(A("rrHatch"), rect(uc - 0.75, uc + 0.75, tc, tc + 1.1 / D), h - 0.2, h + 0.95); }
-      for (let j = 0; j < (R(15) > 0.85 ? 1 : 0); j++) { const uc = ua + 0.9 + R(16 + j) * (ub - ua - 1.8), tc = tm - 0.08 - R(18 + j) * 0.15, c = P(uc, vAt(tc)), rr = 0.55 + R(20 + j) * 0.25, ring = [];
-        for (let q = 0; q < 10; q++) { const a = q / 10 * Math.PI * 2; ring.push([c[0] + Math.cos(a) * rr, -(c[1] + Math.sin(a) * rr)]); }
-        const ty = h + 0.1; const tk = R(22 + j) > 0.6 ? "rrTankB" : R(22 + j) > 0.25 ? "rrTankW" : "rrTankY"; prism(A(tk), signedArea(ring) > 0 ? ring : ring.reverse(), ty, ty + 1.2 + rr); }
+      // one clean roof plane per unit, front to back, all units sharing the same line (satellite, Dec 2026)
+      const t0 = end ? 3.3 / D : 0.03, tb = 0.985, yF = h + 0.45, yB = h - 0.35;
+      face(tex, V3(ua, t0, yF), V3(ub, t0, yF), V3(ub, tb, yB), V3(ua, tb, yB), UV);
+      // roof hatches in the same spot on every unit, one toward the front and one toward the back
+      const uc = (ua + ub) / 2; for (const tc of [0.33, 0.72]) { const yy = yF + (yB - yF) * tc; prism(A("rrHatch"), rect(uc - 0.75, uc + 0.75, tc, tc + 1.1 / D), yy - 0.3, yy + 0.55); }
+      if (R(15) > 0.85) { const c = P(uc + 1.4, vAt(0.55)), rr = 0.6, ring = []; for (let q = 0; q < 10; q++) { const an = q / 10 * Math.PI * 2; ring.push([c[0] + Math.cos(an) * rr, -(c[1] + Math.sin(an) * rr)]); }
+        const yy = yF + (yB - yF) * 0.55; prism(A("rrTankW"), signedArea(ring) > 0 ? ring : ring.reverse(), yy, yy + 1.6); }
       // party wall up between this unit and the next, stepping down over the back half
-      if (i < n - 1) { const uc = u0 + (i + 1) * uw; prism(A("rrParty"), rect(uc - 0.18, uc + 0.18, 0.02, tm), h - 2.7, h + 0.75); prism(A("rrParty"), rect(uc - 0.15, uc + 0.15, tm, 0.99), h - 2.7, h - 0.2); }
+      if (i < n - 1) { const uc = u0 + (i + 1) * uw; prism(A("rrParty"), rect(uc - 0.18, uc + 0.18, 0.02, 0.99), h - 2.7, h + 0.6); }
     }
   }
   // ---------- Permas extras: schools, petrol stations, the vaulted roof over Jalan Permas 9/1–9/3 ----------
