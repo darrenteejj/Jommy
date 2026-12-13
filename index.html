@@ -940,29 +940,24 @@ async function main(MAP) {
   // every unit gets its own roof: its own sheet colour and age, rust and rain streaks, a lower messy back half
   // (light well, zinc lean-to, kitchen add-on), water tanks and aircon units, and a party wall between neighbours
   const REAL_ROWS = MAP === "permas" ? new Set([28, 66, 65, 718, 721, 724]) : new Set();
-  const RV = [ // [base, ridge, kind]: mostly weathered clay and concrete tile, some grey zinc, the odd rusty sheet
-    ["#C8714F", "#AD5E41", "tile"], ["#B9664A", "#9E553D", "tile"], ["#D08461", "#B26E50", "tile"], ["#A85E46", "#8F4E3A", "tile"], ["#9C6A55", "#85594A", "tile"],
-    ["#B98A6E", "#A0765D", "tile"], ["#7F6E66", "#6B5D56", "tile"], ["#B7B8B4", "#A3A4A0", "metal"], ["#9DA2A3", "#8A8F90", "metal"], ["#A58066", "#8E6C55", "metal"],
-    ["#C27B58", "#A76548", "tile"], ["#8E8A84", "#7A7671", "metal"]];
+  const RV = [ // [base, seam, kind]: clean light standing-seam metal (satellite, Dec 2026), each unit a slightly different white/grey
+    ["#E6E5E0", "#D2D1CB", "metal"], ["#DEDDD8", "#CACAC4", "metal"], ["#EAE9E4", "#D6D5D0", "metal"], ["#D6D6D2", "#C2C2BD", "metal"], ["#E1DFD8", "#CDCAC2", "metal"],
+    ["#D9DADA", "#C5C6C6", "metal"], ["#E4E2DA", "#D0CEC5", "metal"], ["#CFCFCB", "#BBBBB7", "metal"]];
   function roofTexFor(k, age) {
     const key = "rrT" + k + "_" + age; if (MATS[key]) return key;
     const [base, ridge, kind] = RV[k]; let sd = k * 31 + age * 7 + 1; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
     MATS[key] = new THREE.MeshLambertMaterial({ color: "#ffffff", map: canvasTex(64, 128, (g, w, hh) => {
       g.fillStyle = base; g.fillRect(0, 0, w, hh);
-      if (kind === "metal") { g.fillStyle = ridge; for (let x = 0; x < w; x += 5) g.fillRect(x, 0, 2, hh); g.fillStyle = "rgba(255,255,255,0.10)"; for (let x = 3; x < w; x += 5) g.fillRect(x, 0, 1, hh);
-        g.fillStyle = "rgba(0,0,0,0.10)"; for (let y = 30 + rnd() * 20; y < hh; y += 40 + rnd() * 20) g.fillRect(0, y, w, 1.5); } // sheet laps
-      else { for (let y = 0; y < hh; y += 6) { g.fillStyle = ridge; g.fillRect(0, y, w, 1.6); const off = (y / 6) % 2 ? 0 : 4; g.fillStyle = "rgba(0,0,0,0.10)"; for (let x = off; x < w; x += 8) g.fillRect(x, y, 1, 6); } }
-      // age: dirt toward the gutter, rust / moss blotches, rain streaks running down the slope
-      const grd = g.createLinearGradient(0, 0, 0, hh); grd.addColorStop(0, "rgba(40,30,20,0)"); grd.addColorStop(1, `rgba(40,30,20,${0.12 + age * 0.1})`); g.fillStyle = grd; g.fillRect(0, 0, w, hh);
-      for (let i = 0; i < 3 + age * 6; i++) { const x = rnd() * w, y = rnd() * hh, rr = 2 + rnd() * 5; g.fillStyle = kind === "metal" ? (rnd() > 0.5 ? "rgba(140,70,30,0.22)" : "rgba(60,55,50,0.18)") : (rnd() > 0.5 ? "rgba(70,80,40,0.22)" : "rgba(50,30,25,0.18)");
-        g.beginPath(); g.ellipse(x, y, rr, rr * (0.6 + rnd()), rnd() * 3, 0, Math.PI * 2); g.fill(); }
-      for (let i = 0; i < 4 + age * 5; i++) { const x = rnd() * w, y = rnd() * hh * 0.6; g.fillStyle = kind === "metal" ? "rgba(120,60,25,0.20)" : "rgba(30,25,20,0.16)"; g.fillRect(x, y, 1 + rnd() * 2, 20 + rnd() * 50); }
-      if (age > 1 && kind === "metal") { g.fillStyle = "rgba(150,75,30,0.35)"; const x = rnd() * (w - 20); g.fillRect(x, rnd() * hh * 0.5, 14 + rnd() * 14, 20 + rnd() * 30); } // one rusty replacement sheet
+      g.fillStyle = ridge; for (let x = 0; x < w; x += 4) g.fillRect(x, 0, 1, hh); // standing seams down the slope
+      g.fillStyle = "rgba(255,255,255,0.35)"; for (let x = 1; x < w; x += 4) g.fillRect(x, 0, 1, hh);
+      const grd = g.createLinearGradient(0, 0, 0, hh); grd.addColorStop(0, "rgba(60,55,45,0)"); grd.addColorStop(1, `rgba(60,55,45,${0.05 + age * 0.05})`); g.fillStyle = grd; g.fillRect(0, 0, w, hh);
+      for (let i = 0; i < age * 3; i++) { const x = rnd() * w, y = rnd() * hh; g.fillStyle = "rgba(80,70,55,0.10)"; g.fillRect(x, y, 1, 10 + rnd() * 30); } // faint streaks
+      if (age === 2 && rnd() > 0.5) { g.fillStyle = "rgba(130,85,60,0.18)"; g.fillRect(rnd() * (w - 16), rnd() * hh * 0.6, 12 + rnd() * 12, 16 + rnd() * 24); } // the odd stained patch
     }) });
     KHK.push(key); return key;
   }
   function realRoofs(row, h, u0, u1, v0, v1, P) {
-    mat("rrWall", "#B5AFA4"); mat("rrWallD", "#9A9388"); mat("rrZinc", "#8F9496"); mat("rrZincR", "#9A6A4C"); mat("rrTankW", "#EDEBE5"); mat("rrTankB", "#3F78B5"); mat("rrTankY", "#D7C7A0"); mat("rrAC", "#E8E8E4"); mat("rrParty", "#E2DED6"); mat("rrFloor", "#6E6A64");
+    mat("rrWall", "#BFBDB6"); mat("rrWallD", "#A9A7A0"); mat("rrZinc", "#8F9496"); mat("rrZincR", "#9A6A4C"); mat("rrTankW", "#EDEBE5"); mat("rrTankB", "#3F78B5"); mat("rrTankY", "#D7C7A0"); mat("rrAC", "#E8E8E4"); mat("rrParty", "#E2DED6"); mat("rrFloor", "#6E6A64"); mat("rrHatch", "#C9C8C2");
     const D = v1 - v0, n = row.n, uw = (u1 - u0) / n;
     const fm = [(row.fe.a[0] + row.fe.b[0]) / 2, (row.fe.a[1] + row.fe.b[1]) / 2], vF = fm[0] * (-row.fu[1]) + fm[1] * row.fu[0];
     const fr0 = Math.abs(vF - v0) < Math.abs(vF - v1); const vAt = (t) => (fr0 ? v0 + t * D : v1 - t * D); // t = 0 at the street, 1 at the back lane
@@ -982,19 +977,20 @@ async function main(MAP) {
       inner(A("rrWallD"), rect(ua, ub, t0, tm), h - 2.7, yB); // the drop at its back edge, seen from the well
       // the back half: open light well, a zinc lean-to, or a one-storey-lower kitchen add-on
       const kind = R(5), tb = 0.985;
-      if (kind < 0.35) { // light well with a lean-to over half of it
-        const ts = tm + (tb - tm) * (0.45 + R(6) * 0.2); face(A(R(7) > 0.6 ? "rrZincR" : "rrZinc"), V3(ua, ts, h - 1.3), V3(ub, ts, h - 1.3), V3(ub, tb, h - 1.9), V3(ua, tb, h - 1.9));
+      if (kind < 0.15) { // light well with a lean-to over half of it
+        const ts = tm + (tb - tm) * (0.45 + R(6) * 0.2); face(A(roofTexFor(Math.floor(R(7) * RV.length), 1)), V3(ua, ts, h - 1.3), V3(ub, ts, h - 1.3), V3(ub, tb, h - 1.9), V3(ua, tb, h - 1.9));
         cap(A("rrFloor"), rect(ua, ub, tm, ts), h - 2.65); inner(A("rrWall"), rect(ua, ub, tm, tb), h - 2.7, h - 0.05);
         prism(A("rrAC"), rect(ua + 0.4, ua + 1.3, ts + 0.02, ts + 0.08), h - 1.3, h - 0.7); }
-      else if (kind < 0.7) { // flat zinc lean-to over the whole back, a step down
-        face(A(R(7) > 0.7 ? "rrZincR" : "rrZinc"), V3(ua, tm + 0.01, h - 0.9), V3(ub, tm + 0.01, h - 0.9), V3(ub, tb, h - 1.4), V3(ua, tb, h - 1.4));
+      else if (kind < 0.85) { // flat zinc lean-to over the whole back, a step down
+        face(A(roofTexFor(Math.floor(R(7) * RV.length), 1)), V3(ua, tm + 0.01, h - 0.9), V3(ub, tm + 0.01, h - 0.9), V3(ub, tb, h - 1.4), V3(ua, tb, h - 1.4));
         inner(A("rrWall"), rect(ua, ub, tm, tb), h - 1.4, h - 0.05);
         for (let j = 0; j < 1 + Math.floor(R(8) * 3); j++) { const uc = ua + 0.6 + R(9 + j) * (ub - ua - 1.6), tc = tm + 0.04 + R(12 + j) * (tb - tm - 0.12); prism(A("rrAC"), rect(uc, uc + 0.9, tc, tc + 0.6 / D), h - 1.1, h - 0.45); } }
       else { // kitchen add-on: its own small pitched roof one storey down
         const k2 = Math.floor(R(14) * RV.length); face(A(roofTexFor(k2, 2)), V3(ua, tm + 0.01, h - 2.1), V3(ub, tm + 0.01, h - 2.1), V3(ub, tb, h - 3.0), V3(ua, tb, h - 3.0), UV);
         inner(A("rrWall"), rect(ua, ub, tm, tb), h - 3.0, h - 0.05); }
       // water tank on the main roof (cylinder), sometimes two
-      for (let j = 0; j < (R(15) > 0.75 ? 2 : R(15) > 0.2 ? 1 : 0); j++) { const uc = ua + 0.9 + R(16 + j) * (ub - ua - 1.8), tc = tm - 0.08 - R(18 + j) * 0.15, c = P(uc, vAt(tc)), rr = 0.55 + R(20 + j) * 0.25, ring = [];
+      { const uc = (ua + ub) / 2 + (R(30) - 0.5) * 1.2, tc = 0.30 + R(31) * 0.12; prism(A("rrHatch"), rect(uc - 0.75, uc + 0.75, tc, tc + 1.1 / D), h - 0.2, h + 0.95); }
+      for (let j = 0; j < (R(15) > 0.85 ? 1 : 0); j++) { const uc = ua + 0.9 + R(16 + j) * (ub - ua - 1.8), tc = tm - 0.08 - R(18 + j) * 0.15, c = P(uc, vAt(tc)), rr = 0.55 + R(20 + j) * 0.25, ring = [];
         for (let q = 0; q < 10; q++) { const a = q / 10 * Math.PI * 2; ring.push([c[0] + Math.cos(a) * rr, -(c[1] + Math.sin(a) * rr)]); }
         const ty = h + 0.1; const tk = R(22 + j) > 0.6 ? "rrTankB" : R(22 + j) > 0.25 ? "rrTankW" : "rrTankY"; prism(A(tk), signedArea(ring) > 0 ? ring : ring.reverse(), ty, ty + 1.2 + rr); }
       // party wall up between this unit and the next, stepping down over the back half
