@@ -656,6 +656,27 @@ var PJ = (() => {
       dishIds: ["sangheng-fishball-noodles"]
     },
     {
+      id: "godma-laksa",
+      name: "Godma Penang Asam Laksa",
+      nameZh: "\u69df\u57ce\u5e72\u5988\u4e9a\u53c1\u62c9\u6c99",
+      shortName: "Godma",
+      shortNameZh: "\u5e72\u5988",
+      dishLabel: "Asam Laksa",
+      dishLabelZh: "\u4e9a\u53c1\u53fb\u6c99",
+      unit: "Home-run stall at the front porch",
+      address: "149, Jalan Permas 1, Bandar Baru Permas Jaya, 81750 Masai, Johor",
+      lat: 1.516634,
+      lng: 103.82171,
+      coordSource: "Johor Kaki (johorkaki.blogspot.com) GPS for the stall; Darren's Google Maps link could not be opened to cross-check (13 Dec 2026)",
+      placeId: null,
+      hours: null,
+      hoursNote: "Johor Kaki's July 2024 visit lists 11am to 6pm; the rest day is not confirmed (Fridays were off in 2016).",
+      hoursSource: "Johor Kaki, updated 26 Jul 2024",
+      hoursCheckedOn: "2026-12-13",
+      defaultDishId: "godma-asam-laksa",
+      dishIds: ["godma-asam-laksa"]
+    },
+    {
       id: "chai-ji-fish-soup",
       name: "Chai Ji Fish Soup",
       nameZh: "\u8d22\u8bb0\u9c7c\u6c64",
@@ -1440,6 +1461,21 @@ var PJ = (() => {
       illustration: "dishes/sangheng-fishball-noodles.webp",
       sourceStatus: "maps-verified",
       sourceNote: "iPackTravel (Oct 2025) and Wanderlog review summaries."
+    },
+    {
+      id: "godma-asam-laksa",
+      restaurantId: "godma-laksa",
+      name: "Penang asam laksa with whole sardines",
+      nameZh: "\u69df\u57ce\u4e9a\u53c1\u53fb\u6c99",
+      dishLabel: "Asam Laksa",
+      dishLabelZh: "\u4e9a\u53c1\u53fb\u6c99",
+      aliases: ["asam laksa", "assam laksa", "penang laksa", "laksa", "sardine laksa", "godma", "\u5e72\u5988", "\u4e9a\u53c1\u53fb\u6c99", "\u69df\u57ce\u53fb\u6c99", "\u53fb\u6c99"],
+      blurb: "Home-cooked Penang-style laksa: a savoury, spicy fish broth with big whole sardines, bunga kantan and cucumber. Ask for haeko to adjust it.",
+      priceRM: null,
+      priceNote: "No current price published.",
+      illustration: "dishes/godma-asam-laksa.webp",
+      sourceStatus: "maps-verified",
+      sourceNote: "Johor Kaki review (2016, revisited Jul 2024): big sardines, browner savoury-spicy broth, bunga kantan; video sent by Darren."
     },
     {
       id: "chaiji-fish-soup",
