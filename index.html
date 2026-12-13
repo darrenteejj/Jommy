@@ -968,8 +968,11 @@ async function main(MAP) {
     const rect = (ua, ub, ta, tb) => { const q = XZ([P(ua, vAt(ta)), P(ub, vAt(ta)), P(ub, vAt(tb)), P(ua, vAt(tb))]); return signedArea(q) > 0 ? q : q.reverse(); };
     const inner = (acc, q, y0, y1) => walls(acc, q.slice().reverse(), y0, y1, 3, 3.2, y0); // faces pointing into a well
     const UV = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    // unit boundaries taken from the shopfront split, so roof divisions line up with the facade divisions
+    const fe = row.fe, prj = (q) => q[0] * row.fu[0] + q[1] * row.fu[1];
+    const B = []; for (let i = 0; i <= n; i++) B.push(prj([fe.a[0] + (fe.b[0] - fe.a[0]) * i / n, fe.a[1] + (fe.b[1] - fe.a[1]) * i / n])); B.sort((x, y) => x - y); B[0] = u0; B[n] = u1;
     for (let i = 0; i < n; i++) {
-      const R = (a) => hash(row.bi * 13 + i, a * 7.3), ua = u0 + i * uw + 0.18, ub = u0 + (i + 1) * uw - 0.18, end = i === 0 || i === n - 1;
+      const R = (a) => hash(row.bi * 13 + i, a * 7.3), ua = B[i] + 0.18, ub = B[i + 1] - 0.18, end = i === 0 || i === n - 1;
       const k = Math.floor(R(1) * RV.length), age = Math.floor(R(2) * 3), tex = A(roofTexFor(k, age));
       // one clean roof plane per unit, front to back, all units sharing the same line (satellite, Dec 2026)
       const t0 = end ? 3.3 / D : 0.03, tb = 0.985, yF = h + 0.45, yB = h - 0.35;
@@ -979,7 +982,7 @@ async function main(MAP) {
       if (R(15) > 0.85) { const c = P(uc + 1.4, vAt(0.55)), rr = 0.6, ring = []; for (let q = 0; q < 10; q++) { const an = q / 10 * Math.PI * 2; ring.push([c[0] + Math.cos(an) * rr, -(c[1] + Math.sin(an) * rr)]); }
         const yy = yF + (yB - yF) * 0.55; prism(A("rrTankW"), signedArea(ring) > 0 ? ring : ring.reverse(), yy, yy + 1.6); }
       // party wall up between this unit and the next, stepping down over the back half
-      if (i < n - 1) { const uc = u0 + (i + 1) * uw; prism(A("rrParty"), rect(uc - 0.18, uc + 0.18, 0.02, 0.99), h - 2.7, h + 0.6); }
+      if (i < n - 1) { const uc = B[i + 1]; prism(A("rrParty"), rect(uc - 0.18, uc + 0.18, 0.02, 0.99), h - 2.7, h + 0.6); }
     }
   }
   // ---------- Permas extras: schools, petrol stations, the vaulted roof over Jalan Permas 9/1–9/3 ----------
