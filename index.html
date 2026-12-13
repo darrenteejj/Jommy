@@ -236,7 +236,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
     <button class="fab round cap" id="fOpen" aria-pressed="false" aria-label="Open now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><small>Open</small></button>
     <button class="fab round cap" id="fNear" hidden aria-pressed="false" aria-label="Nearby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><small>Near</small></button>
     <button class="fab round" id="dayNight" aria-label="Switch to night" title="Day / night"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><path class="moon" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg></button>
-    <button class="fab round" id="paintBtn" aria-label="Watercolour look" aria-pressed="false" title="Watercolour look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 3.5l2 2-9 9-2.6.6.6-2.6z"/><path d="M8.3 15.2c-2.2-.3-3.8 1.2-3.8 3.1 0 1.2-.6 2-1.5 2.2 1 .7 2.4 1 3.8.6 2.2-.6 3.2-2.4 2.6-4.1"/></svg></button>
     <button class="chip" id="fBudget" aria-pressed="false" hidden>Under RM20</button>
     <button class="fab round" id="lang" aria-label="Show Chinese names" title="中文 / English"><span class="lg">中</span></button>
     <button class="fab round" id="sound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
@@ -321,62 +320,6 @@ async function main(MAP) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   stage.appendChild(renderer.domElement);
-  // ---------- painted look (watercolour / Kuwahara post pass); ?paint=1 or the brush toggle ----------
-  const PAINT = { on: /[?&]paint=1/.test(location.search) || (() => { try { return localStorage.getItem("jommyPaint") === "1"; } catch (e) { return false; } })(), rt: null, scene: null, cam: null, mat: null };
-  function paintSetup() {
-    if (PAINT.mat) return;
-    PAINT.rt = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: 0 });
-    PAINT.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); PAINT.scene = new THREE.Scene();
-    PAINT.mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
-      uniforms: { tDiffuse: { value: PAINT.rt.texture }, res: { value: new THREE.Vector2(4, 4) }, rad: { value: 4.0 } },
-      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-      fragmentShader: `precision highp float; varying vec2 vUv; uniform sampler2D tDiffuse; uniform vec2 res; uniform float rad;
-        float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-        float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-        float fbm(vec2 p){ return 0.5*n(p) + 0.25*n(p*2.03) + 0.125*n(p*4.01); }
-        vec3 tex(vec2 px){ return texture2D(tDiffuse, px / res).rgb; }
-        void main(){
-          vec2 px = vUv * res;
-          // hand-painted wobble: nudge where we read the scene by a slow noise field
-          px += (vec2(fbm(px * 0.035), fbm(px * 0.035 + 17.0)) - 0.5) * 3.2;
-          // Kuwahara: average of the calmest of four quadrants -> flat brush patches with crisp edges
-          vec3 m[4]; vec3 q[4]; for (int k = 0; k < 4; k++) { m[k] = vec3(0.0); q[k] = vec3(0.0); }
-          float cnt = 0.0;
-          for (int j = 0; j <= 4; j++) for (int i = 0; i <= 4; i++) {
-            vec2 o = vec2(float(i), float(j)) * rad / 4.0;
-            vec3 a = tex(px + vec2(-o.x, -o.y)), b = tex(px + vec2(o.x, -o.y)), c = tex(px + vec2(-o.x, o.y)), d = tex(px + o);
-            m[0] += a; q[0] += a*a; m[1] += b; q[1] += b*b; m[2] += c; q[2] += c*c; m[3] += d; q[3] += d*d; cnt += 1.0;
-          }
-          vec3 col = vec3(0.0); float best = 1e9;
-          for (int k = 0; k < 4; k++) { vec3 mu = m[k] / cnt; vec3 v = abs(q[k] / cnt - mu*mu); float s = v.r + v.g + v.b; if (s < best) { best = s; col = mu; } }
-          // pigment pooling + loose ink line: darken along edges like a wash drying at its boundary
-          float gx = dot(tex(px + vec2(1.5, 0.0)) - tex(px - vec2(1.5, 0.0)), vec3(0.333)), gy = dot(tex(px + vec2(0.0, 1.5)) - tex(px - vec2(0.0, 1.5)), vec3(0.333));
-          float edge = smoothstep(0.03, 0.20, length(vec2(gx, gy)) * (0.75 + 0.5 * n(px * 0.08)));
-          col = mix(col, col * col * 0.85, 0.55 * edge);
-          // richer, warmer pigment; lighter values thin out toward the paper
-          float g = dot(col, vec3(0.299, 0.587, 0.114)); col = mix(vec3(g), col, 1.3); col *= vec3(1.04, 1.0, 0.93);
-          // blotchy, uneven washes: each patch picks up a little more or less pigment and a slight hue drift
-          float w1 = fbm(px * 0.010), w2 = fbm(px * 0.023 + 40.0);
-          col *= 0.86 + 0.24 * w1; col += (vec3(w2, 0.5, 1.0 - w2) - 0.5) * 0.06;
-          // pigment granulation in the darker washes
-          float gran = n(px * 0.55) * n(px * 1.3 + 9.0); col -= (1.0 - g) * gran * 0.12;
-          // white of the paper shows through the brightest areas, and cold-press grain over everything
-          vec3 paper = vec3(0.985, 0.968, 0.935); col = mix(col, paper, smoothstep(0.80, 0.97, g) * 0.6);
-          float grain = fbm(px * 0.7) * 0.6 + h(floor(px * 0.75)) * 0.4; col *= 0.93 + 0.10 * grain;
-          gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
-        }` });
-    PAINT.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), PAINT.mat));
-  }
-  { const pb = document.getElementById("paintBtn"); if (pb) { const sync = () => pb.setAttribute("aria-pressed", PAINT.on ? "true" : "false"); sync();
-    pb.addEventListener("click", () => { PAINT.on = !PAINT.on; try { localStorage.setItem("jommyPaint", PAINT.on ? "1" : "0"); } catch (e) {} sync(); dirty = true; }); } }
-  function paintRender() {
-    paintSetup();
-    const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
-    if (PAINT.rt.width !== sz.x || PAINT.rt.height !== sz.y) PAINT.rt.setSize(sz.x, sz.y);
-    PAINT.mat.uniforms.res.value.copy(sz); PAINT.mat.uniforms.rad.value = Math.max(3, Math.round(sz.x / 260));
-    renderer.setRenderTarget(PAINT.rt); renderer.render(scene, camera);
-    renderer.setRenderTarget(null); renderer.render(PAINT.scene, PAINT.cam);
-  }
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 5, 60000);
   const PITCH = THREE.MathUtils.degToRad(Number(new URLSearchParams(location.search).get("pitch") ?? 36)); // tilt from straight down; north stays up
@@ -2236,7 +2179,7 @@ async function main(MAP) {
       if (frame % 45 === 0) renderer.shadowMap.needsUpdate = true;
       dirty = true;
     }
-    if (dirty) { if (PAINT.on) paintRender(); else renderer.render(scene, camera); layoutOverlays(); dirty = false; }
+    if (dirty) { renderer.render(scene, camera); layoutOverlays(); dirty = false; }
   }
   document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
 
