@@ -926,14 +926,80 @@ async function main(MAP) {
       if (cu < 0.97 && cu > 0.2 && e.L < 8) { const key = `sr_${st}_c${Math.round(e.L * 2)}`; SR.unitTex(key, e.L, SR.DRAW[st](e.L, 0, 1, 0)); quadUV(A(key), e.a, e.b, 0, h, n); continue; } // chamfered corner
       const key = `srS_${st}`; SR.unitTex(key, 6, SR.side(scol, sband)); MATS[key].map.wrapS = THREE.RepeatWrapping; const ru = Math.max(1, Math.round(e.L / 6)); A(key).quad([e.a[0], 0, -e.a[1]], [e.b[0], 0, -e.b[1]], [e.b[0], h, -e.b[1]], [e.a[0], h, -e.a[1]], n, [[0, 0], [ru, 0], [ru, 1], [0, 1]]); }
     // roof: one consistent design per row, details after the satellite view
-    const r = XZ(R0); cap(A("srRoof_" + row.roof), r, h - 0.05); walls(A("srPar"), offsetRing(r, 0.15), h - 0.3, h + 0.6); cap(A("srPar"), offsetRing(r, 0.15), h + 0.6, [offsetRing(r, -0.3)]);
+    const r = XZ(R0); cap(A("srRoof_" + row.roof), r, REAL_ROWS.has(row.bi) ? h - 2.7 : h - 0.05); walls(A("srPar"), offsetRing(r, 0.15), h - 0.3, h + 0.6); cap(A("srPar"), offsetRing(r, 0.15), h + 0.6, [offsetRing(r, -0.3)]);
     const fu = row.fu, fv = [-fu[1], fu[0]]; let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (const p of R0) { const uu = p[0] * fu[0] + p[1] * fu[1], vv = p[0] * fv[0] + p[1] * fv[1]; u0 = Math.min(u0, uu); u1 = Math.max(u1, uu); v0 = Math.min(v0, vv); v1 = Math.max(v1, vv); }
     const P = (uu, vv) => [fu[0] * uu + fv[0] * vv, fu[1] * uu + fv[1] * vv];
     const box = (acc, uc, vc, du, dv, hh) => { const q = [P(uc - du / 2, vc - dv / 2), P(uc + du / 2, vc - dv / 2), P(uc + du / 2, vc + dv / 2), P(uc - du / 2, vc + dv / 2)]; prism(acc, XZ(q), h, h + hh); };
     const strip = (acc, ua, ub, va, vb, y) => { const q = XZ([P(ua, va), P(ub, va), P(ub, vb), P(ua, vb)]); cap(acc, signedArea(q) > 0 ? q : q.reverse(), y); };
     const vm = (v0 + v1) / 2, D = v1 - v0, Lr = u1 - u0, uw = Lr / row.n;
+    if (REAL_ROWS.has(row.bi)) { realRoofs(row, h, u0, u1, v0, v1, P); return; }
     { for (let i = 1; i < row.n; i++) box(A("srRib"), u0 + i * uw, vm, 0.3, D - 1.2, 0.35);
       for (let i = 0; i < row.n; i++) { const uc = u0 + (i + 0.5) * uw; box(A("srBoxG"), uc - uw * 0.2, v0 + D * 0.3, 1.6, 1.6, 1.1); if (hash(row.bi, i) > 0.6) box(A("srBoxW"), uc + uw * 0.15, v0 + D * 0.62, 1.4, 2.2, 0.5); } }
+  }
+  // ---------- realistic shophouse roofscape (test street: the five rows along one Permas street) ----------
+  // every unit gets its own roof: its own sheet colour and age, rust and rain streaks, a lower messy back half
+  // (light well, zinc lean-to, kitchen add-on), water tanks and aircon units, and a party wall between neighbours
+  const REAL_ROWS = MAP === "permas" ? new Set([28, 66, 65, 718, 721, 724]) : new Set();
+  const RV = [ // [base, ridge, kind]: mostly weathered clay and concrete tile, some grey zinc, the odd rusty sheet
+    ["#C8714F", "#AD5E41", "tile"], ["#B9664A", "#9E553D", "tile"], ["#D08461", "#B26E50", "tile"], ["#A85E46", "#8F4E3A", "tile"], ["#9C6A55", "#85594A", "tile"],
+    ["#B98A6E", "#A0765D", "tile"], ["#7F6E66", "#6B5D56", "tile"], ["#B7B8B4", "#A3A4A0", "metal"], ["#9DA2A3", "#8A8F90", "metal"], ["#A58066", "#8E6C55", "metal"],
+    ["#C27B58", "#A76548", "tile"], ["#8E8A84", "#7A7671", "metal"]];
+  function roofTexFor(k, age) {
+    const key = "rrT" + k + "_" + age; if (MATS[key]) return key;
+    const [base, ridge, kind] = RV[k]; let sd = k * 31 + age * 7 + 1; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    MATS[key] = new THREE.MeshLambertMaterial({ color: "#ffffff", map: canvasTex(64, 128, (g, w, hh) => {
+      g.fillStyle = base; g.fillRect(0, 0, w, hh);
+      if (kind === "metal") { g.fillStyle = ridge; for (let x = 0; x < w; x += 5) g.fillRect(x, 0, 2, hh); g.fillStyle = "rgba(255,255,255,0.10)"; for (let x = 3; x < w; x += 5) g.fillRect(x, 0, 1, hh);
+        g.fillStyle = "rgba(0,0,0,0.10)"; for (let y = 30 + rnd() * 20; y < hh; y += 40 + rnd() * 20) g.fillRect(0, y, w, 1.5); } // sheet laps
+      else { for (let y = 0; y < hh; y += 6) { g.fillStyle = ridge; g.fillRect(0, y, w, 1.6); const off = (y / 6) % 2 ? 0 : 4; g.fillStyle = "rgba(0,0,0,0.10)"; for (let x = off; x < w; x += 8) g.fillRect(x, y, 1, 6); } }
+      // age: dirt toward the gutter, rust / moss blotches, rain streaks running down the slope
+      const grd = g.createLinearGradient(0, 0, 0, hh); grd.addColorStop(0, "rgba(40,30,20,0)"); grd.addColorStop(1, `rgba(40,30,20,${0.12 + age * 0.1})`); g.fillStyle = grd; g.fillRect(0, 0, w, hh);
+      for (let i = 0; i < 3 + age * 6; i++) { const x = rnd() * w, y = rnd() * hh, rr = 2 + rnd() * 5; g.fillStyle = kind === "metal" ? (rnd() > 0.5 ? "rgba(140,70,30,0.22)" : "rgba(60,55,50,0.18)") : (rnd() > 0.5 ? "rgba(70,80,40,0.22)" : "rgba(50,30,25,0.18)");
+        g.beginPath(); g.ellipse(x, y, rr, rr * (0.6 + rnd()), rnd() * 3, 0, Math.PI * 2); g.fill(); }
+      for (let i = 0; i < 4 + age * 5; i++) { const x = rnd() * w, y = rnd() * hh * 0.6; g.fillStyle = kind === "metal" ? "rgba(120,60,25,0.20)" : "rgba(30,25,20,0.16)"; g.fillRect(x, y, 1 + rnd() * 2, 20 + rnd() * 50); }
+      if (age > 1 && kind === "metal") { g.fillStyle = "rgba(150,75,30,0.35)"; const x = rnd() * (w - 20); g.fillRect(x, rnd() * hh * 0.5, 14 + rnd() * 14, 20 + rnd() * 30); } // one rusty replacement sheet
+    }) });
+    KHK.push(key); return key;
+  }
+  function realRoofs(row, h, u0, u1, v0, v1, P) {
+    mat("rrWall", "#B5AFA4"); mat("rrWallD", "#9A9388"); mat("rrZinc", "#8F9496"); mat("rrZincR", "#9A6A4C"); mat("rrTankW", "#EDEBE5"); mat("rrTankB", "#3F78B5"); mat("rrTankY", "#D7C7A0"); mat("rrAC", "#E8E8E4"); mat("rrParty", "#E2DED6"); mat("rrFloor", "#6E6A64");
+    const D = v1 - v0, n = row.n, uw = (u1 - u0) / n;
+    const fm = [(row.fe.a[0] + row.fe.b[0]) / 2, (row.fe.a[1] + row.fe.b[1]) / 2], vF = fm[0] * (-row.fu[1]) + fm[1] * row.fu[0];
+    const fr0 = Math.abs(vF - v0) < Math.abs(vF - v1); const vAt = (t) => (fr0 ? v0 + t * D : v1 - t * D); // t = 0 at the street, 1 at the back lane
+    const V3 = (uu, t, y) => { const p = P(uu, vAt(t)); return [p[0], y, -p[1]]; };
+    const face = (acc, a, b, c, d, uv) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const L = Math.hypot(nx, ny, nz) || 1; nx /= L; ny /= L; nz /= L;
+      if (ny < 0) acc.quad(a, d, c, b, [-nx, -ny, -nz], uv && [uv[0], uv[3], uv[2], uv[1]]); else acc.quad(a, b, c, d, [nx, ny, nz], uv); };
+    const rect = (ua, ub, ta, tb) => { const q = XZ([P(ua, vAt(ta)), P(ub, vAt(ta)), P(ub, vAt(tb)), P(ua, vAt(tb))]); return signedArea(q) > 0 ? q : q.reverse(); };
+    const inner = (acc, q, y0, y1) => walls(acc, q.slice().reverse(), y0, y1, 3, 3.2, y0); // faces pointing into a well
+    const UV = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    for (let i = 0; i < n; i++) {
+      const R = (a) => hash(row.bi * 13 + i, a * 7.3), ua = u0 + i * uw + 0.18, ub = u0 + (i + 1) * uw - 0.18, end = i === 0 || i === n - 1;
+      const k = Math.floor(R(1) * RV.length), age = Math.floor(R(2) * 3), tex = A(roofTexFor(k, age));
+      // main roof over the front 55-72%, falling from the parapet toward the back
+      const t0 = end ? 3.3 / D : 0.03, tm = 0.55 + R(3) * 0.17, yF = h + 0.35 + R(4) * 0.3, yB = h - 0.55;
+      face(tex, V3(ua, t0, yF), V3(ub, t0, yF), V3(ub, tm, yB), V3(ua, tm, yB), UV);
+      inner(A("rrWallD"), rect(ua, ub, t0, tm), h - 2.7, yB); // the drop at its back edge, seen from the well
+      // the back half: open light well, a zinc lean-to, or a one-storey-lower kitchen add-on
+      const kind = R(5), tb = 0.985;
+      if (kind < 0.35) { // light well with a lean-to over half of it
+        const ts = tm + (tb - tm) * (0.45 + R(6) * 0.2); face(A(R(7) > 0.6 ? "rrZincR" : "rrZinc"), V3(ua, ts, h - 1.3), V3(ub, ts, h - 1.3), V3(ub, tb, h - 1.9), V3(ua, tb, h - 1.9));
+        cap(A("rrFloor"), rect(ua, ub, tm, ts), h - 2.65); inner(A("rrWall"), rect(ua, ub, tm, tb), h - 2.7, h - 0.05);
+        prism(A("rrAC"), rect(ua + 0.4, ua + 1.3, ts + 0.02, ts + 0.08), h - 1.3, h - 0.7); }
+      else if (kind < 0.7) { // flat zinc lean-to over the whole back, a step down
+        face(A(R(7) > 0.7 ? "rrZincR" : "rrZinc"), V3(ua, tm + 0.01, h - 0.9), V3(ub, tm + 0.01, h - 0.9), V3(ub, tb, h - 1.4), V3(ua, tb, h - 1.4));
+        inner(A("rrWall"), rect(ua, ub, tm, tb), h - 1.4, h - 0.05);
+        for (let j = 0; j < 1 + Math.floor(R(8) * 3); j++) { const uc = ua + 0.6 + R(9 + j) * (ub - ua - 1.6), tc = tm + 0.04 + R(12 + j) * (tb - tm - 0.12); prism(A("rrAC"), rect(uc, uc + 0.9, tc, tc + 0.6 / D), h - 1.1, h - 0.45); } }
+      else { // kitchen add-on: its own small pitched roof one storey down
+        const k2 = Math.floor(R(14) * RV.length); face(A(roofTexFor(k2, 2)), V3(ua, tm + 0.01, h - 2.1), V3(ub, tm + 0.01, h - 2.1), V3(ub, tb, h - 3.0), V3(ua, tb, h - 3.0), UV);
+        inner(A("rrWall"), rect(ua, ub, tm, tb), h - 3.0, h - 0.05); }
+      // water tank on the main roof (cylinder), sometimes two
+      for (let j = 0; j < (R(15) > 0.75 ? 2 : R(15) > 0.2 ? 1 : 0); j++) { const uc = ua + 0.9 + R(16 + j) * (ub - ua - 1.8), tc = tm - 0.08 - R(18 + j) * 0.15, c = P(uc, vAt(tc)), rr = 0.55 + R(20 + j) * 0.25, ring = [];
+        for (let q = 0; q < 10; q++) { const a = q / 10 * Math.PI * 2; ring.push([c[0] + Math.cos(a) * rr, -(c[1] + Math.sin(a) * rr)]); }
+        const ty = h + 0.1; const tk = R(22 + j) > 0.6 ? "rrTankB" : R(22 + j) > 0.25 ? "rrTankW" : "rrTankY"; prism(A(tk), signedArea(ring) > 0 ? ring : ring.reverse(), ty, ty + 1.2 + rr); }
+      // party wall up between this unit and the next, stepping down over the back half
+      if (i < n - 1) { const uc = u0 + (i + 1) * uw; prism(A("rrParty"), rect(uc - 0.18, uc + 0.18, 0.02, tm), h - 2.7, h + 0.75); prism(A("rrParty"), rect(uc - 0.15, uc + 0.15, tm, 0.99), h - 2.7, h - 0.2); }
+    }
   }
   // ---------- Permas extras: schools, petrol stations, the vaulted roof over Jalan Permas 9/1–9/3 ----------
   const PJX = MAP === "permas" ? (() => {
