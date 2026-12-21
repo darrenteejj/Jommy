@@ -1788,7 +1788,7 @@ var PJ = (() => {
     return `${(m / 1e3).toFixed(1)} km`;
   }
   function directionsUrl(dest, placeId) {
-    const p = new URLSearchParams({ api: "1", destination: `${dest.lat},${dest.lng}`, travelmode: "walking" });
+    const p = new URLSearchParams({ api: "1", destination: `${dest.lat},${dest.lng}` });
     if (placeId) p.set("destination_place_id", placeId);
     return `https://www.google.com/maps/dir/?${p.toString()}`;
   }
