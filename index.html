@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 .mmenu[hidden]{display:none}
 body:has(#mapMenu:not([hidden])) .topsheet{visibility:hidden} /* hide the Top Rated list while the area menu is open; it comes back for the new area */
 .mitem{display:flex;align-items:center;gap:12px;border:0;background:none;padding:8px 10px;border-radius:16px;text-align:left;cursor:pointer;font-family:var(--sf);color:#1f1d1b}
-.mitem:active,.mitem.on{background:var(--tint,#f3eef0)}.mitem[data-id=permas]{--tint:#E3E8D5}.mitem[data-id=ksl]{--tint:#d4e8f7}.mitem[data-id=pelangi]{--tint:#f8f0cf}.mitem[data-id=molek]{--tint:#fbe3d6}.mitem[data-id=oldtown]{--tint:#e9dfcf}.mitem[data-id=austin]{--tint:#e6def6}.mitem[data-extra=southkey] img{background:#f8d4dc}
+.mitem:active,.mitem.on{background:var(--tint,#f3eef0)}.mitem[data-id=permas],.mitem[data-id=permasjb]{--tint:#E3E8D5}.mitem[data-id=ksl]{--tint:#d4e8f7}.mitem[data-id=pelangi]{--tint:#f8f0cf}.mitem[data-id=molek]{--tint:#fbe3d6}.mitem[data-id=oldtown]{--tint:#e9dfcf}.mitem[data-id=austin]{--tint:#e6def6}.mitem[data-extra=southkey] img{background:#f8d4dc}
 .mitem img{width:46px;height:46px;object-fit:contain;border-radius:14px;background:var(--tint,#f3eef0)}
 .mitem b{display:block;font:600 16.5px/1.2 var(--sf);letter-spacing:-.015em}.mitem small{display:block;font:400 13px/1.3 var(--sf);color:#6a6360;margin-top:2px}
 .mitem .tick{margin-left:auto;color:var(--plum);font-weight:700}
@@ -145,7 +145,7 @@ body:has(#mapMenu:not([hidden])) .topsheet{visibility:hidden} /* hide the Top Ra
 .sh-url{font:15px/1.2 system-ui,sans-serif;padding:11px 12px;border-radius:12px;border:1px solid #e2d4bd;background:#fffaf2;width:100%;color:#6b5a48}
 .sh-note{margin:8px 2px 0;font-weight:600;color:#3f7a3a;min-height:1em;font-size:14px}.sh-note:empty{display:none}
 .sheet h2{margin:2px 36px 0 0;font:700 21px/1.15 var(--serif)}
-.sheet .rating{margin:2px 0 0;font-size:13px;font-weight:700;color:#B8741E}.sheet .rating span{font-weight:500;color:var(--muted)}
+.sheet .rating{margin:2px 0 0;font-size:13px;font-weight:700;color:#B8741E}.sheet .rating.rec{color:#6b4e9b;font-weight:650}.sheet .rating span{font-weight:500;color:var(--muted)}
 .sheet .zh{margin:1px 0 0;color:var(--muted);font-size:14px}
 .sheet .venue{margin:4px 0 0;font-weight:650;font-size:14.5px}
 .sheet .meta{margin:4px 0 0;font-size:14px}
@@ -187,12 +187,12 @@ body:has(#mapMenu:not([hidden])) .topsheet{visibility:hidden} /* hide the Top Ra
 .hcard{position:relative;display:block;height:clamp(176px,48vw,210px);border-radius:30px;overflow:hidden;color:#26221f;text-decoration:none;box-shadow:0 10px 26px rgba(70,40,50,.10),0 1px 3px rgba(70,40,50,.08),inset 0 0 0 1px rgba(255,255,255,.7);animation:pickIn .5s both;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
 .hcard:nth-child(2){animation-delay:.07s}.hcard:nth-child(3){animation-delay:.14s}
 .hcard:active{transform:scale(.985)}.hcard:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
-.hcard[data-id=permas]{background:#e4f8c8}.hcard[data-id=southkey]{background:#f8d4dc;--wash:rgba(249,214,222,.9)}.hcard[data-id=ksl]{background:#c2e5fc}.hcard[data-id=pelangi]{background:#fdf6cc}.hcard[data-id=molek]{background:#fce8db}.hcard[data-id=oldtown]{background:#f9e9e9}.hcard[data-id=austin]{background:#e5d9fb}
+.hcard[data-id=permas],.hcard[data-id=permasjb]{background:#e4f8c8}.hcard[data-id=southkey]{background:#f8d4dc;--wash:rgba(249,214,222,.9)}.hcard[data-id=ksl]{background:#c2e5fc}.hcard[data-id=pelangi]{background:#fdf6cc}.hcard[data-id=molek]{background:#fce8db}.hcard[data-id=oldtown]{background:#f9e9e9}.hcard[data-id=austin]{background:#e5d9fb}
 .hcard .hmap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 .hcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--wash) 0,var(--wash) 36%,transparent 68%)}
-.hcard[data-id=permas]{--wash:rgba(236,250,216,.96)}.hcard[data-id=ksl]{--wash:rgba(214,237,253,.96)}.hcard[data-id=pelangi]{--wash:rgba(254,248,218,.96)}.hcard[data-id=molek]{--wash:rgba(253,236,226,.96)}.hcard[data-id=oldtown]{--wash:rgba(249,233,233,.96)}.hcard[data-id=austin]{--wash:rgba(229,217,251,.96)}
+.hcard[data-id=permas],.hcard[data-id=permasjb]{--wash:rgba(236,250,216,.96)}.hcard[data-id=ksl]{--wash:rgba(214,237,253,.96)}.hcard[data-id=pelangi]{--wash:rgba(254,248,218,.96)}.hcard[data-id=molek]{--wash:rgba(253,236,226,.96)}.hcard[data-id=oldtown]{--wash:rgba(249,233,233,.96)}.hcard[data-id=austin]{--wash:rgba(229,217,251,.96)}
 .hcard .hmascot{position:absolute;z-index:2;width:auto;filter:drop-shadow(0 6px 10px rgba(40,20,20,.20));pointer-events:none}
-.hcard[data-id=permas] .hmascot{right:-4%;bottom:-6%;height:100%}
+.hcard[data-id=permas] .hmascot,.hcard[data-id=permasjb] .hmascot{right:-4%;bottom:-6%;height:100%}
 .hcard[data-id=ksl] .hmascot{right:-2px;bottom:-2px;height:96%}
 .hcard[data-id=pelangi] .hmascot{right:-3%;bottom:-8%;height:98%}.hcard[data-id=southkey] .hmascot{right:-1%;bottom:-4%;height:104%}.hcard[data-id=molek] .hmascot{right:1%;bottom:-6%;height:104%}.hcard[data-id=oldtown] .hmascot{right:0;bottom:-4%;height:100%}.hcard[data-id=austin] .hmascot{right:0;bottom:-4%;height:100%}
 .hcard .htext{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:0 0 0 22px;width:58%;user-select:text;-webkit-user-select:text}
@@ -286,6 +286,7 @@ body:has(#mapMenu:not([hidden])) .topsheet{visibility:hidden} /* hide the Top Ra
 <script src="molek/food.js"></script>
 <script src="oldtown/food.js"></script>
 <script src="austin/food.js"></script>
+<script src="permasjb/food.js"></script>
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -298,6 +299,9 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const MAPS = {
   permas: { id: "permas", title: "Permas Jaya", sub: "Permas Jaya · 百万镇", en: "Permas Jaya", zh: "百万镇", world: "world.json", shot: "maps/permas.webp", blurb: "Shophouse rows, AEON, the golf course and the Senibong coast",
     data: () => ({ restaurants: PJ.restaurants, dishes: PJ.dishes, centre: PJ.PERMAS_JAYA_CENTRE }) },
+  permasjb: { id: "permasjb", title: "Permas JB", sub: "Permas Jaya · no Google data", en: "Permas JB", zh: "百万镇（无 Google 数据）", world: "world.json", shot: "maps/permasjb.webp", noGoogle: true,
+    blurb: "Test copy of Permas Jaya built with no Google data: OpenStreetMap pins, ranked by independent reviews",
+    data: () => window.PERMASJB },
   ksl: { id: "ksl", title: "KSL & Taman Abad", sub: "KSL City · Taman Abad", en: "KSL City · Taman Abad", world: "ksl/world.json", shot: "maps/ksl.webp", blurb: "KSL City Mall, Holiday Villa and the Taman Century shophouses",
     data: () => window.KSL },
   pelangi: { id: "pelangi", title: "Taman Pelangi", sub: "Taman Pelangi · 彩虹花园", en: "Taman Pelangi", zh: "彩虹花园", world: "pelangi/world.json", shot: "maps/pelangi.webp", blurb: "Jalan Sri Pelangi cafés, Pelangi Leisure Mall and the Jalan Biru food centre",
@@ -320,7 +324,7 @@ function choose(id) {
   startMap(id).catch((e) => { console.error(e); const ld = document.getElementById("loading"); if (ld) ld.textContent = "The map couldn't load: " + e.message; });
 }
 function showPicker() {
-  const MASCOT = { permas: "home/mascot-permas.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp", molek: "home/mascot-molek.webp", oldtown: "home/mascot-oldtown.webp", austin: "home/mascot-austin.webp" };
+  const MASCOT = { permas: "home/mascot-permas.webp", permasjb: "home/mascot-permasjb.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp", molek: "home/mascot-molek.webp", oldtown: "home/mascot-oldtown.webp", austin: "home/mascot-austin.webp" };
   $("#maps").innerHTML = Object.values(MAPS).map((m) => { let n = "—"; try { const d = m.data(); if (d && d.restaurants) n = d.restaurants.filter((r) => r.lat != null).length; } catch (e) {}
     return `<a class="hcard" data-id="${m.id}" href="#${m.id}"><img class="hmap" src="home/map-${m.id}.webp" alt="" draggable="false">${MASCOT[m.id] ? `<img class="hmascot" src="${MASCOT[m.id]}" alt="" draggable="false">` : ""}<span class="htext"><h3>${esc(m.title).replace(" &amp; ", " &amp;<br>").replace(/^(Permas|Taman) /, "$1<br>")}</h3><span class="hcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg>${n} local favourites</span><span class="hgo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.2 15.3 10l-4.8 4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>`; }).join("");
   $("#maps").insertAdjacentHTML("beforeend", EXTRA_MAPS.map((m) => `<a class="hcard" data-id="${m.id}" data-href="${m.href}" href="${m.href}"><img class="hmap" src="home/map-${m.id}.webp" alt="" draggable="false"><img class="hmascot" src="home/mascot-${m.id}.webp" alt="" draggable="false"><span class="htext"><h3>${m.html}</h3><span class="hcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg>${m.count} local favourites</span><span class="hgo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.2 15.3 10l-4.8 4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>`).join(""));
@@ -329,7 +333,8 @@ function showPicker() {
 }
 
 async function main(MAP) {
-  const M = MAPS[MAP], DATA = M.data();
+  const PERMASLIKE = MAP === "permas" || MAP === "permasjb"; // the Google-free test copy shares the Permas world and styling
+  const M = MAPS[MAP], DATA = M.data(); const RTS = M.noGoogle ? {} : RATINGS; // no Google ratings at all on a Google-free map
   // a world fetched in the background while another map was open is kept for this tab, so switching skips the download
   let W = null; try { const c = sessionStorage.getItem("pj-world:" + M.world); if (c) W = JSON.parse(c); } catch (e) {}
   if (!W) W = await (await fetch(M.world)).json();
@@ -348,7 +353,7 @@ async function main(MAP) {
   const stage = $("#stage");
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.setClearColor(MAP === "permas" ? "#EEF0EB" : "#F5EEDF");
+  renderer.setClearColor(PERMASLIKE ? "#EEF0EB" : "#F5EEDF");
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -357,9 +362,9 @@ async function main(MAP) {
   const camera = new THREE.PerspectiveCamera(30, 1, 5, 60000);
   const PITCH = THREE.MathUtils.degToRad(Number(new URLSearchParams(location.search).get("pitch") ?? 36)); // tilt from straight down; north stays up
 
-  const hemi = new THREE.HemisphereLight(MAP === "permas" ? "#fcfdff" : "#fffaf0", MAP === "permas" ? "#dedcd6" : "#e6dac4", 0.6); scene.add(hemi);
+  const hemi = new THREE.HemisphereLight(PERMASLIKE ? "#fcfdff" : "#fffaf0", PERMASLIKE ? "#dedcd6" : "#e6dac4", 0.6); scene.add(hemi);
   const amb = new THREE.AmbientLight("#ffffff", 0.04); scene.add(amb);
-  const sun = new THREE.DirectionalLight(MAP === "permas" ? "#fffdf8" : "#fff4e2", 0.5);
+  const sun = new THREE.DirectionalLight(PERMASLIKE ? "#fffdf8" : "#fff4e2", 0.5);
   const SUN_DIR = new THREE.Vector3(-0.62, 1, 0.3).normalize(); // from the west-south-west: facades facing you stay lit, shadows fall east
   sun.castShadow = true;
   const maxTex = renderer.capabilities.maxTextureSize;
@@ -458,7 +463,7 @@ async function main(MAP) {
       g.rotateX(-Math.PI / 2); g.translate(0, top - depth - bevel, 0);
       const m = new THREE.Mesh(g, [mat("slabcap" + color, color), mat("slabside" + side, side)]); m.receiveShadow = true; scene.add(m); return m;
     };
-    mk(LIP, 7, MAP === "permas" ? "#E4E8E1" : "#EDE1C6", -0.05, MAP === "permas" ? "#EFEDE6" : "#F1E4C8"); // cream lip with a soft rounded edge
+    mk(LIP, 7, PERMASLIKE ? "#E4E8E1" : "#EDE1C6", -0.05, PERMASLIKE ? "#EFEDE6" : "#F1E4C8"); // cream lip with a soft rounded edge
     mk(SLAB - LIP, 5, "#D9C49C", -LIP - 6, "#D8C29A"); // warm tan body underneath
     // water spilling over the jagged sea edges: animated sheets down the slab side, a foam lip and a splash ring on the table
     if (W.falls && W.falls.length) {
@@ -507,13 +512,13 @@ async function main(MAP) {
   fill("park", "#BFDD9E", W.park, 0.12);
   fill("wood", "#A9D08A", W.wood, 0.16);
   fill("lawn", "#BCDC98", W.lawn || [], 0.18); // empty lawn east of Jalan Permas 10
-  fill("vacant", MAP === "permas" ? "#D8E0C2" : "#E6D2A6", W.vacant.map((v) => v.p), 0.14);
+  fill("vacant", PERMASLIKE ? "#D8E0C2" : "#E6D2A6", W.vacant.map((v) => v.p), 0.14);
   // hand-drawn ground, golf course and condo site (heights above the old 1 m ground datum)
   const handY = (v) => Math.max(0.1, v - 1.0);
   const SOFT = { rough: "#93CE72", fairway: "#AEDD8A", stripe: "#BDE59A", green: "#A4E38C", tee: "#AADF8C", bunker: "#F0E1AC", scrub: "#A9C47E" };
   for (const f of [...W.hand, ...W.golf, ...W.site]) {
     if (SOFT[f.k]) f.col = SOFT[f.k];
-    if (MAP === "permas" && !SOFT[f.k]) { const c = new THREE.Color(f.col), hsl = {}; c.getHSL(hsl); if (hsl.h > 0.06 && hsl.h < 0.17 && hsl.s < 0.6) { c.setHSL(0.1, hsl.s * 0.25, hsl.l); f.col = "#" + c.getHexString(); } }
+    if (PERMASLIKE && !SOFT[f.k]) { const c = new THREE.Color(f.col), hsl = {}; c.getHSL(hsl); if (hsl.h > 0.06 && hsl.h < 0.17 && hsl.s < 0.6) { c.setHSL(0.1, hsl.s * 0.25, hsl.l); f.col = "#" + c.getHexString(); } }
     const key = "h" + f.col; const acc = A(key); MATS[key] = mat(key, f.col);
     const r = XZ(f.p[0]); const y0 = handY(f.b), y1 = handY(f.h); if (y1 - y0 > 1.2) walls(acc, r, y0, y1); cap(acc, r, y1 + (f.k === "stripe" ? 0.02 : 0), f.p.slice(1).map(XZ));
   }
@@ -522,7 +527,7 @@ async function main(MAP) {
   const ROAD_Y = 0.42;
   // Permas Jaya Interchange: a diamond interchange (Wikipedia, FT35 junction list). The East Coast Parkway
   // mainline flies over Jalan Permas Utara/Selatan; the ramps meet the cross road at grade either side.
-  const EL = new Set(MAP === "permas" ? [492, 508, 490, 493, 502, 507, 503].filter((i) => W.roads[i] && W.roads[i].c === "trunk") : []);
+  const EL = new Set(PERMASLIKE ? [492, 508, 490, 493, 502, 507, 503].filter((i) => W.roads[i] && W.roads[i].c === "trunk") : []);
   const FLY_H = 7.5, sstep = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
   const hEl = (x) => FLY_H * Math.min(sstep((x - 40) / 225), sstep((730 - x) / 320)); // Street View: grassy ramps from ~x 40 (west) and ~x 730 (east)
   const VIA = (x) => x > 245 && x < 425; // open viaduct span over the junction and its slip roads; earth embankment either side
@@ -544,7 +549,7 @@ async function main(MAP) {
       W.roads.forEach((r, ri) => { if (r.c === "service" || EL.has(ri)) return; for (const p of [r.p[0], r.p[r.p.length - 1]]) { const k = Math.round(p[0] / 5) + ":" + Math.round(p[1] / 5); const L = J.get(k); if (new Set(L.map((o) => o.r)).size > 1) continue;
           for (let rj = 0; rj < W.roads.length; rj++) { const o = W.roads[rj]; if (o === r || o.c === "service" || EL.has(rj)) continue; for (let i = 1; i < o.p.length; i++) if (sd(p, o.p[i - 1], o.p[i]) < o.w / 2 + 1) { L.push({ r: o, p, arms: 2 }); break; } } } });
       const busy = (c) => ["tertiary", "secondary", "primary", "trunk"].includes(c);
-      const inCom = (p) => MAP === "permas" ? p[0] > -220 && p[0] < 340 && p[1] > -840 && p[1] < -220 : true;
+      const inCom = (p) => PERMASLIKE ? p[0] > -220 && p[0] < 340 && p[1] > -840 && p[1] < -220 : true;
       for (const L of J.values()) { const rs = new Set(L.map((o) => o.r)); const arms = [...rs].reduce((t, r) => t + Math.max(...L.filter((o) => o.r === r).map((o) => o.arms)), 0); if (rs.size < 2 || arms < 3) continue; const p = L[0].p; if (!(inCom(p) || L.some((o) => busy(o.r.c)))) continue; if ([...rs].some((r) => r.c === "trunk")) continue;
         const wid = Math.max(...[...rs].map((r) => r.w)), big = [...rs].sort((a, b) => b.w - a.w)[0]; let q = big.p.indexOf(L.find((o) => o.r === big).p); let o2; if (q < 0) { let bi = 1, bd = 1e9; for (let i = 1; i < big.p.length; i++) { const d = sd(p, big.p[i - 1], big.p[i]); if (d < bd) { bd = d; bi = i; } } o2 = [p[0] + big.p[bi][0] - big.p[bi - 1][0], p[1] + big.p[bi][1] - big.p[bi - 1][1]]; } else o2 = big.p[q === 0 ? 1 : q - 1]; const ang = Math.atan2(o2[1] - p[1], o2[0] - p[0]);
         const half = wid * 0.42, cu = Math.cos(ang), su = Math.sin(ang); YB.push({ x: p[0], y: p[1], cu, su, half }); const Pt = (a, b) => [p[0] + cu * a - su * b, -(p[1] + su * a + cu * b)];
@@ -588,7 +593,7 @@ async function main(MAP) {
         prism(pier, [[x - 1.6, -y0], [x + 1.6, -y0], [x + 1.6, -y1], [x - 1.6, -y1]], top - 1.3, top);
       }
     }
-    MATS.kerb = mat("kerb", MAP === "permas" ? "#ECEEEA" : "#F3ECDF"); MATS.road = mat("road", "#A4A7A9"); MATS.dash = mat("dash", "#FFFFFF");
+    MATS.kerb = mat("kerb", PERMASLIKE ? "#ECEEEA" : "#F3ECDF"); MATS.road = mat("road", "#A4A7A9"); MATS.dash = mat("dash", "#FFFFFF");
     // short fading grey stubs of the main roads leading in (outside the island)
     W.stubs.forEach((s) => {
       const P = XZ(s); let along = 0;
@@ -683,7 +688,7 @@ async function main(MAP) {
   const roofTex = canvasTex(64, 64, (g) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, 64, 64); g.fillStyle = "#e6e9ec"; for (let x = 0; x < 64; x += 8) g.fillRect(x, 0, 3, 64); }, 1, 1);
   MATS.silver = new THREE.MeshLambertMaterial({ color: "#D9DDE0", map: roofTex }); MATS.parapet = mat("parapet", "#C7CCD0"); MATS.canopy = mat("canopy", "#EFE6D4");
   MATS.towerWall = new THREE.MeshLambertMaterial({ color: "#F4F2EE", map: towerTex });
-  MATS.flatRoof = mat("flatRoof", MAP === "permas" ? "#D4D3CF" : "#D2CCC1"); MATS.bigWall = new THREE.MeshLambertMaterial({ color: "#ECE7DD", map: winTex }); MATS.bigRoof = mat("bigRoof", "#A9BCCD");
+  MATS.flatRoof = mat("flatRoof", PERMASLIKE ? "#D4D3CF" : "#D2CCC1"); MATS.bigWall = new THREE.MeshLambertMaterial({ color: "#ECE7DD", map: winTex }); MATS.bigRoof = mat("bigRoof", "#A9BCCD");
   MATS.kit = mat("kit", "#C9CED2");
 
   function hull(pts) { const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); } for (const q of p.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); } return lo.slice(0, -1).concat(up.slice(0, -1)); }
@@ -884,7 +889,7 @@ async function main(MAP) {
   // ---------- Permas Jaya shophouse rows (10/x commercial area) ----------
   // Facade style per row from Google Street View (Dec 2023 – Mar 2026); roof type per row from Google satellite view.
   // All rows: 4 storeys, ~6.7 m bays, shopfront under a covered five-foot way, signboard band, chamfered front corners.
-  const SR = MAP === "permas" ? (() => {
+  const SR = PERMASLIKE ? (() => {
     const inArea = (c) => c[0] > -200 && c[0] < 320 && c[1] > -820 && c[1] < -240;
     const PXM = 11, UH = 14.4;
     const STYLE = {}, ROOF = {};
@@ -972,7 +977,7 @@ async function main(MAP) {
   // ---------- realistic shophouse roofscape (test street: the five rows along one Permas street) ----------
   // every unit gets its own roof: its own sheet colour and age, rust and rain streaks, a lower messy back half
   // (light well, zinc lean-to, kitchen add-on), water tanks and aircon units, and a party wall between neighbours
-  const REAL_ROWS = MAP === "permas" ? new Set([28, 66, 65, 718, 721, 724]) : new Set();
+  const REAL_ROWS = PERMASLIKE ? new Set([28, 66, 65, 718, 721, 724]) : new Set();
   const RV = [ // [base, seam, kind]: clean light standing-seam metal (satellite, Dec 2026), each unit a slightly different white/grey
     ["#E6E5E0", "#D2D1CB", "metal"], ["#DEDDD8", "#CACAC4", "metal"], ["#EAE9E4", "#D6D5D0", "metal"], ["#D6D6D2", "#C2C2BD", "metal"], ["#E1DFD8", "#CDCAC2", "metal"],
     ["#D9DADA", "#C5C6C6", "metal"], ["#E4E2DA", "#D0CEC5", "metal"], ["#CFCFCB", "#BBBBB7", "metal"]];
@@ -1019,7 +1024,7 @@ async function main(MAP) {
     }
   }
   // ---------- Permas extras: schools, petrol stations, the vaulted roof over Jalan Permas 9/1–9/3 ----------
-  const PJX = MAP === "permas" ? (() => {
+  const PJX = PERMASLIKE ? (() => {
     const cen = (b) => b.r.reduce((s, p) => [s[0] + p[0] / b.r.length, s[1] + p[1] / b.r.length], [0, 0]);
     // the two school compounds west of the Renaissance: wings with one consistent dark red roof (satellite view)
     // petrol stations (Google Maps positions); the old generic canopies they replace are skipped
@@ -1075,7 +1080,7 @@ async function main(MAP) {
   // ---------- Parkland by the River: giant construction site (from Darren's street photo, 10 Dec 2026) ----------
   // green-netted podium, a long west slab with three taller stair cores, a taller east tower, blue PARKLAND hoarding
   // banners at the tower bases, green safety netting wrapping every tower top, three tower cranes and a site hoist
-  const PKL = MAP === "permas" ? W.landmarks.find((l) => l.id === "parkland-by-the-river") : null;
+  const PKL = PERMASLIKE ? W.landmarks.find((l) => l.id === "parkland-by-the-river") : null;
   if (PKL) {
     const r0 = PKL.r0 || (PKL.r0 = PKL.parts[0].r), c0 = [r0.reduce((a, q) => a + q[0], 0) / 4, r0.reduce((a, q) => a + q[1], 0) / 4];
     const hu = [(r0[0][0] - r0[3][0]) / 2, (r0[0][1] - r0[3][1]) / 2], hv = [(r0[0][0] - r0[1][0]) / 2, (r0[0][1] - r0[1][1]) / 2];
@@ -1185,7 +1190,7 @@ async function main(MAP) {
 
 
   // ---------- three corner shops at Jalan Permas 10/5 × 10/6, from Darren's Street View photos ----------
-  if (MAP === "permas") {
+  if (PERMASLIKE) {
     const J = [-5, -523]; // the junction
     const clipX = (r, x, keepBelow) => { const out = []; for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; const ia = keepBelow ? a[0] <= x : a[0] >= x, ib = keepBelow ? b[0] <= x : b[0] >= x; if (ia) out.push(a); if (ia !== ib) { const t = (x - a[0]) / (b[0] - a[0]); out.push([x, a[1] + (b[1] - a[1]) * t]); } } return out; };
     const PX = 24;
@@ -1445,7 +1450,7 @@ async function main(MAP) {
   }
 
   // ---------- Permas City: open-air car park between the two north–south shop rows (Darren's satellite, 29 Nov 2026) ----------
-  if (MATS.lot && MAP === "permas") {
+  if (MATS.lot && PERMASLIKE) {
     const L = { x0: -77, x1: -42, y0: -644, y1: -566 };
     cap(A("lot"), [[L.x0, -L.y0], [L.x1, -L.y0], [L.x1, -L.y1], [L.x0, -L.y1]], ROAD_Y + 0.02);
     const NC = 8; let k = 0;
@@ -1548,7 +1553,7 @@ async function main(MAP) {
   }
 
   // ---------- The Straits View DUO: twin towers on a big podium, under construction behind blue hoarding (Darren, 30 Nov 2026) ----------
-  if (MAP === "permas") {
+  if (PERMASLIKE) {
     const R = (x0, y0, x1, y1) => [[x0, -y0], [x1, -y0], [x1, -y1], [x0, -y1]];
     mat("duoDirt", "#CDB894"); mat("duoConc", "#B8B4AC"); mat("duoForm", "#D9772F"); mat("hoardTop", "#F4F2EC"); mat("cabinB", "#3E78B5"); mat("crane", "#E8A021");
     const hoTex = canvasTex(64, 16, (g) => { g.fillStyle = "#2F6FA8"; g.fillRect(0, 0, 64, 16); g.fillStyle = "#F4F2EC"; g.fillRect(0, 11, 64, 2); });
@@ -1596,7 +1601,7 @@ async function main(MAP) {
   }
 
   // ---------- abandoned unfinished tower by the Senibong shore (hand-placed from Darren's satellite view, 29 Nov 2026) ----------
-  if (MAP === "permas") {
+  if (PERMASLIKE) {
     mat("abConc2", "#CFCCC5"); mat("abDark2", "#9A968E"); mat("abRust", "#9A6A4A"); mat("vine", "#6E9A55"); mat("vineD", "#557F43");
     // light weathered concrete, empty window holes, a few gaping bays, rust and rain streaks
     const abTex = canvasTex(256, 256, (g) => { g.fillStyle = "#D2CFC8"; g.fillRect(0, 0, 256, 256);
@@ -1989,7 +1994,7 @@ async function main(MAP) {
     "hongdae-ip-gu": [4.1, 489, "7 Dec 2026"], "senibong-bay-seafood": [4.5, 4930, "7 Dec 2026"], "selera-senibong": [4.1, 4667, "7 Dec 2026"],
     // Permas City, added 8 Dec 2026 from each outlet's Google Maps listing
     "reset-rule-cafe": [4.9, 230, "8 Dec 2026"], "kotaku-coffee": [5.0, 11, "8 Dec 2026"], "m5-cafe": [4.9, 242, "8 Dec 2026"], "edwards-permas-city": [4.7, 1425, "8 Dec 2026"], "sugar-lips-permas": [4.5, 72, "8 Dec 2026"], "suriyan-kitchen": [4.4, 754, "8 Dec 2026"], "the-toast-permas": [4.2, 1854, "8 Dec 2026"], "sheng-yan": [4.0, 31, "8 Dec 2026"], "9-food-street": [4.5, 6, "8 Dec 2026"] };
-  const rateL = (r) => (RATINGS[r.id] ? `, ${RATINGS[r.id][0].toFixed(1)}/5` : "");
+  const rateL = (r) => (RTS[r.id] ? `, ${RTS[r.id][0].toFixed(1)}/5` : "");
   // ---------- Google Maps links: open the shop's own listing, never a bare coordinate pin ----------
   // place ID → that listing; Google CID (read off the shop's Maps page) → that listing; otherwise a search for the shop's
   // name and street address, which Google resolves to the listing.
@@ -2044,26 +2049,27 @@ async function main(MAP) {
   // ---------- Top rated: fast browse of the map's best-rated places by their Google Maps rating (Permas first) ----------
   { const tb = $("#topBtn"), ts = $("#topSheet"); const TS = (window.TOPST = window.TOPST || (() => { let t = null; try { t = sessionStorage.getItem("jm-top"); sessionStorage.removeItem("jm-top"); } catch (e) {} return { open: !!t, tab: t || "best" }; })()); let info = false; // the list follows you when you switch area
     let tab = TS.tab;
-    if (tb && ts && DATA.restaurants.some((r) => r.lat != null && RATINGS[r.id])) { tb.hidden = false;
+    const NG = !!M.noGoogle, RT = (r) => (NG ? (r.recs ? [r.recs, null, ""] : null) : RTS[r.id]); // a Google-free map ranks by how many independent reviews back each pick
+    if (tb && ts && DATA.restaurants.some((r) => r.lat != null && RT(r))) { tb.hidden = false;
       const dishOf = (r) => DATA.dishes.find((d) => d.id === r.defaultDishId) || DATA.dishes.find((d) => d.restaurantId === r.id);
-      const items = () => DATA.restaurants.filter((r) => r.lat != null && RATINGS[r.id]).map((r) => ({ r, d: dishOf(r), rt: RATINGS[r.id], w: llw(r.lat, r.lng) })).filter((x) => x.d);
+      const items = () => DATA.restaurants.filter((r) => r.lat != null && RT(r)).map((r) => ({ r, d: dishOf(r), rt: RT(r), w: llw(r.lat, r.lng) })).filter((x) => x.d);
       const close = () => { ts.hidden = true; TS.open = false; tb.setAttribute("aria-expanded", "false"); fabs.classList.remove("away"); };
       const paint = () => {
         let L = items(); const here = userLoc ? llw(userLoc.lat, userLoc.lng) : { x: view.tx, z: view.tz };
         // weighted score: a place with few reviews is pulled toward the map's average, so 5.0 from 11 reviews can't outrank 4.9 from 1,200
         const C = L.reduce((t, x) => t + x.rt[0], 0) / (L.length || 1), Mw = 100; for (const x of L) { x.n = x.rt[1] || 0; x.sc = (x.n * x.rt[0] + Mw * C) / (x.n + Mw); } // unknown count = no evidence, so it sits at the average
-        if (tab === "best") L.sort((a, b) => b.sc - a.sc || b.rt[0] - a.rt[0] || b.n - a.n);
+        if (tab === "best") L.sort(NG ? ((a, b) => b.rt[0] - a.rt[0] || nmR(a.r).localeCompare(nmR(b.r))) : ((a, b) => b.sc - a.sc || b.rt[0] - a.rt[0] || b.n - a.n));
         else if (tab === "popular") L.sort((a, b) => b.n - a.n || b.rt[0] - a.rt[0]);
         else { for (const x of L) x.dist = Math.hypot(x.w.x - here.x, x.w.z - here.z); L.sort((a, b) => a.dist - b.dist); }
         const dates = [...new Set(items().map((x) => x.rt[2]))];
         const km = (m) => (m < 950 ? Math.round(m / 10) * 10 + " m" : (m / 1000).toFixed(1) + " km");
-        const T = ZH ? { h: (M.zh || M.en) + " 高分美食", sub: "根据 Google 地图评分", best: "最高分", pop: "最热门", near: "附近", rv: "条评价" } : { h: "Top Rated in " + M.en, sub: "Based on Google Maps ratings", best: "Highest Rated", pop: "Popular", near: "Nearby", rv: "reviews" };
+        const T = NG ? (ZH ? { h: (M.zh || M.en) + " 推荐美食", sub: "按独立食评推荐次数排序", best: "最多推荐", pop: "", near: "附近", rv: "" } : { h: "Our picks in " + M.en, sub: "Ranked by how many independent reviews recommend them", best: "Most recommended", pop: "", near: "Nearby", rv: "" }) : ZH ? { h: (M.zh || M.en) + " 高分美食", sub: "根据 Google 地图评分", best: "最高分", pop: "最热门", near: "附近", rv: "条评价" } : { h: "Top Rated in " + M.en, sub: "Based on Google Maps ratings", best: "Highest Rated", pop: "Popular", near: "Nearby", rv: "reviews" };
         ts.innerHTML = `<button class="grab" aria-label="Close"></button>
           <div class="ts-head"><div class="ts-cup" aria-hidden="true">🏆</div><div><h2>${esc(T.h)}</h2><p>${esc(T.sub)}</p></div>
             <div class="ts-btns"><button class="ts-i" aria-label="About these ratings" aria-pressed="${info}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 11v6M12 7.2v.1"/></svg></button><button class="ts-x" aria-label="Close">${ICON.x}</button></div></div>
-          ${info ? `<p class="ts-info">${ZH ? "评分与评价数取自各店的 Google 地图页面（" + esc(dates.join("、")) + "）。最高分排名会考虑评价数量，评价太少的店不会排到最前。没有 Google 评分的店不列入。" : "Star ratings and review counts are read off each place's Google Maps listing (" + esc(dates.join(", ")) + "). Highest Rated weighs the stars by how many reviews back them, so a place needs plenty of reviews to reach the top; where Google doesn't show the review count, the place is ranked by its stars at an average weight. Places without a Google rating aren't listed. Nearby sorts by distance from " + (userLoc ? "you" : "the middle of the map") + "."}</p>` : ""}
+          ${info && NG ? `<p class="ts-info">${ZH ? "这里没有使用任何 Google 数据。每家店按推荐它的独立食评（Eatbook、Seth Lui、Johor Kaki、YouTube 美食视频等）数量排序。想看 Google 评分，请在店家卡片点“Google 地图”。" : "No Google data is used here. Each place is ranked by how many independent food reviews (Eatbook, Seth Lui, Johor Kaki, food videos) recommend it. For Google’s star rating, tap Google Maps on the place card."}</p>` : ""}${info && !NG ? `<p class="ts-info">${ZH ? "评分与评价数取自各店的 Google 地图页面（" + esc(dates.join("、")) + "）。最高分排名会考虑评价数量，评价太少的店不会排到最前。没有 Google 评分的店不列入。" : "Star ratings and review counts are read off each place's Google Maps listing (" + esc(dates.join(", ")) + "). Highest Rated weighs the stars by how many reviews back them, so a place needs plenty of reviews to reach the top; where Google doesn't show the review count, the place is ranked by its stars at an average weight. Places without a Google rating aren't listed. Nearby sorts by distance from " + (userLoc ? "you" : "the middle of the map") + "."}</p>` : ""}
           <div class="ts-tabs" role="tablist"><button data-t="best" aria-pressed="${tab === "best"}">⭐ ${T.best}</button>${items().some((x) => x.rt[1]) ? `<button data-t="popular" aria-pressed="${tab === "popular"}">🔥 ${T.pop}</button>` : ""}<button data-t="near" aria-pressed="${tab === "near"}">📍 ${T.near}</button></div>
-          <ol class="ts-list">${L.map((x, i) => `<li><button data-r="${esc(x.r.id)}" data-d="${esc(x.d.id)}"><span class="ts-rank ${i < 3 ? "r" + (i + 1) : ""}">${i + 1}</span><img src="${esc(x.d.illustration)}" alt="" loading="lazy"><span class="ts-txt"><b>${esc(nmD(x.d, PJ.pinDishLabel(x.r, x.d)))}</b><i>${esc(nmR(x.r, PJ.pinShopLabel(x.r)))}</i></span><span class="ts-rate"><em>★</em> ${x.rt[0].toFixed(1)}<small>${tab === "near" ? km(x.dist) : (x.rt[1] != null ? "(" + x.rt[1].toLocaleString("en-US") + ")" : "")}</small></span><svg class="ts-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join("")}</ol>`;
+          <ol class="ts-list">${L.map((x, i) => `<li><button data-r="${esc(x.r.id)}" data-d="${esc(x.d.id)}"><span class="ts-rank ${i < 3 ? "r" + (i + 1) : ""}">${i + 1}</span><img src="${esc(x.d.illustration)}" alt="" loading="lazy"><span class="ts-txt"><b>${esc(nmD(x.d, PJ.pinDishLabel(x.r, x.d)))}</b><i>${esc(nmR(x.r, PJ.pinShopLabel(x.r)))}</i></span><span class="ts-rate">${NG ? `<em>📰</em> ${x.rt[0]}<small>${tab === "near" ? km(x.dist) : (ZH ? "篇食评" : x.rt[0] > 1 ? "reviews" : "review")}</small>` : `<em>★</em> ${x.rt[0].toFixed(1)}<small>${tab === "near" ? km(x.dist) : (x.rt[1] != null ? "(" + x.rt[1].toLocaleString("en-US") + ")" : "")}</small>`}</span><svg class="ts-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join("")}</ol>`;
         ts.querySelector(".grab").onclick = close; ts.querySelector(".ts-x").onclick = close;
         ts.querySelector(".ts-i").onclick = () => { info = !info; paint(); };
         for (const b of ts.querySelectorAll(".ts-tabs button")) b.onclick = () => { tab = TS.tab = b.dataset.t; paint(); ts.querySelector(".ts-list").scrollTop = 0; };
@@ -2109,14 +2115,14 @@ async function main(MAP) {
       <div class="sheet-main"><div class="thumb"><img src="${esc(dish.illustration)}" alt=""></div>
         <div>${r.xhsUrl ? '<span class="badge xhs">Recommended on 小红书</span>' : ""}
           <h2>${esc(nmD(dish))}</h2>${altD(dish) ? `<p class="zh">${esc(altD(dish))}</p>` : ""}
-          <p class="venue">${esc(nmR(r))}${altR(r) ? " " + esc(altR(r)) : ""}</p>${RATINGS[r.id] ? `<p class="rating">★ ${RATINGS[r.id][0].toFixed(1)}/5 · ${RATINGS[r.id][1] != null ? RATINGS[r.id][1].toLocaleString("en") + " Google reviews" : "review count not shown by Google"} <span>(checked ${RATINGS[r.id][2] || "2 Dec 2026"})</span></p>` : ""}
+          <p class="venue">${esc(nmR(r))}${altR(r) ? " " + esc(altR(r)) : ""}</p>${M.noGoogle && r.recBy ? `<p class="rating rec">📰 ${ZH ? "推荐来源：" : "Recommended by "}${esc(r.recBy)}</p>` : ""}${RTS[r.id] ? `<p class="rating">★ ${RTS[r.id][0].toFixed(1)}/5 · ${RTS[r.id][1] != null ? RTS[r.id][1].toLocaleString("en") + " Google reviews" : "review count not shown by Google"} <span>(checked ${RTS[r.id][2] || "2 Dec 2026"})</span></p>` : ""}
           <p class="meta"><span class="price${dish.priceRM === null ? " unknown" : ""}">${dish.priceRM !== null ? fmtRM(dish.priceRM) : "Price not verified"}</span><span class="dotsep">·</span><span class="open ${o.known ? (o.open ? "is-open" : "is-closed") : "unknown"}">${o.known ? esc(o.label) : "Hours unknown"}</span></p>
           <p class="addr">${esc(r.address)}</p>
           ${userLoc ? `<p class="dist">${PJ.fmtDistance(PJ.distanceM(origin(), r))} from you</p>` : ""}</div></div>
       <div class="actions"><a class="btn solid" href="${esc(gmPlace(r))}" target="_blank" rel="noopener noreferrer">${ICON.pin} Google Maps</a><a class="btn ghost" href="${esc(gmDir(r))}" target="_blank" rel="noopener noreferrer">${ICON.dir} Directions</a><button class="btn ghost share" id="shareBtn" type="button">${ICON.share} ${ZH ? "分享" : "Share"}</button></div>
       ${r.xhsUrl ? `<a class="btn xhs-link" href="${esc(r.xhsUrl)}" target="_blank" rel="noopener noreferrer">${r.xhsKind === "post" ? "View on 小红书" : "Find on 小红书"} ↗</a>` : ""}
       ${expanded ? `<div class="more">
-        <dl class="facts">${r.unit ? `<dt>Where</dt><dd>${esc(r.unit)}</dd>` : ""}<dt>Address</dt><dd>${esc(r.address)}</dd>${r.mapsNote ? `<dt>Maps</dt><dd>${esc(r.mapsNote)}</dd>` : ""}</dl>
+        <dl class="facts">${r.unit ? `<dt>Where</dt><dd>${esc(r.unit)}</dd>` : ""}<dt>Address</dt><dd>${esc(r.address)}</dd>${r.mapsNote ? `<dt>Maps</dt><dd>${esc(r.mapsNote)}</dd>` : ""}${M.noGoogle && r.coordSource ? `<dt>${ZH ? "位置" : "Pin"}</dt><dd>${esc(r.coordSource)}</dd>` : ""}</dl>
         ${others.length ? `<h3>Also here</h3><ul>${others.map((d) => `<li><button data-d="${esc(d.id)}" ${elig.has(d.id) ? "" : "disabled"}><img src="${esc(d.illustration)}" alt=""><span><b>${esc(nmD(d))}</b><small>${altD(d) ? esc(altD(d)) + " · " : ""}${d.priceRM !== null ? fmtRM(d.priceRM) : "price not verified"}${elig.has(d.id) ? "" : " · hidden by filters"}</small></span></button></li>`).join("")}</ul>` : ""}
         ${dish.blurb ? `<p class="small">${esc(dish.blurb)}</p>` : ""}
         <dl class="facts"><dt>Price</dt><dd>${dish.priceRM !== null ? `${fmtRM(dish.priceRM)} · ${dish.priceSourceUrl ? `<a href="${esc(dish.priceSourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(dish.priceSource)}</a>` : esc(dish.priceSource || "")} · checked ${fmtDate(dish.priceCheckedOn)}` : esc(dish.priceNote || "Not verified")}</dd>
@@ -2192,7 +2198,7 @@ async function main(MAP) {
     // candidate boxes for every pin (art + ticket + stem + dot), anchored on the dot
     const items = pins.map((p) => {
       const [sx, sy, sz] = project(p.w.x, ROAD_Y, p.w.z);
-      const dishL = nmD(p.dish, PJ.pinDishLabel(p.restaurant, p.dish)), shopL = nmR(p.restaurant, PJ.pinShopLabel(p.restaurant)), rate = RATINGS[p.restaurant.id] ? RATINGS[p.restaurant.id][0].toFixed(1) : "";
+      const dishL = nmD(p.dish, PJ.pinDishLabel(p.restaurant, p.dish)), shopL = nmR(p.restaurant, PJ.pinShopLabel(p.restaurant)), rate = RTS[p.restaurant.id] ? RTS[p.restaurant.id][0].toFixed(1) : "";
       const tw = Math.max(measure(dishL, dishPx, 700), measure(shopL, shopPx, 600) + (rate ? measure("★ " + rate, shopPx, 700) + 8 : 0)) + 22;
       const h = icon + 30 * ts + 18; const w = Math.max(icon * 0.86, tw);
       return { p, rate, sx, sy, vis: sz < 1 && sx > -120 && sx < innerWidth + 120 && sy > -40 && sy < innerHeight + 240, dishL, shopL, w, h, box: [sx - w / 2, sy - h, sx + w / 2, sy + 6] };
@@ -2211,7 +2217,7 @@ async function main(MAP) {
     if (street) {
       // place labels best-first; a label that would overlap one already placed slides sideways,
       // and if it still can't fit it shrinks to just its orange dot (tap it, or zoom in, to see it)
-      const rank = (it) => (it.p.restaurant.id === selected?.rid ? 1e6 : 0) + (RATINGS[it.p.restaurant.id]?.[0] || 3.5) * 1000 + Math.min(999, RATINGS[it.p.restaurant.id]?.[1] || 0) / 1000;
+      const rank = (it) => (it.p.restaurant.id === selected?.rid ? 1e6 : 0) + (RTS[it.p.restaurant.id]?.[0] || 3.5) * 1000 + Math.min(999, RTS[it.p.restaurant.id]?.[1] || 0) / 1000;
       const solo = groups.map((g) => g.items[0]).sort((a, b) => rank(b) - rank(a));
       const placed = [], now = performance.now();
       for (const it of solo) {
@@ -2371,7 +2377,7 @@ async function main(MAP) {
     const camQ = new THREE.Quaternion();
     function faceHalos() { camQ.copy(camera.quaternion); const s = clamp(view.d / 420, 2.4, 9); lamps.forEach((l, i) => { ps.set(l.x + l.ix * 0.6, ROAD_Y + 7, -l.y - l.iy * 0.6); sc.set(s, s, 1); m4.compose(ps, camQ, sc); halo.setMatrixAt(i, m4); }); halo.instanceMatrix.needsUpdate = true; }
     // the sky and the light itself
-    const DAY = { clear: new THREE.Color(MAP === "permas" ? "#EEF0EB" : "#F5EEDF"), hemiS: hemi.color.clone(), hemiG: hemi.groundColor.clone(), hemiI: hemi.intensity, sunC: sun.color.clone(), sunI: sun.intensity, ambI: amb.intensity };
+    const DAY = { clear: new THREE.Color(PERMASLIKE ? "#EEF0EB" : "#F5EEDF"), hemiS: hemi.color.clone(), hemiG: hemi.groundColor.clone(), hemiI: hemi.intensity, sunC: sun.color.clone(), sunI: sun.intensity, ambI: amb.intensity };
     const NITE = { clear: new THREE.Color("#1B2440"), hemiS: new THREE.Color("#8EA2DA"), hemiG: new THREE.Color("#3A4062"), hemiI: 0.52, sunC: new THREE.Color("#A9BEF0"), sunI: 0.2, ambI: 0.08 };
     const basics = []; scene.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m.isMeshBasicMaterial && m !== head.material && m !== pool.material && m !== halo.material && m.color && !m.userData.n0) { m.userData.n0 = m.color.clone(); basics.push(m); } });
     const tmp = new THREE.Color(); let k = -1;
@@ -2607,7 +2613,7 @@ const KEEP = new AbortController(); // listeners that live for the whole visit
 let CAR = null;
 function initCarousel(current) {
   if (CAR) { CAR.setCurrent(current); return; }
-  const ids = Object.keys(MAPS), MASC = { permas: "home/mascot-permas.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp", molek: "home/mascot-molek.webp", oldtown: "home/mascot-oldtown.webp", austin: "home/mascot-austin.webp" };
+  const ids = Object.keys(MAPS), MASC = { permas: "home/mascot-permas.webp", permasjb: "home/mascot-permasjb.webp", ksl: "home/mascot-ksl.webp", pelangi: "home/mascot-pelangi.webp", molek: "home/mascot-molek.webp", oldtown: "home/mascot-oldtown.webp", austin: "home/mascot-austin.webp" };
   const count = (id) => { try { return MAPS[id].data().restaurants.filter((r) => r.lat != null).length; } catch (e) { return null; } };
   const label = (n) => n == null ? "" : `${n} local favourite${n === 1 ? "" : "s"}`;
   let cur = current; const bar = $("#mbar"), pick = $("#mapPick"), menu = $("#mapMenu");
