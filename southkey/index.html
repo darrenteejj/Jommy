@@ -500,6 +500,7 @@ function close() { sheet.hidden = true; selected = null; for (const g of FOOD) g
 
 /* ---------- Top rated: the mall's outlets by Google Maps rating ---------- */
 { const tb = $("#topBtn"), ts = $("#topSheet"); let tab = "best", info = false;
+  document.addEventListener("click", (e) => { if (e.target.closest(".mitem") && !ts.hidden) try { sessionStorage.setItem("jm-top", tab === "floor" ? "best" : tab); } catch (x) {} }, true); // keep the list open on the area you switch to
   const XI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const shut = () => { ts.hidden = true; };
   const paint = () => {
@@ -569,6 +570,7 @@ function frame() {
     const want = (location.hash || "").slice(1).toUpperCase();
     showAll(false); if (ORDER.includes(want)) focusFloor(want);
     $("#loading").remove(); ready = true; frame();
+    if (/^#top$/i.test(location.hash)) { $("#topBtn").click(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } // arrived with the Top Rated list open on another area
   } catch (e) { console.error(e); $("#loading").textContent = "The mall couldn't load: " + e.message; }
 })();
 }

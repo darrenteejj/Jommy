@@ -45,6 +45,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f6b9
 .mbar[data-id=ksl] .mmascot{height:112px;right:30px;bottom:-30px;-webkit-clip-path:inset(0 0 30px 0);clip-path:inset(0 0 30px 0)}.mbar[data-id=pelangi] .mmascot{height:116px;right:30px;bottom:-34px;-webkit-clip-path:inset(0 0 34px 0);clip-path:inset(0 0 34px 0)}
 .mmenu{pointer-events:auto;position:absolute;left:12px;right:12px;top:calc(var(--safe-top) + 92px);background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 12px 30px rgba(40,20,30,.22);padding:8px;display:flex;flex-direction:column;gap:4px}
 .mmenu[hidden]{display:none}
+body:has(#mapMenu:not([hidden])) .topsheet{opacity:.35;filter:saturate(.5);pointer-events:none;transition:opacity .15s}
 .mitem{display:flex;align-items:center;gap:12px;border:0;background:none;padding:8px 10px;border-radius:16px;text-align:left;cursor:pointer;font-family:var(--sf);color:#1f1d1b}
 .mitem:active,.mitem.on{background:var(--tint,#f3eef0)}.mitem[data-id=permas]{--tint:#E3E8D5}.mitem[data-id=ksl]{--tint:#d4e8f7}.mitem[data-id=pelangi]{--tint:#f8f0cf}.mitem[data-id=molek]{--tint:#fbe3d6}.mitem[data-id=oldtown]{--tint:#e9dfcf}.mitem[data-id=austin]{--tint:#e6def6}.mitem[data-extra=southkey] img{background:#f8d4dc}
 .mitem img{width:46px;height:46px;object-fit:contain;border-radius:14px;background:var(--tint,#f3eef0)}
@@ -2041,11 +2042,12 @@ async function main(MAP) {
     dirty = true;
   }
   // ---------- Top rated: fast browse of the map's best-rated places by their Google Maps rating (Permas first) ----------
-  { const tb = $("#topBtn"), ts = $("#topSheet"); let tab = "best", info = false;
+  { const tb = $("#topBtn"), ts = $("#topSheet"); const TS = (window.TOPST = window.TOPST || (() => { let t = null; try { t = sessionStorage.getItem("jm-top"); sessionStorage.removeItem("jm-top"); } catch (e) {} return { open: !!t, tab: t || "best" }; })()); let info = false; // the list follows you when you switch area
+    let tab = TS.tab;
     if (tb && ts && DATA.restaurants.some((r) => r.lat != null && RATINGS[r.id])) { tb.hidden = false;
       const dishOf = (r) => DATA.dishes.find((d) => d.id === r.defaultDishId) || DATA.dishes.find((d) => d.restaurantId === r.id);
       const items = () => DATA.restaurants.filter((r) => r.lat != null && RATINGS[r.id]).map((r) => ({ r, d: dishOf(r), rt: RATINGS[r.id], w: llw(r.lat, r.lng) })).filter((x) => x.d);
-      const close = () => { ts.hidden = true; tb.setAttribute("aria-expanded", "false"); fabs.classList.remove("away"); };
+      const close = () => { ts.hidden = true; TS.open = false; tb.setAttribute("aria-expanded", "false"); fabs.classList.remove("away"); };
       const paint = () => {
         let L = items(); const here = userLoc ? llw(userLoc.lat, userLoc.lng) : { x: view.tx, z: view.tz };
         // weighted score: a place with few reviews is pulled toward the map's average, so 5.0 from 11 reviews can't outrank 4.9 from 1,200
@@ -2064,13 +2066,14 @@ async function main(MAP) {
           <ol class="ts-list">${L.map((x, i) => `<li><button data-r="${esc(x.r.id)}" data-d="${esc(x.d.id)}"><span class="ts-rank ${i < 3 ? "r" + (i + 1) : ""}">${i + 1}</span><img src="${esc(x.d.illustration)}" alt="" loading="lazy"><span class="ts-txt"><b>${esc(nmD(x.d, PJ.pinDishLabel(x.r, x.d)))}</b><i>${esc(nmR(x.r, PJ.pinShopLabel(x.r)))}</i></span><span class="ts-rate"><em>★</em> ${x.rt[0].toFixed(1)}<small>${tab === "near" ? km(x.dist) : (x.rt[1] != null ? "(" + x.rt[1].toLocaleString("en-US") + ")" : "")}</small></span><svg class="ts-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join("")}</ol>`;
         ts.querySelector(".grab").onclick = close; ts.querySelector(".ts-x").onclick = close;
         ts.querySelector(".ts-i").onclick = () => { info = !info; paint(); };
-        for (const b of ts.querySelectorAll(".ts-tabs button")) b.onclick = () => { tab = b.dataset.t; paint(); ts.querySelector(".ts-list").scrollTop = 0; };
+        for (const b of ts.querySelectorAll(".ts-tabs button")) b.onclick = () => { tab = TS.tab = b.dataset.t; paint(); ts.querySelector(".ts-list").scrollTop = 0; };
         for (const b of ts.querySelectorAll(".ts-list button")) b.onclick = () => { const rid = b.dataset.r, did = b.dataset.d; close();
           if (!pins.find((p) => p.restaurant.id === rid)) { for (const k of Object.keys(filters)) if (typeof filters[k] === "boolean") filters[k] = false; filters.query = ""; rebuild(); for (const id of ["fOpen", "fNear", "fCheap"]) { const e = document.getElementById(id); if (e) e.setAttribute("aria-pressed", "false"); } }
           select(rid, did, true); };
       };
-      tb.onclick = () => { if (!ts.hidden) return close(); if (selected) closeSheet(); paint(); ts.hidden = false; tb.setAttribute("aria-expanded", "true"); fabs.classList.add("away"); };
-    } }
+      tb.onclick = () => { if (!ts.hidden) return close(); if (selected) closeSheet(); paint(); ts.hidden = false; TS.open = true; tb.setAttribute("aria-expanded", "true"); fabs.classList.add("away"); };
+      if (TS.open) { if (tab === "popular" && !items().some((x) => x.rt[1])) tab = "best"; paint(); ts.hidden = false; tb.setAttribute("aria-expanded", "true"); fabs.classList.add("away"); const li = ts.querySelector(".ts-list"); if (li) li.scrollTop = 0; }
+    } else if (ts && TS.open) { ts.hidden = true; TS.open = false; if (tb) tb.setAttribute("aria-expanded", "false"); toast(ZH ? "这个地区还没有评分" : "No ratings for this area yet"); } }
   function closeSheet() { selected = null; sheetEl.hidden = true; fabs.classList.remove("away"); { const sb = $("#shareBox"); if (sb) sb.hidden = true; } { const mz = $("#sheetMascot"); if (mz) mz.hidden = true; } fabs.style.bottom = ""; dirty = true; try { history.replaceState(null, "", location.pathname + location.search + "#" + MAP); } catch (e) {} }
   // our own share panel: the iPhone share sheet is blocked inside claude.ai pages, plain links to apps are not
   function showShare(url, text) {
@@ -2611,7 +2614,7 @@ function initCarousel(current) {
   const paint = () => { bar.dataset.id = cur; $("#mName").textContent = MAPS[cur].title; $("#mCount").textContent = label(count(cur)); const mm = $("#mMascot"); if (!mm.src.endsWith(MASC[cur])) mm.src = MASC[cur]; fitName();
     menu.querySelectorAll(".mitem[data-id]").forEach((b) => { const on = b.dataset.id === cur; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); b.querySelector(".tick").textContent = on ? "✓" : ""; }); };
   menu.innerHTML = ids.map((id) => `<button class="mitem" role="menuitemradio" data-id="${id}"><img src="${MASC[id]}" alt=""><span><b>${esc(MAPS[id].title)}</b><small>${label(count(id))}</small></span><span class="tick"></span></button>`).join("")
-    + EXTRA_MAPS.map((m) => `<a class="mitem" role="menuitem" data-extra="${m.id}" href="${m.href}" style="text-decoration:none"><img src="home/mascot-${m.id}.webp" alt=""><span><b>${esc(m.title)}</b><small>${m.count} local favourites · ${esc(m.sub)}</small></span><span class="tick"></span></a>`).join("")
+    + EXTRA_MAPS.map((m) => `<a class="mitem" role="menuitem" data-extra="${m.id}" href="${m.href}" onclick="if(window.TOPST&&window.TOPST.open)this.href='${m.href}#top'" style="text-decoration:none"><img src="home/mascot-${m.id}.webp" alt=""><span><b>${esc(m.title)}</b><small>${m.count} local favourites · ${esc(m.sub)}</small></span><span class="tick"></span></a>`).join("")
     + `<button class="mitem all" role="menuitem"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><b>All maps</b></span></button>`;
   function fitName() { const b = $("#mName"); b.style.fontSize = ""; let f = 21; while (f > 15 && b.scrollWidth > b.clientWidth + 1) { f -= 0.5; b.style.fontSize = f + "px"; } }
   addEventListener("resize", fitName, { signal: KEEP.signal }); if (document.fonts) document.fonts.ready.then(fitName);
