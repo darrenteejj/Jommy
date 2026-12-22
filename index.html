@@ -145,7 +145,7 @@ body:has(#mapMenu:not([hidden])) .topsheet{visibility:hidden} /* hide the Top Ra
 .sh-url{font:15px/1.2 system-ui,sans-serif;padding:11px 12px;border-radius:12px;border:1px solid #e2d4bd;background:#fffaf2;width:100%;color:#6b5a48}
 .sh-note{margin:8px 2px 0;font-weight:600;color:#3f7a3a;min-height:1em;font-size:14px}.sh-note:empty{display:none}
 .sheet h2{margin:2px 36px 0 0;font:700 21px/1.15 var(--serif)}
-.sheet .rating{margin:2px 0 0;font-size:13px;font-weight:700;color:#B8741E}.sheet .rating.rec{color:#6b4e9b;font-weight:650}.sheet .rating span{font-weight:500;color:var(--muted)}
+.sheet .rating{margin:2px 0 0;font-size:13px;font-weight:700;color:#B8741E}.sheet .rating.rec{color:#6b4e9b;font-weight:650;line-height:1.5}.sheet .rating.rec a{color:#6b4e9b;text-decoration:underline;text-underline-offset:2px}.sheet .rating span{font-weight:500;color:var(--muted)}
 .sheet .zh{margin:1px 0 0;color:var(--muted);font-size:14px}
 .sheet .venue{margin:4px 0 0;font-weight:650;font-size:14.5px}
 .sheet .meta{margin:4px 0 0;font-size:14px}
@@ -2115,7 +2115,7 @@ async function main(MAP) {
       <div class="sheet-main"><div class="thumb"><img src="${esc(dish.illustration)}" alt=""></div>
         <div>${r.xhsUrl ? '<span class="badge xhs">Recommended on 小红书</span>' : ""}
           <h2>${esc(nmD(dish))}</h2>${altD(dish) ? `<p class="zh">${esc(altD(dish))}</p>` : ""}
-          <p class="venue">${esc(nmR(r))}${altR(r) ? " " + esc(altR(r)) : ""}</p>${M.noGoogle && r.recBy ? `<p class="rating rec">📰 ${ZH ? "推荐来源：" : "Recommended by "}${esc(r.recBy)}</p>` : ""}${RTS[r.id] ? `<p class="rating">★ ${RTS[r.id][0].toFixed(1)}/5 · ${RTS[r.id][1] != null ? RTS[r.id][1].toLocaleString("en") + " Google reviews" : "review count not shown by Google"} <span>(checked ${RTS[r.id][2] || "2 Dec 2026"})</span></p>` : ""}
+          <p class="venue">${esc(nmR(r))}${altR(r) ? " " + esc(altR(r)) : ""}</p>${M.noGoogle && r.recBy ? `<p class="rating rec">📰 ${ZH ? "推荐来源：" : "Recommended by "}${(r.recLinks || [{ n: r.recBy }]).map((x) => { const n = esc(ZH && x.n === "Xiaohongshu" ? "小红书" : x.n); return x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${n} ↗</a>` : n; }).join(", ")}</p>` : ""}${RTS[r.id] ? `<p class="rating">★ ${RTS[r.id][0].toFixed(1)}/5 · ${RTS[r.id][1] != null ? RTS[r.id][1].toLocaleString("en") + " Google reviews" : "review count not shown by Google"} <span>(checked ${RTS[r.id][2] || "2 Dec 2026"})</span></p>` : ""}
           <p class="meta"><span class="price${dish.priceRM === null ? " unknown" : ""}">${dish.priceRM !== null ? fmtRM(dish.priceRM) : "Price not verified"}</span><span class="dotsep">·</span><span class="open ${o.known ? (o.open ? "is-open" : "is-closed") : "unknown"}">${o.known ? esc(o.label) : "Hours unknown"}</span></p>
           <p class="addr">${esc(r.address)}</p>
           ${userLoc ? `<p class="dist">${PJ.fmtDistance(PJ.distanceM(origin(), r))} from you</p>` : ""}</div></div>
