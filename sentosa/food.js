@@ -517,6 +517,73 @@ window.SENTOSA = {
    "dishIds": [
     "kopilicious-kopi-bing"
    ]
+  },
+  {
+   "id": "goh-zha-lang-sentosa",
+   "name": "Goh Zha Lang Restoran Taiwan",
+   "nameZh": "古早人",
+   "shortName": "Goh Zha Lang",
+   "shortNameZh": "古早人",
+   "dishLabel": "Sweet Potato Porridge",
+   "dishLabelZh": "番薯粥",
+   "address": "125, Jalan Sutera, Taman Sentosa",
+   "lat": 1.4935,
+   "lng": 103.77165,
+   "coordSource": "Placed by house number on Jalan Sutera, next to No. 127 (OpenStreetMap). Approximate",
+   "hoursNote": "Opens 11am (Google Maps, Dec 2026).",
+   "recLinks": [
+    {
+     "n": "Malay Mail",
+     "u": "https://www.malaymail.com/news/eat-drink/2023/08/16/enjoy-refillable-bowls-of-hearty-sweet-potato-porridge-with-classic-chinese-dishes-at-jbs-goh-zha-lang/85466"
+    },
+    {
+     "n": "FoodAdvisor",
+     "u": "https://foodadvisor.my/johor/goh-zha-lang-restoran-taiwan-johor-bahru"
+    },
+    {
+     "n": "Jommy's pick",
+     "u": null
+    }
+   ],
+   "recBy": "Malay Mail, FoodAdvisor, Jommy's pick",
+   "recs": 3,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Malay Mail, FoodAdvisor, Jommy's pick",
+   "defaultDishId": "goh-zha-lang-porridge-braised-pork",
+   "dishIds": [
+    "goh-zha-lang-porridge-braised-pork"
+   ]
+  },
+  {
+   "id": "sweet-88-sentosa",
+   "name": "Sweet 88 Cafe & Dessert",
+   "nameZh": "都市咖啡馆",
+   "shortName": "Sweet 88",
+   "dishLabel": "Egg Coffee",
+   "dishLabelZh": "越南蛋咖啡",
+   "address": "Taman Sentosa (near Jalan Songkit 3)",
+   "lat": 1.49395,
+   "lng": 103.77215,
+   "coordSource": "Placed from Google Maps (near Jalan Songkit 3). Approximate",
+   "hoursNote": "Opens 10am (Google Maps, Dec 2026).",
+   "recLinks": [
+    {
+     "n": "Jommy's pick",
+     "u": null
+    }
+   ],
+   "recBy": "Jommy's pick",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Jommy's pick",
+   "defaultDishId": "sweet-88-velvet-egg-coffee",
+   "dishIds": [
+    "sweet-88-velvet-egg-coffee"
+   ]
   }
  ],
  "dishes": [
@@ -792,6 +859,43 @@ window.SENTOSA = {
     "toast",
     "breakfast",
     "kopitiam"
+   ]
+  },
+  {
+   "restaurantId": "goh-zha-lang-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/gohzhalang-potatoporridge.webp",
+   "id": "goh-zha-lang-porridge-braised-pork",
+   "name": "Sweet Potato Porridge & Braised Pork",
+   "nameZh": "番薯粥配卤肉",
+   "aliases": [
+    "porridge",
+    "taiwan porridge",
+    "sweet potato porridge",
+    "braised pork",
+    "tau yu bak",
+    "green bean soup",
+    "family",
+    "zi char"
+   ]
+  },
+  {
+   "restaurantId": "sweet-88-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/sweet88-eggcoffee.webp",
+   "id": "sweet-88-velvet-egg-coffee",
+   "name": "Velvet Egg Coffee & Fried Banana",
+   "nameZh": "越南蛋咖啡配炸香蕉",
+   "aliases": [
+    "vietnamese",
+    "egg coffee",
+    "vietnamese coffee",
+    "fried banana",
+    "pho",
+    "pho bo",
+    "bun bo hue",
+    "dessert",
+    "cafe"
    ]
   }
  ],
