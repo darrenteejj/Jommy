@@ -459,24 +459,29 @@ window.RECLINKS = {
 },
 {
 "n": "Newswav",
-"u": null
+"u": "https://newswav.com/article/top-10-nasi-kandar-in-johor-bahru-2026-A2608_Cru2j2"
 }
 ],
 "good-family": [
 {
 "n": "Johor Kaki",
-"u": null
+"u": "https://johorkaki.blogspot.com/2016/03/good-family-steamboat-johor-bahru-jb.html"
 },
 {
 "n": "Miss Tam Chiak",
-"u": null
+"u": "https://www.misstamchiak.com/good-family-steamboat/"
 },
 {
 "n": "Burpple",
 "u": "https://www.burpple.com/neighbourhoods/jb/taman-molek"
 }
 ],
-"lao-qing-chao": [],
+"lao-qing-chao": [
+{
+"n": "Jommy's pick",
+"u": null
+}
+],
 "taison": [
 {
 "n": "InsiderJB",
@@ -486,7 +491,7 @@ window.RECLINKS = {
 "hock-kee-molek": [
 {
 "n": "SETHLUI.com",
-"u": null
+"u": "https://sethlui.com/?p=228892"
 },
 {
 "n": "Burpple",
@@ -500,11 +505,15 @@ window.RECLINKS = {
 "kopilicious": [
 {
 "n": "Johor Kaki",
-"u": null
+"u": "https://johorkaki.blogspot.com/2023/04/review-kopilicious-molek-sentosa-johor.html"
 },
 {
 "n": "Burpple",
 "u": "https://www.burpple.com/neighbourhoods/jb/taman-molek"
+},
+{
+"n": "InsiderJB",
+"u": "https://insiderjb.pages.dev/cafe/kopilicious-taman-molek"
 }
 ],
 "brew-orchestra": [
@@ -515,15 +524,24 @@ window.RECLINKS = {
 ],
 "hua-tea": [
 {
+"n": "FooTinder",
+"u": null
+},
+{
 "n": "Burpple",
 "u": "https://www.burpple.com/neighbourhoods/jb/taman-molek"
 }
 ],
-"sarawak-taste": [],
+"sarawak-taste": [
+{
+"n": "Jommy's pick",
+"u": null
+}
+],
 "my-liberica": [
 {
 "n": "Eatbook",
-"u": null
+"u": "https://eatbook.sg/best-jb-cafes-for-coffee/"
 },
 {
 "n": "Johor Kaki",
@@ -534,8 +552,17 @@ window.RECLINKS = {
 "u": "https://www.burpple.com/neighbourhoods/jb/taman-molek"
 }
 ],
-"wen-hua": [],
+"wen-hua": [
+{
+"n": "Wanderlog & FooTinder",
+"u": null
+}
+],
 "la-belle-vie": [
+{
+"n": "Wanderlog",
+"u": null
+},
 {
 "n": "Burpple",
 "u": "https://www.burpple.com/neighbourhoods/jb/taman-molek"
@@ -550,22 +577,31 @@ window.RECLINKS = {
 "k-chelin": [
 {
 "n": "InsiderJB",
-"u": null
+"u": "https://insiderjb.pages.dev/korean-bbq/k-chelin-korean-restaurant"
 }
 ],
 "kemuri": [
 {
 "n": "InsiderJB",
 "u": null
+},
+{
+"n": "JohorNow",
+"u": "https://www.johornow.com/english/24-must-eat-restaurants-youre-taman-molek/"
 }
 ],
 "menya-hono": [
 {
 "n": "InsiderJB",
+"u": "https://insiderjb.pages.dev/japanese-restaurant/menya-hono-taman-molek"
+}
+],
+"han-korea": [
+{
+"n": "Wanderlog",
 "u": null
 }
 ],
-"han-korea": [],
 "thesalts": [
 {
 "n": "BPDG Travels",
@@ -581,7 +617,7 @@ window.RECLINKS = {
 "jire": [
 {
 "n": "Eatbook",
-"u": null
+"u": "https://eatbook.sg/jire-handmade-jb/"
 }
 ],
 "like-mee": [
@@ -595,7 +631,7 @@ window.RECLINKS = {
 "hua-mui": [
 {
 "n": "Daniel Food Diary",
-"u": null
+"u": "https://danielfooddiary.com/2026/07/03/restoranhuamui/"
 },
 {
 "n": "SETHLUI.com",
@@ -608,6 +644,10 @@ window.RECLINKS = {
 {
 "n": "Johor Kaki",
 "u": "https://johorkaki.blogspot.com/2012/06/enjoy-jb-food-on-foot.html"
+},
+{
+"n": "TheSmartLocal",
+"u": "https://thesmartlocal.com/read/jalan-dhoby-jalan-tan-hiok-nee/"
 }
 ],
 "kam-long": [
@@ -649,7 +689,7 @@ window.RECLINKS = {
 },
 {
 "n": "SETHLUI.com",
-"u": null
+"u": "https://sethlui.com/kopitiam-jb-food-guide-malaysia/"
 },
 {
 "n": "Johor Kaki",
@@ -686,6 +726,10 @@ window.RECLINKS = {
 {
 "n": "YouTrip",
 "u": "https://www.you.co/sg/blog/jb-food-guide/"
+},
+{
+"n": "Eatbook",
+"u": "https://eatbook.sg/best-jb-cafes-for-coffee/"
 }
 ],
 "replacement": [
@@ -700,12 +744,16 @@ window.RECLINKS = {
 {
 "n": "Johor Kaki",
 "u": "https://johorkaki.blogspot.com/2012/06/enjoy-jb-food-on-foot.html"
+},
+{
+"n": "TheSmartLocal",
+"u": "https://thesmartlocal.com/read/jb-cafe-guide/"
 }
 ],
 "dona": [
 {
 "n": "SETHLUI.com",
-"u": null
+"u": "https://sethlui.com/?p=228055"
 },
 {
 "n": "YouTrip",
@@ -714,26 +762,42 @@ window.RECLINKS = {
 {
 "n": "Johor Kaki",
 "u": "https://johorkaki.blogspot.com/2012/06/enjoy-jb-food-on-foot.html"
+},
+{
+"n": "Daniel Food Diary",
+"u": "https://danielfooddiary.com/2026/06/27/donabakehouse/"
 }
 ],
 "flowers-window": [
 {
 "n": "TheSmartLocal",
+"u": "https://thesmartlocal.com/read/jb-cafe-guide/"
+},
+{
+"n": "Wanderlog",
 "u": null
 },
 {
 "n": "Johor Kaki",
 "u": "https://johorkaki.blogspot.com/2012/06/enjoy-jb-food-on-foot.html"
+},
+{
+"n": "Malay Mail",
+"u": "https://malaymail.com/news/eat-drink/2026/10/22/peruvian-coffee-italian-gelato-and-mexican-tortillas-a-globe-trotting-day-of-eating-on-jbs-heritage-streets/240095"
+},
+{
+"n": "SETHLUI.com",
+"u": "https://sethlui.com/jb-brunch-spots-food-guide-malaysia/"
 }
 ],
 "kee-chup": [
 {
 "n": "Johor Kaki",
-"u": null
+"u": "https://johorkaki.blogspot.com/2024/08/nasi-ayam-kee-chup-near-persada-johor.html"
 },
 {
 "n": "Miss Tam Chiak",
-"u": null
+"u": "https://misstamchiak.com/nasi-ayam-kee-chup"
 }
 ],
 "tian-xin-lou-ot": [
@@ -767,7 +831,7 @@ window.RECLINKS = {
 "siblings-gelato": [
 {
 "n": "SETHLUI.com",
-"u": null
+"u": "https://sethlui.com/ice-cream-shops-jb-food-guide-malaysia/"
 },
 {
 "n": "Johor Foodie",
@@ -784,28 +848,48 @@ window.RECLINKS = {
 {
 "n": "FoodAdvisor",
 "u": null
+},
+{
+"n": "Wanderlog",
+"u": null
 }
 ],
 "triple-k": [
 {
 "n": "iPackTravel",
+"u": "https://www.ipacktravel.com/post/jb-eat-triple-k-cafe-牛肉面家-tan-hiok-nee-heritage-walk"
+},
+{
+"n": "JohorNow",
 "u": null
 },
 {
 "n": "Johor Kaki",
 "u": "https://johorkaki.blogspot.com/2012/06/enjoy-jb-food-on-foot.html"
+},
+{
+"n": "Burpple",
+"u": "https://burpple.com/triple-k"
 }
 ],
 "naug-cafe": [
 {
 "n": "iPackTravel",
-"u": null
+"u": "https://www.ipacktravel.com/travel-blog/tags/johorbahrucafe"
 }
 ],
 "jb-fried-oyster": [
 {
 "n": "SETHLUI.com",
+"u": "https://sethlui.com/jb-fried-oyster-johor-bahru-malaysia-oct-2023/"
+},
+{
+"n": "Confirm Good",
 "u": null
+},
+{
+"n": "Burpple",
+"u": "https://burpple.com/f/GqVadBN1"
 }
 ],
 "kim-loong": [
@@ -817,11 +901,19 @@ window.RECLINKS = {
 "alley-daisy": [
 {
 "n": "Eatbook",
-"u": null
+"u": "https://eatbook.sg/new-jb-cafes-2025/"
 },
 {
 "n": "Hype MY",
 "u": null
+},
+{
+"n": "Johor Foodie",
+"u": "https://johorfoodie.com/10-new-cafes-in-johor-2025-edition"
+},
+{
+"n": "HungryGoWhere",
+"u": "https://hungrygowhere.com/what-to-eat/jb-cafes-2025/"
 }
 ]
 },
@@ -961,7 +1053,7 @@ window.RECLINKS = {
 "nasi-kandar-marwah": [
 {
 "n": "My Weekend Plan",
-"u": null
+"u": "https://newswav.com/article/top-10-mamak-in-johor-bahru-2026-A2608_2tqv7Y"
 }
 ],
 "jwc-factory-30": [

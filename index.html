@@ -301,7 +301,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 const MAPS = {
   permas: { id: "permas", title: "Permas Jaya", sub: "Permas Jaya · 百万镇", en: "Permas Jaya", zh: "百万镇", world: "world.json", shot: "maps/permas.webp", noGoogle: true, blurb: "Shophouse rows, AEON, the golf course and the Senibong coast",
-    data: () => window.PERMASJB }, // same Google-free data as Permas JB
+    data: () => window.__PJM || (window.__PJM = (() => { const J = window.PERMASJB, have = new Set(J.restaurants.map((r) => r.id)); const add = PJ.restaurants.filter((r) => !have.has(r.id)).map((r) => ({ ...r, recLinks: [{ n: "Jommy's pick", u: null }], recBy: "Jommy's pick", recs: 1 })); const want = new Set(add.flatMap((r) => r.dishIds || [r.defaultDishId])); return { ...J, restaurants: J.restaurants.concat(add), dishes: J.dishes.concat(PJ.dishes.filter((d) => want.has(d.id))) }; })()) }, // Permas JB data + the Google-sourced places, labelled Jommy's pick
   permasjb: { id: "permasjb", title: "Permas JB", sub: "Permas Jaya · no Google data", en: "Permas JB", zh: "百万镇（无 Google 数据）", world: "world.json", shot: "maps/permasjb.webp", noGoogle: true, hidden: true,
     blurb: "Test copy of Permas Jaya built with no Google data: OpenStreetMap pins, ranked by independent reviews",
     data: () => window.PERMASJB },
