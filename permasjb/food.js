@@ -1110,6 +1110,149 @@ window.PERMASJB = {
      "u": "https://johorkaki.blogspot.com/2016/08/the-toast-at-permas-jaya-johor-bahru-jb.html"
     }
    ]
+  },
+  {
+   "id": "kah-kah-loke",
+   "name": "Restoran Kah Kah Loke",
+   "nameZh": "佳佳乐苦瓜汤",
+   "shortName": "Kah Kah Loke",
+   "shortNameZh": "佳佳乐",
+   "dishLabel": "Bitter Gourd Soup",
+   "dishLabelZh": "苦瓜汤",
+   "unit": "22, Jalan Permas 10/5, Bandar Baru Permas Jaya",
+   "lat": 1.4977723,
+   "lng": 103.8145152,
+   "defaultDishId": "kah-kah-loke-bitter-gourd-soup",
+   "dishIds": [
+    "kah-kah-loke-bitter-gourd-soup"
+   ],
+   "coordSource": "OpenStreetMap: “Restoran Kah Kah Loke”",
+   "address": "22, Jalan Permas 10/5, Bandar Baru Permas Jaya",
+   "recs": 2,
+   "recBy": "Malay Mail, JohorNow",
+   "hoursNote": "Malay Mail (2020) lists 10am–9pm, closed Monday.",
+   "recLinks": [
+    {
+     "n": "Malay Mail",
+     "u": "https://www.malaymail.com/news/eat/drink/2020/07/29/old-school-moms-cooking-in-permas-jaya-jbs-comfort-food-haven/1889062"
+    },
+    {
+     "n": "JohorNow",
+     "u": "https://www.johornow.com/english/15-must-eat-restaurants-lunch-permas/"
+    }
+   ]
+  },
+  {
+   "id": "chef-ong-permas",
+   "name": "Chef Ong",
+   "nameZh": "三文鱼头鱼肉汤",
+   "shortName": "Chef Ong",
+   "shortNameZh": "Chef Ong",
+   "dishLabel": "Salmon Fish Soup",
+   "dishLabelZh": "三文鱼汤",
+   "unit": "18, Jalan Permas 10/5, Bandar Baru Permas Jaya",
+   "lat": 1.4977705,
+   "lng": 103.8147464,
+   "defaultDishId": "chef-ong-salmon-beehoon",
+   "dishIds": [
+    "chef-ong-salmon-beehoon"
+   ],
+   "coordSource": "OpenStreetMap: “Chef Ong”",
+   "address": "18, Jalan Permas 10/5, Bandar Baru Permas Jaya",
+   "recs": 2,
+   "recBy": "JohorNow, SGMYTRIPS",
+   "hoursNote": "JohorNow lists 10:30am–3pm and 5pm–10pm.",
+   "recLinks": [
+    {
+     "n": "JohorNow",
+     "u": "https://www.johornow.com/english/15-must-eat-restaurants-lunch-permas/"
+    },
+    {
+     "n": "SGMYTRIPS",
+     "u": "https://sgmytrips.com/?p=5453"
+    }
+   ]
+  },
+  {
+   "id": "fang-yuan-kopitiam",
+   "name": "Fang Yuan Kopitiam",
+   "nameZh": "芳源咖啡店",
+   "shortName": "Fang Yuan",
+   "shortNameZh": "芳源",
+   "dishLabel": "Charcoal Kaya Toast",
+   "dishLabelZh": "炭烤咖椰吐司",
+   "unit": "14, Jalan Permas 9/2, Bandar Baru Permas Jaya",
+   "lat": 1.4981745,
+   "lng": 103.8191729,
+   "defaultDishId": "fang-yuan-charcoal-kaya-toast",
+   "dishIds": [
+    "fang-yuan-charcoal-kaya-toast"
+   ],
+   "coordSource": "OpenStreetMap: “Fang Yuan Kopitiam”",
+   "address": "14, Jalan Permas 9/2, Bandar Baru Permas Jaya",
+   "recs": 1,
+   "recBy": "SGMYTRIPS",
+   "hoursNote": "SGMYTRIPS lists 8am–5pm, closed Thursday.",
+   "recLinks": [
+    {
+     "n": "SGMYTRIPS",
+     "u": "https://sgmytrips.com/?p=5453"
+    }
+   ]
+  },
+  {
+   "id": "permas-jaya-wanton-mee",
+   "name": "Permas Jaya Wanton Mee (in Xin Thianman Kopitiam)",
+   "nameZh": "锦旺云吞面",
+   "shortName": "Kim Wang Wanton Mee",
+   "shortNameZh": "锦旺云吞面",
+   "dishLabel": "Wanton Mee",
+   "dishLabelZh": "云吞面",
+   "unit": "Xin Thianman Kopitiam, Jalan Permas 4/4, Taman Permas Jaya",
+   "lat": 1.505523,
+   "lng": 103.8208439,
+   "defaultDishId": "kim-wang-wanton-mee",
+   "dishIds": [
+    "kim-wang-wanton-mee"
+   ],
+   "coordSource": "OpenStreetMap: “Restoran Xin Thianman” (the stall is inside)",
+   "address": "Xin Thianman Kopitiam, Jalan Permas 4/4, Taman Permas Jaya",
+   "recs": 1,
+   "recBy": "SGMYTRIPS",
+   "hoursNote": "SGMYTRIPS lists 6:30am–1:30pm, closed Thursday.",
+   "recLinks": [
+    {
+     "n": "SGMYTRIPS",
+     "u": "https://sgmytrips.com/?p=5453"
+    }
+   ]
+  },
+  {
+   "id": "al-ansar-cafe",
+   "name": "Al Ansar Café (in Restoran Musa)",
+   "nameZh": "",
+   "shortName": "Al Ansar Café",
+   "shortNameZh": "Al Ansar",
+   "dishLabel": "Lontong Kering",
+   "dishLabelZh": "Lontong",
+   "unit": "64, Jalan Permas 1/25, Bandar Baru Permas Jaya",
+   "lat": 1.51057,
+   "lng": 103.81974,
+   "defaultDishId": "al-ansar-lontong-kering",
+   "dishIds": [
+    "al-ansar-lontong-kering"
+   ],
+   "coordSource": "Placed on Jalan Permas 1/25 (OpenStreetMap street). Approximate",
+   "address": "64, Jalan Permas 1/25, Bandar Baru Permas Jaya",
+   "recs": 1,
+   "recBy": "Malay Mail",
+   "hoursNote": "Malay Mail (Nov 2024) lists Mon–Sat 6am–5pm, closed Sunday.",
+   "recLinks": [
+    {
+     "n": "Malay Mail",
+     "u": "https://www.malaymail.com/news/eat-drink/2024/11/16/for-mouthwatering-lontong-kering-and-authentic-laksa-johor-head-to-al-ansar-cafe-in-jb/156999"
+    }
+   ]
   }
  ],
  "dishes": [
@@ -2071,6 +2214,119 @@ window.PERMASJB = {
    "illustration": "dishes/toast-eggmayo.webp",
    "sourceStatus": "maps-verified",
    "sourceNote": "Recommended by Johor Kaki."
+  },
+  {
+   "id": "kah-kah-loke-bitter-gourd-soup",
+   "restaurantId": "kah-kah-loke",
+   "name": "Bitter Gourd Soup",
+   "nameZh": "苦瓜汤",
+   "dishLabel": "Bitter Gourd Soup",
+   "dishLabelZh": "苦瓜汤",
+   "aliases": [
+    "bitter gourd",
+    "bitter gourd soup",
+    "fish soup",
+    "pork",
+    "home cooking",
+    "苦瓜汤"
+   ],
+   "blurb": "Old-school home-style bitter gourd soup, the shop's namesake.",
+   "priceRM": null,
+   "priceNote": "Price not verified.",
+   "illustration": "dishes/kahkahloke-bittergourd.webp",
+   "sourceStatus": "maps-verified",
+   "sourceNote": "Recommended by Malay Mail, JohorNow."
+  },
+  {
+   "id": "chef-ong-salmon-beehoon",
+   "restaurantId": "chef-ong-permas",
+   "name": "Salmon Fish Bee Hoon Soup & Salmon Dumplings",
+   "nameZh": "三文鱼米粉汤配炸三文鱼饺",
+   "dishLabel": "Salmon Fish Soup",
+   "dishLabelZh": "三文鱼汤",
+   "aliases": [
+    "salmon",
+    "fish soup",
+    "bee hoon",
+    "salmon dumplings",
+    "fish head",
+    "三文鱼"
+   ],
+   "blurb": "Salmon fillet soup with bee hoon, plus fried salmon dumplings.",
+   "priceRM": null,
+   "priceNote": "Price not verified.",
+   "illustration": "dishes/chefong-salmonbeehoon.webp",
+   "sourceStatus": "maps-verified",
+   "sourceNote": "Recommended by JohorNow, SGMYTRIPS."
+  },
+  {
+   "id": "fang-yuan-charcoal-kaya-toast",
+   "restaurantId": "fang-yuan-kopitiam",
+   "name": "Charcoal-Grilled Kaya Toast & Kopi",
+   "nameZh": "炭烤咖椰吐司配咖啡",
+   "dishLabel": "Charcoal Kaya Toast",
+   "dishLabelZh": "炭烤咖椰吐司",
+   "aliases": [
+    "kaya toast",
+    "toast",
+    "kopi",
+    "coffee",
+    "breakfast",
+    "kopitiam",
+    "咖椰吐司"
+   ],
+   "blurb": "Charcoal-grilled kaya butter toast with old-school kopi.",
+   "priceRM": null,
+   "priceNote": "Price not verified.",
+   "illustration": "dishes/fangyuan-kayatoast.webp",
+   "sourceStatus": "maps-verified",
+   "sourceNote": "Recommended by SGMYTRIPS."
+  },
+  {
+   "id": "kim-wang-wanton-mee",
+   "restaurantId": "permas-jaya-wanton-mee",
+   "name": "Wanton Mee with Char Siew Sauce & Braised Chicken Feet",
+   "nameZh": "云吞面配卤鸡脚",
+   "dishLabel": "Wanton Mee",
+   "dishLabelZh": "云吞面",
+   "aliases": [
+    "wanton mee",
+    "wonton noodles",
+    "char siew",
+    "chicken feet",
+    "breakfast",
+    "云吞面"
+   ],
+   "blurb": "Springy wanton noodles in char siew sauce, with braised chicken feet on the side.",
+   "priceRM": null,
+   "priceNote": "Price not verified.",
+   "illustration": "dishes/kimwang-wantonmee.webp",
+   "sourceStatus": "maps-verified",
+   "sourceNote": "Recommended by SGMYTRIPS."
+  },
+  {
+   "id": "al-ansar-lontong-kering",
+   "restaurantId": "al-ansar-cafe",
+   "name": "Lontong Kering with Ayam Masak Merah",
+   "nameZh": "Lontong Kering",
+   "dishLabel": "Lontong Kering",
+   "dishLabelZh": "Lontong",
+   "aliases": [
+    "lontong",
+    "lontong kering",
+    "laksa johor",
+    "malay",
+    "halal",
+    "breakfast",
+    "rendang",
+    "teh tarik"
+   ],
+   "blurb": "Lontong kering with ayam masak merah, tempeh and vegetables; laksa Johor here uses spaghetti.",
+   "priceRM": null,
+   "priceNote": "Price not verified.",
+   "illustration": "dishes/alansar-lontong.webp",
+   "sourceStatus": "maps-verified",
+   "sourceNote": "Recommended by Malay Mail."
   }
  ],
  "centre": {
