@@ -563,10 +563,10 @@ window.SENTOSA = {
    "shortName": "Sweet 88",
    "dishLabel": "Egg Coffee",
    "dishLabelZh": "越南蛋咖啡",
-   "address": "Taman Sentosa (near Jalan Songkit 3)",
-   "lat": 1.49395,
-   "lng": 103.77215,
-   "coordSource": "Placed from Google Maps (near Jalan Songkit 3). Approximate",
+   "address": "44, Jalan Sutera 3, Taman Sentosa",
+   "lat": 1.49124,
+   "lng": 103.76955,
+   "coordSource": "Placed by house number on Jalan Sutera 3, east of No. 34 (OpenStreetMap). Approximate",
    "hoursNote": "Opens 10am (Google Maps, Dec 2026).",
    "recLinks": [
     {
@@ -583,6 +583,44 @@ window.SENTOSA = {
    "defaultDishId": "sweet-88-velvet-egg-coffee",
    "dishIds": [
     "sweet-88-velvet-egg-coffee"
+   ]
+  },
+  {
+   "id": "you-kee-xo-sentosa",
+   "name": "You Kee XO Restaurant (Taman Sentosa)",
+   "nameZh": "有记XO烧腊之家（大丰分店）",
+   "shortName": "You Kee XO",
+   "shortNameZh": "有记XO",
+   "dishLabel": "Roast Platter",
+   "dishLabelZh": "烧腊拼盘",
+   "address": "195, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49384,
+   "lng": 103.7756,
+   "coordSource": "Placed by house number on Jalan Sutera, east of No. 191 (OpenStreetMap). Approximate",
+   "hoursNote": "Opens 8am (Google Maps, Dec 2026).",
+   "recLinks": [
+    {
+     "n": "Miss Tam Chiak",
+     "u": "https://misstamchiak.com/you-kee-ksl-johor"
+    },
+    {
+     "n": "SETHLUI.com",
+     "u": "https://sethlui.com/you-kee-xo-restaurant-roast-meat-singapore/"
+    },
+    {
+     "n": "Jommy's pick",
+     "u": null
+    }
+   ],
+   "recBy": "Miss Tam Chiak, SETHLUI.com, Jommy's pick",
+   "recs": 3,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Miss Tam Chiak, SETHLUI.com, Jommy's pick",
+   "defaultDishId": "you-kee-xo-roast-platter",
+   "dishIds": [
+    "you-kee-xo-roast-platter"
    ]
   }
  ],
@@ -896,6 +934,24 @@ window.SENTOSA = {
     "bun bo hue",
     "dessert",
     "cafe"
+   ]
+  },
+  {
+   "restaurantId": "you-kee-xo-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/youkee-roastplatter.webp",
+   "id": "you-kee-xo-roast-platter",
+   "name": "Crystal Char Siu & Roast Platter",
+   "nameZh": "水晶叉烧烧腊拼盘",
+   "aliases": [
+    "char siu",
+    "char siew",
+    "roast duck",
+    "siu yuk",
+    "roast pork",
+    "herbal soup",
+    "dim sum",
+    "family"
    ]
   }
  ],
