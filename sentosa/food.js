@@ -622,6 +622,150 @@ window.SENTOSA = {
    "dishIds": [
     "you-kee-xo-roast-platter"
    ]
+  },
+  {
+   "id": "ah-koong-sentosa",
+   "name": "Ah Koong Restaurant",
+   "nameZh": "亚坤纯正西刀鱼丸",
+   "shortName": "Ah Koong",
+   "shortNameZh": "亚坤",
+   "dishLabel": "Dry Fishball Noodles",
+   "dishLabelZh": "干捞鱼丸面",
+   "address": "266, Jalan Sutera, Taman Sentosa",
+   "lat": 1.4941417,
+   "lng": 103.7832623,
+   "coordSource": "OpenStreetMap",
+   "hoursNote": "Opens 6am (Google Maps, Dec 2026).",
+   "recLinks": [
+    {
+     "n": "Johor Kaki",
+     "u": "https://johorkaki.blogspot.com/2018/08/ah-koong-fishball-at-taman-sentosa.html"
+    },
+    {
+     "n": "Miss Tam Chiak",
+     "u": "https://misstamchiak.com/restaurant-ah-koong-fish-ball-noodle-specialist-in-malaysia"
+    },
+    {
+     "n": "FoodAdvisor",
+     "u": "https://foodadvisor.my/johor/restoran-ah-koong-taman-sentosa-johor-bahru"
+    },
+    {
+     "n": "Jommy's pick",
+     "u": null
+    }
+   ],
+   "recBy": "Johor Kaki, Miss Tam Chiak, FoodAdvisor, Jommy's pick",
+   "recs": 4,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Johor Kaki, Miss Tam Chiak, FoodAdvisor, Jommy's pick",
+   "defaultDishId": "ah-koong-dry-fishball-noodles",
+   "dishIds": [
+    "ah-koong-dry-fishball-noodles"
+   ]
+  },
+  {
+   "id": "gp-tan-sentosa",
+   "name": "GP Tan Family Chinese Restaurant",
+   "nameZh": "三楼阿坤鱼汤",
+   "shortName": "GP Tan",
+   "shortNameZh": "三楼阿坤",
+   "dishLabel": "Fried Bee Hoon",
+   "dishLabelZh": "炒米粉",
+   "address": "Jalan Batik, Taman Sentosa",
+   "lat": 1.49462,
+   "lng": 103.78272,
+   "coordSource": "Placed from Google Maps (Jalan Batik block). Approximate",
+   "hoursNote": "Opens 11:30am (Google Maps, Dec 2026). Google Maps reviewers single out the crispy wok hei bee hoon and shrimp paste chicken.",
+   "recLinks": [
+    {
+     "n": "Johor Kaki",
+     "u": "https://johorkaki.blogspot.com/2016/09/gp-tan-family-chinese-restaurant-johor.html"
+    },
+    {
+     "n": "Jommy's pick",
+     "u": null
+    }
+   ],
+   "recBy": "Johor Kaki, Jommy's pick",
+   "recs": 2,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Johor Kaki, Jommy's pick",
+   "defaultDishId": "gp-tan-beehoon-harcheonggai",
+   "dishIds": [
+    "gp-tan-beehoon-harcheonggai"
+   ]
+  },
+  {
+   "id": "bing-bing-polite-sentosa",
+   "name": "Bing Bing Polite",
+   "nameZh": "饼饼有礼",
+   "shortName": "Bing Bing Polite",
+   "shortNameZh": "饼饼有礼",
+   "dishLabel": "6-in-1 Desserts",
+   "dishLabelZh": "六宫格糖水",
+   "address": "254, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49412,
+   "lng": 103.78261,
+   "coordSource": "Placed by house number on Jalan Sutera, west of No. 266 (OpenStreetMap). Approximate",
+   "hoursNote": "Opens 1pm (Google Maps, Dec 2026).",
+   "recLinks": [
+    {
+     "n": "Humble Belly",
+     "u": "https://humblebelly.com/humble-mentions/bing-bing-polite-johor-bahru-chinese-desserts/"
+    },
+    {
+     "n": "Jommy's pick",
+     "u": null
+    }
+   ],
+   "recBy": "Humble Belly, Jommy's pick",
+   "recs": 2,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Humble Belly, Jommy's pick",
+   "defaultDishId": "bing-bing-polite-6in1",
+   "dishIds": [
+    "bing-bing-polite-6in1"
+   ]
+  },
+  {
+   "id": "bee-siang-sentosa",
+   "name": "Bee Siang Fish Pot Sentosa",
+   "nameZh": "美香鱼头炉",
+   "shortName": "Bee Siang",
+   "shortNameZh": "美香",
+   "dishLabel": "Fish Head Pot",
+   "dishLabelZh": "鱼头炉",
+   "address": "244, Jalan Sutera, Taman Sentosa",
+   "lat": 1.4941,
+   "lng": 103.78207,
+   "coordSource": "Placed by house number on Jalan Sutera, between No. 224 and No. 266 (OpenStreetMap). Approximate",
+   "hoursNote": "Opens 11am (Google Maps, Dec 2026). Insider JB lists 11am–11pm daily.",
+   "recLinks": [
+    {
+     "n": "Insider JB",
+     "u": "https://insiderjb.pages.dev/seafood/bee-siang-fish-pot-sentosa-southkey"
+    },
+    {
+     "n": "Jommy's pick",
+     "u": null
+    }
+   ],
+   "recBy": "Insider JB, Jommy's pick",
+   "recs": 2,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Insider JB, Jommy's pick",
+   "defaultDishId": "bee-siang-fish-head-pot",
+   "dishIds": [
+    "bee-siang-fish-head-pot"
+   ]
   }
  ],
  "dishes": [
@@ -951,6 +1095,76 @@ window.SENTOSA = {
     "roast pork",
     "herbal soup",
     "dim sum",
+    "family"
+   ]
+  },
+  {
+   "restaurantId": "ah-koong-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/ahkoong-dryfishballnoodle.webp",
+   "id": "ah-koong-dry-fishball-noodles",
+   "name": "Dry Fishball Noodles & Fried Fish Cake",
+   "nameZh": "干捞鱼丸面配炸鱼饼",
+   "aliases": [
+    "fishball",
+    "fish ball noodles",
+    "mee pok",
+    "black noodles",
+    "fish cake",
+    "yong tau foo",
+    "breakfast",
+    "family"
+   ]
+  },
+  {
+   "restaurantId": "gp-tan-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/gptan-beehoon-harcheong.webp",
+   "id": "gp-tan-beehoon-harcheonggai",
+   "name": "Crispy Fried Bee Hoon & Shrimp Paste Chicken",
+   "nameZh": "炒米粉与虾酱鸡",
+   "aliases": [
+    "teochew",
+    "zi char",
+    "bee hoon",
+    "har cheong gai",
+    "shrimp paste chicken",
+    "fish soup",
+    "oyster omelette",
+    "family"
+   ]
+  },
+  {
+   "restaurantId": "bing-bing-polite-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/bingbing-6in1.webp",
+   "id": "bing-bing-polite-6in1",
+   "name": "6-in-1 Dessert Platter",
+   "nameZh": "六宫格糖水拼盘",
+   "aliases": [
+    "dessert",
+    "tong sui",
+    "osmanthus jelly",
+    "rice wine",
+    "red bean",
+    "mango sago",
+    "watermelon sago",
+    "egg tart"
+   ]
+  },
+  {
+   "restaurantId": "bee-siang-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/beesiang-fishheadpot.webp",
+   "id": "bee-siang-fish-head-pot",
+   "name": "Fish Head Steamboat",
+   "nameZh": "鱼头炉",
+   "aliases": [
+    "fish head",
+    "steamboat",
+    "fish pot",
+    "fish soup",
+    "seafood",
     "family"
    ]
   }
