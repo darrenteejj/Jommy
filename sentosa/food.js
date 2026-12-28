@@ -497,9 +497,9 @@ window.SENTOSA = {
    "dishLabel": "Kopi-Bing",
    "dishLabelZh": "冰咖啡",
    "address": "20, Jalan Baldu 5, Taman Sentosa",
-   "lat": 1.492,
-   "lng": 103.7813,
-   "coordSource": "Placed on Jalan Baldu (OpenStreetMap). Approximate",
+   "lat": 1.4936,
+   "lng": 103.78365,
+   "coordSource": "Placed on Jalan Baldu 5, north of Restoran Pekin (OpenStreetMap and Google Maps). Approximate",
    "hoursNote": "iPackTravel (2026) lists 7:30am–6pm daily.",
    "recLinks": [
     {
@@ -765,6 +765,48 @@ window.SENTOSA = {
    "defaultDishId": "bee-siang-fish-head-pot",
    "dishIds": [
     "bee-siang-fish-head-pot"
+   ]
+  },
+  {
+   "id": "pekin-sentosa",
+   "name": "Restoran Pekin",
+   "nameZh": "北京海鲜酒楼",
+   "shortName": "Restoran Pekin",
+   "shortNameZh": "北京楼",
+   "dishLabel": "Roast Suckling Pig",
+   "dishLabelZh": "烤乳猪",
+   "address": "38, Jalan Baldu 5, Taman Sentosa",
+   "lat": 1.492941,
+   "lng": 103.783875,
+   "coordSource": "OpenStreetMap",
+   "hoursNote": "Opens 11am (Google Maps, Dec 2026). Johor Kaki lists 11am–10:30pm. Suckling pig must be pre-ordered; book ahead for dinner.",
+   "recLinks": [
+    {
+     "n": "Johor Kaki",
+     "u": "https://johorkaki.blogspot.com/2016/11/restoran-pekin-johor-bahru-jb.html"
+    },
+    {
+     "n": "iPackTravel",
+     "u": "https://www.ipacktravel.com/post/jb-eat-pekin-restaurant-chinese-cuisine-taman-sentosa"
+    },
+    {
+     "n": "Eat and Travel With Us",
+     "u": "https://www.eatandtravelwithus.com/2019/08/restoran-pekin-johor-bahru/"
+    },
+    {
+     "n": "Lemon8",
+     "u": "https://www.lemon8-app.com/@stuffingmycheeks/7184741477283889666?region=sg"
+    }
+   ],
+   "recBy": "Johor Kaki, iPackTravel, Eat and Travel With Us, Lemon8",
+   "recs": 4,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Johor Kaki, iPackTravel, Eat and Travel With Us, Lemon8",
+   "defaultDishId": "pekin-roast-suckling-pig",
+   "dishIds": [
+    "pekin-roast-suckling-pig"
    ]
   }
  ],
@@ -1166,6 +1208,24 @@ window.SENTOSA = {
     "fish soup",
     "seafood",
     "family"
+   ]
+  },
+  {
+   "restaurantId": "pekin-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/pekin-sucklingpig.webp",
+   "id": "pekin-roast-suckling-pig",
+   "name": "Roast Suckling Pig",
+   "nameZh": "烤乳猪",
+   "aliases": [
+    "suckling pig",
+    "peking duck",
+    "roast duck",
+    "seafood",
+    "moonlight hor fun",
+    "banquet",
+    "family",
+    "zi char"
    ]
   }
  ],
