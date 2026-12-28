@@ -1,0 +1,802 @@
+/* Taman Sentosa — food data (researched 29 Dec 2026).
+ * Never invent prices, coordinates or hours. Unknown = null.
+ * Places come from independent food guides and blogs (linked in recLinks). Pins are OpenStreetMap shop positions,
+ * or placed by house number on the shop's street when OSM doesn't have the shop (said so on the card). Google star ratings not yet added.
+ */
+window.SENTOSA = {
+ "restaurants": [
+  {
+   "id": "hai-kah-lang-sentosa",
+   "name": "Hai Kah Lang JB Sentosa",
+   "nameZh": "海脚人",
+   "shortName": "Hai Kah Lang",
+   "shortNameZh": "海脚人",
+   "dishLabel": "Seafood Noodles",
+   "dishLabelZh": "海鲜面",
+   "address": "173, Jalan Sutera, Taman Sentosa",
+   "lat": 1.4937368,
+   "lng": 103.7742591,
+   "coordSource": "OpenStreetMap shop position",
+   "hoursNote": "Johor Kaki and iPackTravel (2024) list 8am–9:30pm daily. Weekend queues.",
+   "recLinks": [
+    {
+     "n": "SETHLUI.com",
+     "u": "https://sethlui.com/hai-kah-lang-jb-malaysia-dec-2023/"
+    },
+    {
+     "n": "Johor Kaki",
+     "u": "https://johorkaki.blogspot.com/2024/03/hai-ka-lang-seafood-review-trx-kl-jb.html"
+    },
+    {
+     "n": "Malay Mail",
+     "u": "https://www.malaymail.com/news/eat-drink/2025/05/20/be-it-soup-or-fried-fresh-seafood-galore-awaits-at-hai-kah-lang-in-jb-sentosa/177377"
+    },
+    {
+     "n": "iPackTravel",
+     "u": "https://blog.ipacktravel.com/wp/?p=2232"
+    },
+    {
+     "n": "Her World",
+     "u": "https://www.herworld.com/life/where-eat-taman-sentosa-johor-bahru-8-must-try-restaurants-and-cafes"
+    }
+   ],
+   "recBy": "SETHLUI.com, Johor Kaki, Malay Mail, iPackTravel, Her World",
+   "recs": 5,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "SETHLUI.com, Johor Kaki, Malay Mail, iPackTravel, Her World",
+   "defaultDishId": "hkl-mixed-seafood-noodle",
+   "dishIds": [
+    "hkl-mixed-seafood-noodle"
+   ]
+  },
+  {
+   "id": "yakumo-ramen-jb",
+   "name": "Yakumo Ramen (Johor Bahru)",
+   "nameZh": "八雲拉面",
+   "shortName": "Yakumo Ramen",
+   "shortNameZh": "八雲拉面",
+   "dishLabel": "Wonton Ramen",
+   "dishLabelZh": "云吞拉面",
+   "address": "191, Jalan Sutera, Taman Sentosa",
+   "lat": 1.493825,
+   "lng": 103.775389,
+   "coordSource": "OpenStreetMap shop position",
+   "hoursNote": "SETHLUI.com (Feb 2026) lists 11am–8:30pm daily.",
+   "recLinks": [
+    {
+     "n": "SETHLUI.com",
+     "u": "https://sethlui.com/yakumo-ramen-first-overseas-outlet-johor-bahru-malaysia-feb-2026/"
+    }
+   ],
+   "recBy": "SETHLUI.com",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "SETHLUI.com",
+   "defaultDishId": "yakumo-dashi-wonton-ramen",
+   "dishIds": [
+    "yakumo-dashi-wonton-ramen"
+   ]
+  },
+  {
+   "id": "sin-kimdo",
+   "name": "Kedai Makanan Sin Kimdo",
+   "nameZh": "金都海鲜餐馆",
+   "shortName": "Sin Kimdo",
+   "shortNameZh": "金都海鲜",
+   "dishLabel": "Golden Crab",
+   "dishLabelZh": "黄金蟹",
+   "address": "23 & 25, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49305,
+   "lng": 103.7677,
+   "coordSource": "Placed by house number along Jalan Sutera (OpenStreetMap). Approximate",
+   "hoursNote": "iPackTravel (Dec 2026) lists 5pm–2:30am daily.",
+   "recLinks": [
+    {
+     "n": "iPackTravel",
+     "u": "https://blog.ipacktravel.com/wp/johor-bahru-eat-sin-kimdo-seafood-restaurant-taman-sentosa/"
+    },
+    {
+     "n": "SETHLUI.com",
+     "u": "https://sethlui.com/kedai-makanan-sin-kimdo-jb-malaysia-oct-2023/"
+    },
+    {
+     "n": "JohorNow",
+     "u": "https://www.johornow.com/english/palatable-dishes-eat-taman-sentosa/"
+    },
+    {
+     "n": "2BearBear",
+     "u": "https://2bearbear.com/?p=11175"
+    },
+    {
+     "n": "Burpple",
+     "u": "https://burpple.com/f/u03bcuAN"
+    }
+   ],
+   "recBy": "iPackTravel, SETHLUI.com, JohorNow, 2BearBear, Burpple",
+   "recs": 5,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "iPackTravel, SETHLUI.com, JohorNow, 2BearBear, Burpple",
+   "defaultDishId": "sin-kimdo-golden-crab",
+   "dishIds": [
+    "sin-kimdo-golden-crab"
+   ]
+  },
+  {
+   "id": "shoon-huat-sentosa",
+   "name": "Restoran Shoon Huat Bak Kut Teh",
+   "nameZh": "顺发肉骨茶",
+   "shortName": "Shoon Huat BKT",
+   "shortNameZh": "顺发肉骨茶",
+   "dishLabel": "Claypot Bak Kut Teh",
+   "dishLabelZh": "瓦煲肉骨茶",
+   "address": "11, Jalan Sutera 1, Taman Sentosa",
+   "lat": 1.490617,
+   "lng": 103.767635,
+   "coordSource": "OpenStreetMap shop position",
+   "hoursNote": "iPackTravel (Jun 2025) lists 8:30am–8pm, Monday till 6pm.",
+   "recLinks": [
+    {
+     "n": "iPackTravel",
+     "u": "https://blog.ipacktravel.com/wp/johor-bahru-eat-shoon-huat-bak-kut-teh-taman-sentosa/"
+    },
+    {
+     "n": "JohorNow",
+     "u": "https://www.johornow.com/english/palatable-dishes-eat-taman-sentosa/"
+    },
+    {
+     "n": "2BearBear",
+     "u": "https://2bearbear.com/?p=11175"
+    }
+   ],
+   "recBy": "iPackTravel, JohorNow, 2BearBear",
+   "recs": 3,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "iPackTravel, JohorNow, 2BearBear",
+   "defaultDishId": "shoon-huat-claypot-bkt",
+   "dishIds": [
+    "shoon-huat-claypot-bkt"
+   ]
+  },
+  {
+   "id": "teck-sing",
+   "name": "Restoran Teck Sing",
+   "nameZh": "德星茶餐室",
+   "shortName": "Teck Sing",
+   "shortNameZh": "德星",
+   "dishLabel": "Paper Wrapped Chicken",
+   "dishLabelZh": "纸包鸡",
+   "address": "3, Jalan Sutera 1, Taman Sentosa",
+   "lat": 1.4902589,
+   "lng": 103.7676812,
+   "coordSource": "OpenStreetMap shop position",
+   "hoursNote": "2BearBear lists 11am–9pm. Check before going.",
+   "recLinks": [
+    {
+     "n": "2BearBear",
+     "u": "https://2bearbear.com/?p=11175"
+    }
+   ],
+   "recBy": "2BearBear",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "2BearBear",
+   "defaultDishId": "teck-sing-paper-chicken",
+   "dishIds": [
+    "teck-sing-paper-chicken"
+   ]
+  },
+  {
+   "id": "tai-hong-sentosa",
+   "name": "Tai Hong Kopitiam",
+   "nameZh": "大丰擂茶咖啡馆",
+   "shortName": "Tai Hong",
+   "shortNameZh": "大丰擂茶",
+   "dishLabel": "Thunder Tea Rice",
+   "dishLabelZh": "擂茶饭",
+   "address": "63, Jalan Sutera, Taman Sentosa",
+   "lat": 1.4931681,
+   "lng": 103.7694531,
+   "coordSource": "OpenStreetMap shop position",
+   "hoursNote": "iPackTravel (Oct 2026) lists 7:30am–5pm daily.",
+   "recLinks": [
+    {
+     "n": "iPackTravel",
+     "u": "https://blog.ipacktravel.com/wp/johor-bahru-eat-tai-hong-kopitiam-taman-sentosa/"
+    },
+    {
+     "n": "JohorNow",
+     "u": "https://www.johornow.com/english/palatable-dishes-eat-taman-sentosa/"
+    }
+   ],
+   "recBy": "iPackTravel, JohorNow",
+   "recs": 2,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "iPackTravel, JohorNow",
+   "defaultDishId": "tai-hong-lei-cha",
+   "dishIds": [
+    "tai-hong-lei-cha"
+   ]
+  },
+  {
+   "id": "niu-mo-wang",
+   "name": "Niu Mo Wang Beef Noodles",
+   "nameZh": "牛魔王牛肉面",
+   "shortName": "Niu Mo Wang",
+   "shortNameZh": "牛魔王",
+   "dishLabel": "Beef Noodles",
+   "dishLabelZh": "牛肉面",
+   "address": "67, Jalan Sutera, Taman Sentosa",
+   "lat": 1.4932,
+   "lng": 103.76965,
+   "coordSource": "Placed by house number along Jalan Sutera (OpenStreetMap). Approximate",
+   "hoursNote": "iPackTravel (Oct 2026) lists 7:30am–9pm daily.",
+   "recLinks": [
+    {
+     "n": "iPackTravel",
+     "u": "https://blog.ipacktravel.com/wp/johor-bahru-eat-niu-mo-wang-beef-noodles-taman-sentosa/"
+    }
+   ],
+   "recBy": "iPackTravel",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "iPackTravel",
+   "defaultDishId": "niu-mo-wang-pickled-pepper-beef",
+   "dishIds": [
+    "niu-mo-wang-pickled-pepper-beef"
+   ]
+  },
+  {
+   "id": "kang-bee-hong-sentosa",
+   "name": "Kang Bee Hong (Taman Sentosa)",
+   "nameZh": "慷美峰",
+   "shortName": "Kang Bee Hong",
+   "shortNameZh": "慷美峰",
+   "dishLabel": "Chicken Rice",
+   "dishLabelZh": "鸡饭",
+   "address": "27, Jalan Sutera 1, Taman Sentosa (opposite Plaza Sentosa)",
+   "lat": 1.49115,
+   "lng": 103.7675,
+   "coordSource": "Placed by house number along Jalan Sutera 1 (OpenStreetMap). Approximate",
+   "recLinks": [
+    {
+     "n": "iPackTravel",
+     "u": "https://blog.ipacktravel.com/wp/?p=2297"
+    },
+    {
+     "n": "Her World",
+     "u": "https://www.herworld.com/life/where-eat-taman-sentosa-johor-bahru-8-must-try-restaurants-and-cafes"
+    }
+   ],
+   "recBy": "iPackTravel, Her World",
+   "recs": 2,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "iPackTravel, Her World",
+   "defaultDishId": "kbh-chicken-char-siew-rice",
+   "dishIds": [
+    "kbh-chicken-char-siew-rice"
+   ]
+  },
+  {
+   "id": "rasa-sayang-nanyang",
+   "name": "Rasa Sayang Nanyang Cafe",
+   "shortName": "Rasa Sayang",
+   "dishLabel": "Kaya Toast",
+   "dishLabelZh": "咖椰吐司",
+   "address": "101, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49341,
+   "lng": 103.77076,
+   "coordSource": "Placed by house number along Jalan Sutera (OpenStreetMap). Approximate",
+   "recLinks": [
+    {
+     "n": "Her World",
+     "u": "https://www.herworld.com/life/where-eat-taman-sentosa-johor-bahru-8-must-try-restaurants-and-cafes"
+    }
+   ],
+   "recBy": "Her World",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Her World",
+   "defaultDishId": "rasa-sayang-kaya-toast",
+   "dishIds": [
+    "rasa-sayang-kaya-toast"
+   ]
+  },
+  {
+   "id": "man-tou-pu",
+   "name": "Man Tou Pu",
+   "nameZh": "馒头铺",
+   "shortName": "Man Tou Pu",
+   "shortNameZh": "馒头铺",
+   "dishLabel": "Mantou & Sambal Petai",
+   "dishLabelZh": "馒头配臭豆",
+   "address": "127, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49352,
+   "lng": 103.7719,
+   "coordSource": "Placed by house number along Jalan Sutera (OpenStreetMap). Approximate",
+   "hoursNote": "Malay Mail lists 11am–2am daily. Check before going.",
+   "recLinks": [
+    {
+     "n": "Malay Mail",
+     "u": "https://malaysia.news.yahoo.com/try-sambal-petai-freshly-steamed-232633907.html"
+    }
+   ],
+   "recBy": "Malay Mail",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Malay Mail",
+   "defaultDishId": "man-tou-pu-sambal-petai",
+   "dishIds": [
+    "man-tou-pu-sambal-petai"
+   ]
+  },
+  {
+   "id": "bierhaus-sentosa",
+   "name": "The Bierhaus Sentosa",
+   "shortName": "The Bierhaus",
+   "dishLabel": "Pork Knuckle",
+   "dishLabelZh": "猪脚",
+   "address": "299, Jalan Sutera, Taman Sentosa",
+   "lat": 1.494,
+   "lng": 103.78124,
+   "coordSource": "Placed by house number along Jalan Sutera (OpenStreetMap). Approximate",
+   "recLinks": [
+    {
+     "n": "Her World",
+     "u": "https://www.herworld.com/life/where-eat-taman-sentosa-johor-bahru-8-must-try-restaurants-and-cafes"
+    }
+   ],
+   "recBy": "Her World",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Her World",
+   "defaultDishId": "bierhaus-guinness-pork-knuckle",
+   "dishIds": [
+    "bierhaus-guinness-pork-knuckle"
+   ]
+  },
+  {
+   "id": "grind-jb",
+   "name": "Grind.jb",
+   "shortName": "Grind.jb",
+   "dishLabel": "Strawberry Matcha",
+   "dishLabelZh": "草莓抹茶",
+   "address": "222, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49405,
+   "lng": 103.78088,
+   "coordSource": "Placed by house number along Jalan Sutera (OpenStreetMap). Approximate",
+   "recLinks": [
+    {
+     "n": "Her World",
+     "u": "https://www.herworld.com/life/where-eat-taman-sentosa-johor-bahru-8-must-try-restaurants-and-cafes"
+    }
+   ],
+   "recBy": "Her World",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Her World",
+   "defaultDishId": "grind-strawberry-matcha",
+   "dishIds": [
+    "grind-strawberry-matcha"
+   ]
+  },
+  {
+   "id": "project-smoked",
+   "name": "Project Smoked",
+   "shortName": "Project Smoked",
+   "dishLabel": "Smoked Brisket",
+   "dishLabelZh": "烟熏牛胸",
+   "address": "224, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49408,
+   "lng": 103.78099,
+   "coordSource": "Placed by house number along Jalan Sutera (OpenStreetMap). Approximate",
+   "recLinks": [
+    {
+     "n": "Her World",
+     "u": "https://www.herworld.com/life/where-eat-taman-sentosa-johor-bahru-8-must-try-restaurants-and-cafes"
+    }
+   ],
+   "recBy": "Her World",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Her World",
+   "defaultDishId": "project-smoked-brisket",
+   "dishIds": [
+    "project-smoked-brisket"
+   ]
+  },
+  {
+   "id": "jiah-xiang-sentosa",
+   "name": "Jiah Xiang Dim Sum (Plaza Sentosa)",
+   "nameZh": "佳香点心",
+   "shortName": "Jiah Xiang Dim Sum",
+   "shortNameZh": "佳香点心",
+   "dishLabel": "Rice Wine Chicken",
+   "dishLabelZh": "黄酒鸡",
+   "address": "Ground Floor Block F, Plaza Sentosa, Jalan Sutera 1, Taman Sentosa",
+   "lat": 1.4912,
+   "lng": 103.7669,
+   "coordSource": "Placed at Plaza Sentosa (not mapped in OpenStreetMap). Approximate",
+   "hoursNote": "SETHLUI.com (May 2024): open 24 hours; braised mains 1pm–12am.",
+   "recLinks": [
+    {
+     "n": "SETHLUI.com",
+     "u": "https://sethlui.com/jiah-xiang-dim-sum-jb-malaysia-may-2024/"
+    }
+   ],
+   "recBy": "SETHLUI.com",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "SETHLUI.com",
+   "defaultDishId": "jiah-xiang-martell-rice-wine-chicken",
+   "dishIds": [
+    "jiah-xiang-martell-rice-wine-chicken"
+   ]
+  },
+  {
+   "id": "da-feng-you-tiao",
+   "name": "Da Feng Homemade You Tiao",
+   "nameZh": "大丰住家油条",
+   "shortName": "Da Feng You Tiao",
+   "shortNameZh": "大丰油条",
+   "dishLabel": "You Tiao",
+   "dishLabelZh": "油条",
+   "address": "4, Jalan Kasa 8, Taman Sentosa",
+   "lat": 1.4929,
+   "lng": 103.7783,
+   "coordSource": "Placed on Jalan Kasa 8 (OpenStreetMap). Approximate",
+   "hoursNote": "SETHLUI.com (May 2024) lists 11:30am–5pm, closed Tuesday.",
+   "recLinks": [
+    {
+     "n": "SETHLUI.com",
+     "u": "https://sethlui.com/da-feng-zhu-jia-you-tiao-jb-malaysia-may-2024/"
+    }
+   ],
+   "recBy": "SETHLUI.com",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "SETHLUI.com",
+   "defaultDishId": "da-feng-you-tiao-youtiao",
+   "dishIds": [
+    "da-feng-you-tiao-youtiao"
+   ]
+  },
+  {
+   "id": "kopilicious-sentosa",
+   "name": "Restoran Kopilicious",
+   "shortName": "Kopilicious",
+   "dishLabel": "Kopi-Bing",
+   "dishLabelZh": "冰咖啡",
+   "address": "20, Jalan Baldu 5, Taman Sentosa",
+   "lat": 1.492,
+   "lng": 103.7813,
+   "coordSource": "Placed on Jalan Baldu (OpenStreetMap). Approximate",
+   "hoursNote": "iPackTravel (2026) lists 7:30am–6pm daily.",
+   "recLinks": [
+    {
+     "n": "iPackTravel",
+     "u": "https://blog.ipacktravel.com/wp/johor-bahru-eat-kopilicious-taman-sentosa/"
+    }
+   ],
+   "recBy": "iPackTravel",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "iPackTravel",
+   "defaultDishId": "kopilicious-kopi-bing",
+   "dishIds": [
+    "kopilicious-kopi-bing"
+   ]
+  }
+ ],
+ "dishes": [
+  {
+   "restaurantId": "hai-kah-lang-sentosa",
+   "priceRM": 28.9,
+   "illustration": "sentosa/dishes/hkl-seafoodnoodle.webp",
+   "id": "hkl-mixed-seafood-noodle",
+   "name": "Mixed Seafood Noodle",
+   "nameZh": "招牌综合海鲜面",
+   "aliases": [
+    "seafood noodles",
+    "fish head noodles",
+    "milk soup",
+    "fish soup",
+    "grouper",
+    "lala",
+    "porridge",
+    "michelin bib"
+   ],
+   "priceNote": "RM28.90",
+   "priceSource": "SETHLUI.com (Dec 2023)",
+   "priceSourceUrl": "https://sethlui.com/hai-kah-lang-jb-malaysia-dec-2023/",
+   "priceCheckedOn": "2026-12-29"
+  },
+  {
+   "restaurantId": "yakumo-ramen-jb",
+   "priceRM": 26.9,
+   "illustration": "sentosa/dishes/yakumo-wontonramen.webp",
+   "id": "yakumo-dashi-wonton-ramen",
+   "name": "Dashi Special Wonton Ramen",
+   "nameZh": "特制高汤云吞拉面",
+   "aliases": [
+    "ramen",
+    "wonton",
+    "japanese",
+    "tokyo",
+    "michelin"
+   ],
+   "priceNote": "RM26.90",
+   "priceSource": "SETHLUI.com (Feb 2026)",
+   "priceSourceUrl": "https://sethlui.com/yakumo-ramen-first-overseas-outlet-johor-bahru-malaysia-feb-2026/",
+   "priceCheckedOn": "2026-12-29"
+  },
+  {
+   "restaurantId": "sin-kimdo",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/kimdo-goldencrab.webp",
+   "id": "sin-kimdo-golden-crab",
+   "name": "Golden Crab (salted egg)",
+   "nameZh": "黄金蟹",
+   "aliases": [
+    "crab",
+    "salted egg",
+    "seafood",
+    "zi char",
+    "bbq skewers",
+    "supper",
+    "late night",
+    "black pepper crab"
+   ]
+  },
+  {
+   "restaurantId": "shoon-huat-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/shoonhuat-bkt.webp",
+   "id": "shoon-huat-claypot-bkt",
+   "name": "Claypot Bak Kut Teh",
+   "nameZh": "瓦煲肉骨茶",
+   "aliases": [
+    "bak kut teh",
+    "bkt",
+    "pork ribs",
+    "herbal soup",
+    "pig trotter",
+    "sesame oil chicken"
+   ]
+  },
+  {
+   "restaurantId": "teck-sing",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/tecksing-paperchicken.webp",
+   "id": "teck-sing-paper-chicken",
+   "name": "Paper Wrapped Chicken",
+   "nameZh": "纸包鸡",
+   "aliases": [
+    "paper wrapped chicken",
+    "chicken",
+    "zi char",
+    "cantonese"
+   ]
+  },
+  {
+   "restaurantId": "tai-hong-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/taihong-leicha.webp",
+   "id": "tai-hong-lei-cha",
+   "name": "Hakka Thunder Tea Rice",
+   "nameZh": "客家擂茶饭",
+   "aliases": [
+    "thunder tea rice",
+    "lei cha",
+    "hakka",
+    "vegetarian",
+    "healthy",
+    "sarawak",
+    "kopitiam"
+   ]
+  },
+  {
+   "restaurantId": "niu-mo-wang",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/niumowang-beefnoodle.webp",
+   "id": "niu-mo-wang-pickled-pepper-beef",
+   "name": "Pickled Pepper Braised Beef Noodles",
+   "nameZh": "招牌泡椒蒜香牛肉面",
+   "aliases": [
+    "beef noodles",
+    "guizhou",
+    "spicy",
+    "beef brisket",
+    "tripe",
+    "tendon"
+   ]
+  },
+  {
+   "restaurantId": "kang-bee-hong-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/kbh-chickencharsiew.webp",
+   "id": "kbh-chicken-char-siew-rice",
+   "name": "Roasted Chicken & Honey Char Siew Rice",
+   "nameZh": "烧鸡叉烧饭",
+   "aliases": [
+    "chicken rice",
+    "char siew",
+    "roast meat",
+    "nanyang",
+    "kopitiam"
+   ]
+  },
+  {
+   "restaurantId": "rasa-sayang-nanyang",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/rasasayang-kayatoast.webp",
+   "id": "rasa-sayang-kaya-toast",
+   "name": "Kaya Toast & Kopi",
+   "nameZh": "咖椰吐司配咖啡",
+   "aliases": [
+    "kaya toast",
+    "kopi",
+    "nasi lemak",
+    "curry noodles",
+    "breakfast",
+    "nanyang"
+   ]
+  },
+  {
+   "restaurantId": "man-tou-pu",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/mantoupu-sambalpetai.webp",
+   "id": "man-tou-pu-sambal-petai",
+   "name": "Sambal Petai with Steamed Mantou",
+   "nameZh": "参巴臭豆配馒头",
+   "aliases": [
+    "mantou",
+    "buns",
+    "sambal petai",
+    "pancake",
+    "supper",
+    "chinese"
+   ]
+  },
+  {
+   "restaurantId": "bierhaus-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/bierhaus-porkknuckle.webp",
+   "id": "bierhaus-guinness-pork-knuckle",
+   "name": "Guinness Pork Knuckle",
+   "nameZh": "黑啤猪脚",
+   "aliases": [
+    "pork knuckle",
+    "german",
+    "beer",
+    "bar",
+    "western",
+    "pasta",
+    "ribs"
+   ]
+  },
+  {
+   "restaurantId": "grind-jb",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/grind-matchaquiche.webp",
+   "id": "grind-strawberry-matcha",
+   "name": "Strawberry Matcha Latte & Quiche",
+   "nameZh": "草莓抹茶拿铁配咸派",
+   "aliases": [
+    "cafe",
+    "matcha",
+    "coffee",
+    "pour over",
+    "quiche",
+    "cat"
+   ]
+  },
+  {
+   "restaurantId": "project-smoked",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/projectsmoked-brisket.webp",
+   "id": "project-smoked-brisket",
+   "name": "Smoked Brisket Platter",
+   "nameZh": "烟熏牛胸拼盘",
+   "aliases": [
+    "bbq",
+    "brisket",
+    "ribs",
+    "pulled pork",
+    "american",
+    "smoked",
+    "western"
+   ]
+  },
+  {
+   "restaurantId": "jiah-xiang-sentosa",
+   "priceRM": 22,
+   "illustration": "sentosa/dishes/jiahxiang-ricewinechicken.webp",
+   "id": "jiah-xiang-martell-rice-wine-chicken",
+   "name": "Martell Rice Wine Chicken",
+   "nameZh": "马爹利黄酒鸡",
+   "aliases": [
+    "dim sum",
+    "24 hours",
+    "siu mai",
+    "har gow",
+    "rice wine chicken",
+    "supper"
+   ],
+   "priceNote": "from RM22",
+   "priceSource": "SETHLUI.com (May 2024)",
+   "priceSourceUrl": "https://sethlui.com/jiah-xiang-dim-sum-jb-malaysia-may-2024/",
+   "priceCheckedOn": "2026-12-29"
+  },
+  {
+   "restaurantId": "da-feng-you-tiao",
+   "priceRM": 1.5,
+   "illustration": "sentosa/dishes/dafeng-youtiao.webp",
+   "id": "da-feng-you-tiao-youtiao",
+   "name": "Homemade You Tiao & Ham Chim Peng",
+   "nameZh": "油条与咸煎饼",
+   "aliases": [
+    "you tiao",
+    "ham chim peng",
+    "curry puff",
+    "snacks",
+    "breakfast",
+    "cheap"
+   ],
+   "priceNote": "RM1.50",
+   "priceSource": "SETHLUI.com (May 2024)",
+   "priceSourceUrl": "https://sethlui.com/da-feng-zhu-jia-you-tiao-jb-malaysia-may-2024/",
+   "priceCheckedOn": "2026-12-29"
+  },
+  {
+   "restaurantId": "kopilicious-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/kopilicious-kopibing.webp",
+   "id": "kopilicious-kopi-bing",
+   "name": "Kopi-Bing & Toast",
+   "nameZh": "冰咖啡配吐司",
+   "aliases": [
+    "kopi",
+    "iced coffee",
+    "toast",
+    "breakfast",
+    "kopitiam"
+   ]
+  }
+ ],
+ "centre": {
+  "lat": 1.4928,
+  "lng": 103.7735
+ }
+};
