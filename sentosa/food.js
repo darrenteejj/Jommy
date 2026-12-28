@@ -808,6 +808,200 @@ window.SENTOSA = {
    "dishIds": [
     "pekin-roast-suckling-pig"
    ]
+  },
+  {
+   "id": "kota-zheng-zong-sentosa",
+   "name": "Restoran Kota Zheng Zong Bak Kut Teh",
+   "nameZh": "哥打正宗肉骨茶",
+   "shortName": "Kota Zheng Zong",
+   "shortNameZh": "哥打正宗",
+   "dishLabel": "Cognac Bak Kut Teh",
+   "dishLabelZh": "干邑肉骨茶",
+   "address": "177, Jalan Sutera, Taman Sentosa",
+   "lat": 1.4936039,
+   "lng": 103.7745475,
+   "coordSource": "OpenStreetMap",
+   "hoursNote": "Hours not checked.",
+   "recLinks": [
+    {
+     "n": "JB City Guide",
+     "u": "https://jbcityguide.com/place/restoran-kota-zheng-zong/"
+    },
+    {
+     "n": "Burpple",
+     "u": "https://www.burpple.com/neighbourhoods/jb/taman-sentosa"
+    }
+   ],
+   "recBy": "JB City Guide, Burpple",
+   "recs": 2,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "JB City Guide, Burpple",
+   "defaultDishId": "kota-zheng-zong-claypot-bkt",
+   "dishIds": [
+    "kota-zheng-zong-claypot-bkt"
+   ]
+  },
+  {
+   "id": "ah-yit-imperial-sentosa",
+   "name": "Ah Yit Imperial",
+   "nameZh": "阿一鸭皇阁",
+   "shortName": "Ah Yit Imperial",
+   "shortNameZh": "阿一鸭皇阁",
+   "dishLabel": "Dang Gui Duck",
+   "dishLabelZh": "当归鸭",
+   "address": "2, Jalan Sutera 4, Taman Sentosa",
+   "lat": 1.4906143,
+   "lng": 103.7680773,
+   "coordSource": "OpenStreetMap",
+   "hoursNote": "Burpple lists 10:30am–10pm daily.",
+   "recLinks": [
+    {
+     "n": "Burpple",
+     "u": "https://www.burpple.com/ahyit-imperial"
+    },
+    {
+     "n": "Wanderlog",
+     "u": "https://wanderlog.com/place/details/3554618"
+    }
+   ],
+   "recBy": "Burpple, Wanderlog",
+   "recs": 2,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Burpple, Wanderlog",
+   "defaultDishId": "ah-yit-roasted-dang-gui-duck",
+   "dishIds": [
+    "ah-yit-roasted-dang-gui-duck"
+   ]
+  },
+  {
+   "id": "ba-wang-crab-sentosa",
+   "name": "Ba Wang Crab Seafood",
+   "nameZh": "霸王蟹海鲜",
+   "shortName": "Ba Wang Crab",
+   "shortNameZh": "霸王蟹",
+   "dishLabel": "Pepper Crab",
+   "dishLabelZh": "胡椒蟹",
+   "address": "29, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49308,
+   "lng": 103.76785,
+   "coordSource": "Placed by house number on Jalan Sutera, next to No. 23 & 25. Approximate",
+   "hoursNote": "SGMYTrips lists 4pm–4am daily.",
+   "recLinks": [
+    {
+     "n": "SGMYTrips",
+     "u": "https://sgmytrips.com/seafood-restaurants-johor-bahru"
+    },
+    {
+     "n": "Lemon8",
+     "u": "https://www.lemon8-app.com/@dejavublues/7250394612668383745?region=sg"
+    },
+    {
+     "n": "Burpple",
+     "u": "https://www.burpple.com/neighbourhoods/jb/taman-sentosa"
+    }
+   ],
+   "recBy": "SGMYTrips, Lemon8, Burpple",
+   "recs": 3,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "SGMYTrips, Lemon8, Burpple",
+   "defaultDishId": "ba-wang-pepper-crab",
+   "dishIds": [
+    "ba-wang-pepper-crab"
+   ]
+  },
+  {
+   "id": "ks-treasures-sentosa",
+   "name": "KS Treasures",
+   "nameZh": "美乐轩XO海鲜粉小厨",
+   "shortName": "KS Treasures",
+   "shortNameZh": "美乐轩",
+   "dishLabel": "XO Seafood Noodles",
+   "dishLabelZh": "XO海鲜粉",
+   "address": "157, Jalan Sutera, Taman Sentosa",
+   "lat": 1.49369,
+   "lng": 103.77349,
+   "coordSource": "Placed by house number on Jalan Sutera, west of No. 163 (OpenStreetMap). Approximate",
+   "hoursNote": "Johor Kaki (Sep 2025) lists 9am–10pm.",
+   "recLinks": [
+    {
+     "n": "Johor Kaki",
+     "u": "https://johorkaki.blogspot.com/2025/09/ks-treasures-review-menu-budget-family.html"
+    }
+   ],
+   "recBy": "Johor Kaki",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Johor Kaki",
+   "defaultDishId": "ks-treasures-xo-seafood-noodles",
+   "dishIds": [
+    "ks-treasures-xo-seafood-noodles"
+   ]
+  },
+  {
+   "id": "bnb-bakery-sentosa",
+   "name": "B&B Bakery (Bread & Better)",
+   "shortName": "B&B Bakery",
+   "dishLabel": "Shio Pan",
+   "dishLabelZh": "盐面包",
+   "address": "1, Jalan Kasa 7, Taman Sentosa",
+   "lat": 1.49355,
+   "lng": 103.77762,
+   "coordSource": "Placed at the Jalan Sutera end of Jalan Kasa 7 (OpenStreetMap). Approximate",
+   "hoursNote": "Hours not checked.",
+   "recLinks": [
+    {
+     "n": "Burpple",
+     "u": "https://www.burpple.com/neighbourhoods/jb/taman-sentosa"
+    }
+   ],
+   "recBy": "Burpple",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Burpple",
+   "defaultDishId": "bnb-shio-pan",
+   "dishIds": [
+    "bnb-shio-pan"
+   ]
+  },
+  {
+   "id": "kintaro-izakaya-sentosa",
+   "name": "Kintaro Japanese Izakaya & Sake Bar",
+   "nameZh": "金太郎居酒屋",
+   "shortName": "Kintaro Izakaya",
+   "shortNameZh": "金太郎",
+   "dishLabel": "Sashimi & Skewers",
+   "dishLabelZh": "刺身与串烧",
+   "address": "87, Jalan Sutera 1, Taman Sentosa",
+   "lat": 1.4931,
+   "lng": 103.76745,
+   "coordSource": "Placed by house number on Jalan Sutera 1, between No. 27 and No. 107 (OpenStreetMap). Approximate",
+   "hoursNote": "Hours not checked.",
+   "recLinks": [
+    {
+     "n": "Her World",
+     "u": "https://www.herworld.com/life/where-eat-taman-sentosa-johor-bahru-8-must-try-restaurants-and-cafes"
+    }
+   ],
+   "recBy": "Her World",
+   "recs": 1,
+   "hours": null,
+   "hoursSource": null,
+   "hoursCheckedOn": null,
+   "dishSource": "Her World",
+   "defaultDishId": "kintaro-sashimi-skewers",
+   "dishIds": [
+    "kintaro-sashimi-skewers"
+   ]
   }
  ],
  "dishes": [
@@ -1226,6 +1420,107 @@ window.SENTOSA = {
     "banquet",
     "family",
     "zi char"
+   ]
+  },
+  {
+   "restaurantId": "kota-zheng-zong-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/kotazz-bkt.webp",
+   "id": "kota-zheng-zong-claypot-bkt",
+   "name": "Claypot Bak Kut Teh with Martell",
+   "nameZh": "砂锅肉骨茶加马爹利",
+   "aliases": [
+    "bak kut teh",
+    "bkt",
+    "herbal",
+    "cognac",
+    "martell",
+    "hua diao",
+    "pork ribs",
+    "breakfast"
+   ]
+  },
+  {
+   "restaurantId": "ah-yit-imperial-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/ahyit-dangguiduck.webp",
+   "id": "ah-yit-roasted-dang-gui-duck",
+   "name": "Roasted Dang Gui Duck",
+   "nameZh": "当归烧鸭",
+   "aliases": [
+    "duck",
+    "herbal duck",
+    "angelica",
+    "kailan with floss",
+    "fish maw soup",
+    "tofu",
+    "family"
+   ]
+  },
+  {
+   "restaurantId": "ba-wang-crab-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/bawang-peppercrab.webp",
+   "id": "ba-wang-pepper-crab",
+   "name": "Black Pepper Crab",
+   "nameZh": "黑胡椒蟹",
+   "aliases": [
+    "crab",
+    "pepper crab",
+    "seafood",
+    "supper",
+    "late night",
+    "byob"
+   ]
+  },
+  {
+   "restaurantId": "ks-treasures-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/kstreasures-xonoodle.webp",
+   "id": "ks-treasures-xo-seafood-noodles",
+   "name": "XO Seafood Noodle Soup",
+   "nameZh": "XO海鲜粉",
+   "aliases": [
+    "seafood noodles",
+    "xo",
+    "noodle soup",
+    "prawns",
+    "family",
+    "budget"
+   ]
+  },
+  {
+   "restaurantId": "bnb-bakery-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/bnb-shiopan.webp",
+   "id": "bnb-shio-pan",
+   "name": "Cheese Ham & Mentaiko Shio Pan",
+   "nameZh": "芝士火腿与明太子盐面包",
+   "aliases": [
+    "bakery",
+    "bread",
+    "shio pan",
+    "salt bread",
+    "mentaiko",
+    "breakfast"
+   ]
+  },
+  {
+   "restaurantId": "kintaro-izakaya-sentosa",
+   "priceRM": null,
+   "illustration": "sentosa/dishes/kintaro-izakaya.webp",
+   "id": "kintaro-sashimi-skewers",
+   "name": "Sashimi & Grilled Skewers",
+   "nameZh": "刺身与串烧",
+   "aliases": [
+    "japanese",
+    "izakaya",
+    "sashimi",
+    "yakitori",
+    "skewers",
+    "sake",
+    "drinks",
+    "supper"
    ]
   }
  ],
