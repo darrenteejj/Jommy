@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jommy · LaLaport BBCC</title>
+<meta name="apple-mobile-web-app-title" content="Jommy">
+<meta name="description" content="A toy-diorama 3D map of LaLaport Bukit Bintang City Centre in Kuala Lumpur: six floors stacked on one screen, with clay dishes over Gourmet Street, Depachika Marche, Garden Dining and more.">
+<link rel="icon" href="../home/jommy-mark.webp">
+<style>
+/*
+VOICE: a cheerful toy diorama of a mall, warm and calm, food first.
+IDEA: the mall directory board rebuilt as six miniature floors stacked like a dollhouse, clay dishes on paper tickets.
+PICTURE: the live 3D stack fills the screen; UI floats on top like paper cards; a lift panel picks the floor.
+COLOUR and TYPE: ivory #F5EEDF table, warm grey corridors, pastel shop blocks, yellow floor numbers; SF/system sans.
+LAYOUT: header pill and chips on top, lift buttons on the left, round buttons bottom right, sheet card from the bottom.
+*/
+:root{--ivory:#F5EEDF;--card:#FFFAF2;--ink:#2b2118;--muted:#7a6a58;--plum:#8a1350;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--ivory);color:var(--ink);font:15px/1.4 var(--sf);overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #f6b98b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{position:fixed;inset:0;touch-action:none}
+#stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%}
+.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}#lmLayer{z-index:3}#pinLayer{z-index:5}#flrLayer{z-index:6}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600;z-index:2}
+.top{position:absolute;left:0;right:0;top:0;z-index:30;pointer-events:none}
+.mbar{pointer-events:auto;margin:calc(var(--safe-top) + 8px) 12px 0;height:72px;border-radius:36px;display:flex;align-items:center;padding:0 8px;background:linear-gradient(90deg,#fff 0%,#fff 45%,#dbe6f7 100%);box-shadow:0 6px 18px rgba(40,30,30,.16),inset 0 0 0 1px rgba(255,255,255,.7)}
+.mbar{position:relative}.mtitle{padding-right:12px;min-width:0}.mtitle b{font-size:18.5px!important}
+.mmascot{position:absolute;right:14px;bottom:0;height:80px;width:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(40,20,20,.22));z-index:1}
+.mtitle{border:0;background:none;text-align:left;cursor:pointer;color:#1f1d1b;font-family:var(--sf);position:relative;z-index:2;padding-left:0}
+.mname{display:flex;align-items:center;gap:6px;min-width:0}.mname b{min-width:0}.mname svg{flex:none;width:16px;height:16px;transition:transform .2s}
+.mtitle[aria-expanded="true"] .mname svg{transform:rotate(180deg)}
+.mmenu{position:fixed;left:12px;right:12px;top:calc(var(--safe-top) + 90px);z-index:60;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 12px 30px rgba(40,20,30,.22);padding:8px;display:flex;flex-direction:column;gap:4px}
+.mmenu[hidden]{display:none}
+.mitem{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:16px;text-decoration:none;font-family:var(--sf);color:#1f1d1b}
+.mitem:active,.mitem.on{background:var(--tint,#f3eef0)}.mitem[data-id=permas]{--tint:#E3E8D5}.mitem[data-id=setia]{--tint:#d6f0e2}.mitem[data-id=sentosa]{--tint:#fde2cc}.mitem[data-id=bintang]{--tint:#e0e4fb}.mitem[data-id=lalaport]{--tint:#dbe6f7}.mitem[data-id=ksl]{--tint:#d4e8f7}.mitem[data-id=pelangi]{--tint:#f8f0cf}.mitem[data-id=southkey]{--tint:#f8d4dc}.mitem[data-id=molek]{--tint:#fbe3d6}.mitem[data-id=oldtown]{--tint:#e9dfcf}.mitem[data-id=austin]{--tint:#e6def6}
+.mitem img{width:46px;height:46px;object-fit:contain;border-radius:14px;background:var(--tint,#f3eef0)}
+.mitem b{display:block;font:600 16.5px/1.2 var(--sf);letter-spacing:-.015em}.mitem small{display:block;font:400 13px/1.3 var(--sf);color:#6a6360;margin-top:2px}
+.mitem .tick{margin-left:auto;color:var(--plum);font-weight:700}
+.mitem.all{border-top:1px solid rgba(60,40,40,.08);border-radius:0 0 16px 16px;margin-top:2px;padding-top:12px}.mitem.all .ic{width:46px;height:30px;display:grid;place-items:center;color:var(--plum)}.mitem.all b{color:var(--plum)}
+.mlogo{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(40,20,30,.10);display:grid;place-items:center}.mlogo img{width:38px;height:38px}
+.msep{flex:none;width:1px;height:40px;background:rgba(60,40,40,.14);margin:0 12px}
+.mtitle{flex:1}.mtitle b{display:block;font:700 20px/1.1 var(--sf);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcount{display:flex;align-items:center;gap:6px;margin-top:5px;font:400 13.5px/1.2 var(--sf);color:#3d3a37;white-space:nowrap}.mcount svg{width:14px;height:14px}
+.chips{display:flex;gap:8px;padding:12px 14px 0;pointer-events:auto;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 15px;border:0;border-radius:99px;background:rgba(255,255,255,.96);box-shadow:0 4px 12px rgba(30,20,30,.16);font:600 14.5px/1 var(--sf);color:#2a2626;cursor:pointer}
+.chip[aria-pressed="true"]{background:#f8dbe8;color:var(--plum)}
+.lift{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:26px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 16px rgba(30,10,20,.16)}
+.lift button{width:38px;height:38px;border-radius:50%;border:0;background:#f4efe6;font:800 15px/1 var(--sf);color:#4a3a2a;cursor:pointer;display:grid;place-items:center}
+.lift button[aria-pressed="true"]{background:#FFD100;color:#4a3300;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.lift button svg{width:20px;height:20px}
+</style>
+<div class="app" id="app">
+  <div id="stage" aria-label="3D map of LaLaport BBCC, six floors"></div>
+  <div class="loading" id="loading">Building LaLaport BBCC…</div>
+  <div class="layer" id="lmLayer" aria-hidden="true"></div>
+  <div class="layer" id="flrLayer"></div>
+  <div class="layer" id="pinLayer"></div>
+  <header class="top">
+    <div class="mbar">
+      <a class="mlogo" href="../index.html#maps" aria-label="All Jommy maps"><img src="../home/jommy-mark.webp" alt="Jommy"></a>
+      <span class="msep" aria-hidden="true"></span>
+      <button class="mtitle" id="mapPick" aria-haspopup="menu" aria-expanded="false"><span class="mname"><b>LaLaport BBCC</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></span><span class="mcount"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h1.1v4.4h.9V1h1.1v4.4H7V1h1.1v5a2 2 0 0 1-1.6 2v7H4.6V8A2 2 0 0 1 3 6zm9.6 0C14 1 15 3.2 15 6v3h-1.4v6h-1.9V1z"/></svg><span id="count">local favourites</span></span></button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Filter"></nav>
+  </header>
+  <div class="mmenu" id="mapMenu" role="menu" hidden>
+    <a class="mitem" role="menuitem" href="../index.html#permas" data-id="permas"><img src="../home/mascot-permas.webp" alt=""><span><b>Permas Jaya</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../index.html#ksl" data-id="ksl"><img src="../home/mascot-ksl.webp" alt=""><span><b>KSL &amp; Taman Abad</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../index.html#pelangi" data-id="pelangi"><img src="../home/mascot-pelangi.webp" alt=""><span><b>Taman Pelangi</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../index.html#molek" data-id="molek"><img src="../home/mascot-molek.webp" alt=""><span><b>Taman Molek</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../index.html#oldtown" data-id="oldtown"><img src="../home/mascot-oldtown.webp" alt=""><span><b>JB Old Town</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../index.html#austin" data-id="austin"><img src="../home/mascot-austin.webp" alt=""><span><b>Mount Austin</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../index.html#setia" data-id="setia"><img src="../home/jommy-mark.webp" alt=""><span><b>Setia Tropika</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../index.html#sentosa" data-id="sentosa"><img src="../home/jommy-mark.webp" alt=""><span><b>Taman Sentosa</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../index.html#bintang" data-id="bintang"><img src="../home/jommy-mark.webp" alt=""><span><b>Bukit Bintang</b></span><span class="tick"></span></a>
+    <a class="mitem" role="menuitem" href="../southkey/index.html" data-id="southkey"><img src="../home/mascot-southkey.webp" alt=""><span><b>Mid Valley Southkey</b><small>Mall · LG to 3M</small></span><span class="tick"></span></a>
+    <a class="mitem on" role="menuitem" href="#" data-id="lalaport" aria-current="page"><img src="../home/jommy-mark.webp" alt=""><span><b>LaLaport BBCC</b><small>Mall · LG to L4</small></span><span class="tick">✓</span></a>
+    <a class="mitem all" role="menuitem" href="../index.html#maps"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><b>All maps</b></span></a>
+  </div>
+
+  <nav class="lift" id="lift" aria-label="Floors">
+    <button data-f="all" aria-pressed="true" aria-label="All floors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></button>
+    <button data-f="4" aria-pressed="false" aria-label="Level 4">4</button>
+    <button data-f="3" aria-pressed="false" aria-label="Level 3">3</button>
+    <button data-f="2" aria-pressed="false" aria-label="Level 2">2</button>
+    <button data-f="1" aria-pressed="false" aria-label="Level 1">1</button>
+    <button data-f="G" aria-pressed="false" aria-label="Ground floor">G</button>
+    <button data-f="LG" aria-pressed="false" aria-label="Lower ground 1">LG</button>
+  </nav>
+</div>
+
+<style>
+.lm{position:absolute;left:0;top:0;background:rgba(255,250,242,.93);color:#3a2a18;font-size:10px;font-weight:650;letter-spacing:.03em;padding:3px 8px;border-radius:6px;border:1px solid rgba(90,60,30,.14);white-space:nowrap;box-shadow:0 1px 4px rgba(73,52,28,.16);transition:opacity .25s}
+.lm.court{width:24px;height:24px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px/1 var(--sf);border:2px solid #fff}
+body.allv .lm.flr{font:800 13px/1 var(--sf);color:#7a5500;-webkit-text-stroke:0;text-shadow:none;background:#FFD54A;border:2px solid #fff;border-radius:999px;padding:4px 8px;box-shadow:0 2px 6px rgba(90,60,0,.25);letter-spacing:0}
+body.allv .lm.flr small{display:none}
+body.allv .lm.lmk img{width:34px}body.allv .lm.lmk span{display:none}
+.lm.lmk{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;transform-origin:50% 100%}
+.lm.lmk img{width:58px;height:auto;filter:drop-shadow(0 3px 4px rgba(73,52,28,.28))}
+.lm.lmk span{background:rgba(255,250,242,.95);border-radius:6px;padding:2px 7px;font:750 9.5px/1.2 var(--sf);letter-spacing:.04em;text-transform:uppercase;color:#6a4a2a;box-shadow:0 1px 3px rgba(73,52,28,.16)}
+.lm.ent{background:#FFD100;color:#4a3300;border-color:rgba(0,0,0,.06)}
+.lm.flr{background:none;border:0;box-shadow:none;padding:0;font:800 34px/1 var(--sf);color:#FFC400;-webkit-text-stroke:1.5px #fff;text-shadow:0 2px 6px rgba(90,60,0,.25);letter-spacing:-.02em;pointer-events:auto;cursor:pointer}
+.lm.flr small{display:block;font:700 10px/1.2 var(--sf);color:#9a7a3a;-webkit-text-stroke:0;letter-spacing:.06em;text-transform:uppercase}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;will-change:transform}
+.pin-head{display:flex;flex-direction:column;align-items:center;animation:bob 3.6s ease-in-out infinite}
+.pin-art{width:var(--s);height:var(--s);transition:transform .2s}
+.pin-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(80,52,22,.28)) drop-shadow(0 1px 1px rgba(80,52,22,.2));pointer-events:none}
+.ticket{position:relative;margin-top:-4px;filter:drop-shadow(0 3px 6px rgba(30,20,20,.22))}
+.ticket::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.ticket>span{display:flex;flex-direction:column;align-items:flex-start;padding:5px 10px 6px;background:#fff;border-radius:12px;white-space:nowrap}
+.ticket b{font:700 12px/1.15 var(--sf);color:#1f1d1b;letter-spacing:-.01em}
+.ticket i{font:500 9.5px/1.25 var(--sf);font-style:normal;color:#5a5551}
+.stem{display:flex;flex-direction:column;align-items:center;padding:5px 0 0}
+.stem::before{content:"";width:2px;height:var(--stem,16px);background:linear-gradient(#fff,rgba(255,255,255,.4))}
+.anchor{width:12px;height:12px;border-radius:50%;background:#f5b301;border:2.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pin.is-selected .pin-art{transform:scale(1.18)}.pin.is-selected .pin-head{animation:none}
+.pin.is-selected .anchor{box-shadow:0 0 0 5px rgba(240,120,45,.25),0 1px 3px rgba(0,0,0,.3)}
+.pin.small .ticket{display:none}.pin.small .stem::before{height:6px}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.fabs{position:absolute;right:10px;bottom:calc(var(--safe-bottom) + 30px);z-index:25;display:flex;flex-direction:column;gap:6px;padding:5px;border-radius:24px;background:rgba(120,70,95,.34);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 6px 16px rgba(30,10,20,.18)}
+.fab{width:40px;height:40px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}.fab svg{width:18px;height:18px}
+.attrib{position:absolute;left:8px;bottom:calc(var(--safe-bottom) + 6px);z-index:24;font-size:10px;color:#8b7f6d;background:rgba(251,246,236,.88);padding:2px 6px;border-radius:6px;max-width:62%}
+.topsheet{position:absolute;left:8px;right:8px;bottom:calc(var(--safe-bottom) + 8px);z-index:36;background:var(--card);border-radius:26px;box-shadow:0 -4px 30px rgba(73,52,28,.2);padding:6px 14px 10px;max-height:66vh;display:flex;flex-direction:column;animation:tsUp .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes tsUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.topsheet .grab{width:40px;height:5px;border-radius:3px;background:#dccfbd;margin:4px auto 10px;border:0;padding:0;display:block;cursor:pointer}
+.ts-head{display:flex;align-items:center;gap:12px;padding:0 2px}
+.ts-cup{width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(73,52,28,.12);display:grid;place-items:center;flex:none;font-size:26px}
+.ts-head h2{margin:0;font-size:19px;line-height:1.15;color:var(--ink)}.ts-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.ts-head .ts-btns{margin-left:auto;display:flex;gap:6px;align-self:flex-start}
+.ts-head .ts-btns button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer}
+.ts-head .ts-btns svg{width:15px;height:15px}
+.ts-info{font-size:12.5px;color:var(--muted);background:#fff;border-radius:12px;padding:8px 10px;margin:8px 2px 0;line-height:1.4}
+.ts-tabs{display:flex;gap:6px;margin:12px 0 6px}
+.ts-tabs button{flex:1 1 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 4px;font:600 12.5px/1 inherit;letter-spacing:-.1px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.ts-tabs button[aria-pressed=true]{background:linear-gradient(180deg,#c9457f,#a8285f);border-color:#a8285f;color:#fff;box-shadow:0 3px 10px rgba(138,19,80,.3)}
+.ts-list{list-style:none;margin:0;padding:0 0 4px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+.ts-list li+li{border-top:1px solid var(--line)}
+.ts-list button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:8px 2px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.ts-rank{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 14px/1 inherit;color:#6b5a45;background:#f1e9dc;border:1.5px solid #e2d5c1}
+.ts-rank.r1{background:radial-gradient(circle at 35% 30%,#fff3b8,#f2c230 60%,#c9961a);border-color:#b88a14;color:#6a4b00;box-shadow:0 2px 6px rgba(201,150,26,.45)}
+.ts-rank.r2{background:radial-gradient(circle at 35% 30%,#ffffff,#d2d6dc 60%,#9ea4ad);border-color:#8f959e;color:#4a4f57;box-shadow:0 2px 6px rgba(120,126,135,.4)}
+.ts-rank.r3{background:radial-gradient(circle at 35% 30%,#ffd9b5,#d58a4c 60%,#a5602a);border-color:#93541f;color:#5a2e0a;box-shadow:0 2px 6px rgba(165,96,42,.4)}
+.ts-list img{width:54px;height:54px;object-fit:contain;flex:none}
+.ts-txt{flex:1;min-width:0}.ts-txt b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ts-txt i{display:block;font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-rate{flex:none;text-align:right;font-size:15px;font-weight:700;white-space:nowrap}.ts-rate em{font-style:normal;color:#f2b01e}.ts-rate small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.ts-chev{flex:none;color:#b9a991;width:16px;height:16px}
+.topsheet{max-width:520px;margin:0 auto}
+.sheet{position:absolute;left:8px;right:8px;bottom:calc(var(--safe-bottom) + 8px);z-index:35;max-width:520px;margin:0 auto;background:var(--card);border-radius:26px;box-shadow:0 -4px 30px rgba(73,52,28,.18);padding:10px 16px 16px;animation:rise .24s cubic-bezier(.2,.9,.3,1);max-height:70%;overflow:auto}
+@keyframes rise{from{transform:translateY(30px);opacity:.4}}
+.close{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:#f3eadc;display:grid;place-items:center;cursor:pointer}.close svg{width:16px;height:16px}
+.sheet-main{display:flex;gap:12px;align-items:center;padding-right:36px}
+.thumb{flex:none;width:96px;height:96px}.thumb img{width:100%;height:100%;object-fit:contain}
+.sheet h2{margin:0;font:700 20px/1.15 var(--sf);letter-spacing:-.02em}
+.sheet .dish{margin:3px 0 0;font-weight:650;color:#c95a17}
+.sheet .rating{margin:2px 0 0;font-size:13px;font-weight:700;color:#B8741E}.sheet .rating span{font-weight:500;color:var(--muted)}
+.ticket i em{font-style:normal;font-weight:700;color:#B8741E;margin-left:3px}
+.sheet .meta{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.sheet .note{margin:12px 0 0;font-size:14px;color:#4a3c2e}
+.sheet .src{margin:10px 0 0;font-size:12px;color:#8a7764}.sheet .src a{color:inherit}
+.actions{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;height:46px;border-radius:23px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.primary{background:#F0782D;color:#fff}.btn.ghost{background:#f3eadc;color:#3a2a1c}
+</style>
+<div class="fabs" id="fabs">
+  <button class="fab" id="topBtn" aria-label="Most recommended" title="Most recommended"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4"/></svg></button>
+  <button class="fab" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="fab" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+  <button class="fab" id="spin" aria-label="Rotate view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+  <button class="fab" id="home" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg></button>
+</div>
+<div class="attrib">Floor plans traced from LaLaport BBCC's floor plan (Dec 2026). Lots from the mall and food guides; hours as listed in 2025 and may change.</div>
+<section class="sheet" id="sheet" hidden aria-live="polite"></section>
+<section class="topsheet" id="topSheet" hidden role="dialog" aria-label="Most recommended"></section>
+
+<script>document.addEventListener("DOMContentLoaded", () => { const pick = document.querySelector("#mapPick"), menu = document.querySelector("#mapMenu");
+  const open = (v) => { menu.hidden = !v; pick.setAttribute("aria-expanded", String(v)); };
+  pick.addEventListener("click", (e) => { e.stopPropagation(); open(menu.hidden); });
+  menu.querySelector('[data-id="lalaport"]').addEventListener("click", (e) => { e.preventDefault(); open(false); });
+  document.addEventListener("pointerdown", (e) => { if (!menu.hidden && !menu.contains(e.target) && !pick.contains(e.target)) open(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") open(false); }); });</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { MapControls } from "three/addons/controls/MapControls.js";
+{
+const $ = (s) => document.querySelector(s);
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gmaps = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q + " LaLaport BBCC Kuala Lumpur");
+
+/* Food at LaLaport BBCC. at = [x, y] in plan units (Ground-floor plan px / 4), the outlet's lot label on the mall's own floor plan.
+   Never invent hours, prices or dishes: unknown = null. Ranked by how many independent food guides recommend each place (no Google ratings). */
+const FOOD = [{"id": "yatai", "f": "G", "at": [51.05, 144.57], "name": "Yatai", "lot": "G-66", "type": "meal", "dish": "Takoyaki", "img": "yatai-takoyaki", "hours": "12pm – 10pm daily", "note": "Tsukiji-market-style street food stalls on Gourmet Street: takoyaki, okonomiyaki, robatayaki and kushiyaki skewers.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Lifestyle Asia (Newswav)", "https://newswav.com/article/lalaport-bbcc-food-guide-the-best-places-to-eat-in-kl-s-japanese-mall-A2511_PoTJ1n"], ["Trip.com", "https://sg.trip.com/moments/poi-gourmet-street-of-bbcc-138229936/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "matcha8", "f": "G", "at": [72.92, 156.68], "name": "Matcha Eight", "lot": "G-68", "type": "sweet", "dish": "Sencha Ice Cream", "img": "matcha8-sencha", "hours": "10am – 10pm daily", "note": "Japanese tea-dessert kiosk. Sencha soft serve topped with shiratama mochi and azuki; three strengths of matcha ice cream. Halal.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Hype MY", "https://hype.my/2021/256672/japanese-lalaport-bukit-bintang-city-centre/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "lalapop", "f": "G", "at": [87.08, 162.93], "name": "LaLaPop by Frozen", "lot": "G-70", "type": "sweet", "dish": "Boozy Ice Cream", "img": "lalapop-boozy", "hours": "10am – 10pm daily", "note": "Alcohol-infused ice creams such as Whisky Salted Caramel, Matcha & Sake and Frozen Margarita.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "bengong", "f": "G", "at": [93.75, 165.0], "name": "Ben Gong's Tea", "lot": "G-71", "type": "drink", "dish": "Gold Oolong Milk Tea", "img": "bengong-oolong", "hours": "11am – 11pm daily", "note": "Taiwanese tea and dessert bar: Gold Oolong milk tea, brown sugar boba milk with pudding, mango kakigori. Halal.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "dome", "f": "G", "at": [135.43, 160.0], "name": "DÔME Café", "lot": "G-54 & G-55", "type": "meal", "dish": "Chicken Pie", "img": "dome-chickenpie", "hours": "11am – 10pm daily", "note": "The Australian café chain, by the South Entrance. Chicken pie, the Dome Special Mee Curry and the Honeycomb Goldrush Espreski.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "fatfire", "f": "G", "at": [148.95, 168.32], "name": "FatFire", "lot": "G-73", "type": "meal", "dish": "Fried Calamari", "img": "fatfire-calamari", "hours": "9:30am – 11pm daily", "note": "All-American grill: Mississippi fried calamari, the Crunchy Clucker burger, mesquite lamb rack and key lime pie.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Eat Drink KL", "https://eatdrinkkl.blogspot.com/2024/10/fat-fire-giglio-bring-all-american.html"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "sakanoue", "f": "G", "at": [157.3, 166.45], "name": "Sakanoue Café", "lot": "G-74", "type": "sweet", "dish": "Matcha Kakigori", "img": "sakanoue-kakigori", "hours": "11am – 9pm daily", "note": "Kyoto-style café known for towering kakigori: Uji matcha with mochi and condensed milk, strawberry shortcake and mango passion. Halal.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Trip.com", "https://sg.trip.com/moments/poi-gourmet-street-of-bbcc-138229936/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "sugari", "f": "G", "at": [167.93, 160.82], "name": "Sugar and I", "lot": "G-76", "type": "sweet", "dish": "Bomboloni", "img": "sugari-bomboloni", "hours": "10am – 10pm daily", "note": "Bakery-café for filled bomboloni doughnuts and Japanese cream puffs. Halal.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "shabuyo", "f": "G", "at": [191.68, 171.68], "name": "Shabu-Yo", "lot": "G-78 & G-79", "type": "meal", "dish": "Shabu-shabu Buffet", "img": "shabuyo-shabu", "hours": "12pm – 10pm daily", "note": "All-you-can-eat Japanese shabu-shabu and sukiyaki hotpot.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "kafedolce", "f": "G", "at": [180.2, 174.57], "name": "Kafe Dolce", "lot": "G-80", "type": "sweet", "dish": "Belgian Waffle", "img": "kafedolce-waffle", "hours": "10am – 10pm daily", "note": "Waffles with cinnamon and brown sugar, durian waffle with coconut ice cream, and pandan kaya scones.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "osaka", "f": "G", "at": [172.93, 178.95], "name": "Osaka Kitchen", "lot": "G-81", "type": "meal", "dish": "Okonomiyaki Set", "img": "osaka-okonomiyaki", "hours": "11am – 11pm daily", "note": "Osaka comfort food on Gourmet Street, best known for its okonomiyaki sets.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Trip.com", "https://sg.trip.com/moments/poi-gourmet-street-of-bbcc-138229936/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "ikkyu", "f": "G", "at": [161.45, 184.18], "name": "Ikkyu Izakaya", "lot": "G-82", "type": "meal", "dish": "Wagyu Teppan Steak", "img": "ikkyu-teppan", "hours": "10am – 11pm daily", "note": "Izakaya with a wagyu teppan steak, nabe tonkotsu hotpot and sashimi moriawase.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Bukit Bintang Guide (LaLaport)", "https://bubiguide.com/mitsui-shopping-park-lalaport-bukit-bintang-city-centre-kl/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "mcq", "f": "G", "at": [152.07, 187.93], "name": "Mc.Qanteens Tearoom", "lot": "G-83", "type": "drink", "dish": "Hi-Tea Set", "img": "mcq-hitea", "hours": "11am – 10pm daily", "note": "Tearoom serving tiered hi-tea sets. Halal.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "hookie", "f": "G", "at": [137.5, 196.05], "name": "Hookie Dookie", "lot": "G-84 & G-85", "type": "meal", "dish": "Baby Tomahawk", "img": "hookie-tomahawk", "hours": "11:30am – 12am daily", "note": "Lounge and bar with a baby tomahawk, surf & turf, salted egg soft shell crab pasta and nasi lemak with ayam percik. Set lunches from RM15.90 (KL Foodie, 2023).", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["KL Foodie", "https://klfoodie.com/we-went-on-a-food-adventure-at-lalaport-bbcc-had-eat-all-you-can-premium-japanese-buffet-baby-tomahawk-more"], ["Lifestyle Asia (Newswav)", "https://newswav.com/article/lalaport-bbcc-food-guide-the-best-places-to-eat-in-kl-s-japanese-mall-A2511_PoTJ1n"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "eclipse", "f": "G", "at": [121.45, 194.38], "name": "Eclipse Café & Meal", "lot": "G-86 & G-87", "type": "meal", "dish": "Roast Chicken & Kerabu", "img": "eclipse-roastchicken", "hours": "11am – 10pm daily", "note": "Healthy-leaning café: roast chicken leg with ginger Thai sauce and young papaya kerabu, seared salmon with ratatouille.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Trip.com", "https://sg.trip.com/moments/poi-gourmet-street-of-bbcc-138229936/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "kwing", "f": "G", "at": [101.05, 188.95], "name": "K-Wing", "lot": "G-89 & G-90", "type": "meal", "dish": "Korean Fried Chicken", "img": "kwing-chicken", "hours": "11am – 12am daily", "note": "Korean fried chicken with kimchi fried rice, cheesy kimchi udon and spicy Shin ramyun.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "wagyurice", "f": "G", "at": [70.83, 176.45], "name": "Wagyu And Rice", "lot": "G-93", "type": "meal", "dish": "Wagyu Don", "img": "wagyurice-don", "hours": "11am – 3pm, 6pm – 10pm", "note": "Halal wagyu rice bowls: wagyu don, wagyu sukiyaki don and wagyu teriyaki don.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "giglio", "f": "G", "at": [64.17, 173.32], "name": "Giglio", "lot": "G-94", "type": "meal", "dish": "Seafood Aglio Olio", "img": "giglio-aglio", "hours": "11am – 3pm, 5pm – 10pm", "note": "Italian: aglio olio di frutti di mare, squid ink risotto, gnocchi pesto alfredo and butterfish.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Eat Drink KL", "https://eatdrinkkl.blogspot.com/2024/10/fat-fire-giglio-bring-all-american.html"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "innbar", "f": "G", "at": [56.25, 169.38], "name": "INNBar", "lot": "G-95", "type": "meal", "dish": "Crab Omelette Fried Rice", "img": "innbar-crabrice", "hours": "10:30am – 1am daily", "note": "Late-night bar-bistro: omelette crab fried rice, tom yam pork pizza and moonlight fried noodles.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "stammtisch", "f": "G", "at": [41.67, 161.05], "name": "Stammtisch Bierhaus", "lot": "G-96", "type": "meal", "dish": "Käsewurst", "img": "stammtisch-wurst", "hours": "11am – 10pm daily", "note": "German beer hall with cheese sausages and bacon-and-onion spätzle.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"]]}, {"id": "hutsake", "f": "G", "at": [31.25, 155.2], "name": "Hut Sake", "lot": "G-97", "type": "meal", "dish": "Premium Japanese Buffet", "img": "hutsake-platter", "hours": "10am – 3pm, 6pm – 10:30pm", "note": "Timed eat-all-you-can Japanese buffet: sake platters, handrolls, cheesy oysters, wagyu sando and A5 wagyu don. Lunch RM268++, dinner RM298++ (KL Foodie, 2023).", "src": [["KL Foodie", "https://klfoodie.com/we-went-on-a-food-adventure-at-lalaport-bbcc-had-eat-all-you-can-premium-japanese-buffet-baby-tomahawk-more"], ["Lifestyle Asia (Newswav)", "https://newswav.com/article/lalaport-bbcc-food-guide-the-best-places-to-eat-in-kl-s-japanese-mall-A2511_PoTJ1n"], ["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "martas", "f": "G", "at": [19.8, 151.45], "name": "Marta's Kitchen", "lot": "G-98", "type": "meal", "dish": "Iberico Pork Ribs", "img": "martas-ribs", "hours": "10am – 10pm daily", "note": "Spanish: Iberico pork ribs, squid ink paella and pulpo a la gallega.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/gourmet-street-lalaport-bbcc-restaurant-directory-menus/"], ["Bukit Bintang Guide (LaLaport)", "https://bubiguide.com/mitsui-shopping-park-lalaport-bukit-bintang-city-centre-kl/"], ["Mall lot list", "https://mitsui-shopping-park.com.my/LaLaportBBCC/Events/eventDetail?id=2143&dian_id=1"]]}, {"id": "padi", "f": "G", "at": [88.55, 57.93], "name": "Padi Malaya", "lot": "G-12B", "type": "meal", "dish": "Malay Rice Set", "img": "padi-riceset", "hours": null, "note": "Malay rice sets and grilled meats, plus pastries and coffee, on the Tuah side of the mall.", "src": [["Lifestyle Asia (Newswav)", "https://newswav.com/article/lalaport-bbcc-food-guide-the-best-places-to-eat-in-kl-s-japanese-mall-A2511_PoTJ1n"]]}, {"id": "sushiyoshi", "f": "G", "at": [33.33, 117.7], "name": "Sushi Yoshi Omakase", "lot": "G-01 & G-02", "type": "meal", "dish": "Aburi Omakase", "img": "sushiyoshi-omakase", "hours": null, "note": "Omakase counter by the West Atrium: 10-course Fuku and Kotobuki menus, and a premium Takumi menu by advance booking.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/lalaport-bbcc-japanese-korean-restaurant-directory-menus/"], ["Bukit Bintang Guide (LaLaport)", "https://bubiguide.com/mitsui-shopping-park-lalaport-bukit-bintang-city-centre-kl/"]]}, {"id": "tamaruya", "f": "LG", "at": [70.79, 101.67], "name": "Tamaruya Honten Steakhouse", "lot": "LG1-04", "type": "meal", "dish": "Wagyu Steak Set", "img": "tamaruya-steak", "hours": null, "note": "Steakhouse by the West Atrium: wagyu and Angus steak sets, and wagyu hamburg steak.", "src": [["Bukit Bintang Guide", "https://bubiguide.com/lalaport-bbcc-japanese-korean-restaurant-directory-menus/"], ["Bukit Bintang Guide (LaLaport)", "https://bubiguide.com/mitsui-shopping-park-lalaport-bukit-bintang-city-centre-kl/"]]}, {"id": "memang", "f": "LG", "at": [128.25, 57.93], "name": "Memang Meow", "lot": "LG1-FH-26A", "type": "meal", "dish": "Nasi Lemak Ayam Berempah", "img": "memang-nasilemak", "hours": null, "note": "Stall in Depachika Marche, the Japanese-style food hall. Known for nasi lemak with spiced fried chicken. Halal.", "src": [["Bukit Bintang Guide (LaLaport)", "https://bubiguide.com/mitsui-shopping-park-lalaport-bukit-bintang-city-centre-kl/"]]}];
+const RATINGS = {}; const RECS = (r) => r.src.filter((x) => x[0] !== "Mall lot list").length;
+const ORDER = ["LG", "G", "1", "2", "3", "4"], GAP = innerHeight > innerWidth ? 112 : 62, FLOOR_NAME = { LG:"Lower Ground 1", G:"Ground floor", 1:"Level 1", 2:"Level 2", 3:"Level 3", 4:"Level 4" }, TAG = { LG:"LG", G:"G", 1:"L1", 2:"L2", 3:"L3", 4:"L4" };
+const fy = (f) => ORDER.indexOf(f) * GAP;
+$("#count").textContent = `${FOOD.length} local favourites · 6 floors`;
+
+/* ---------- renderer ---------- */
+const stage = $("#stage");
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#F5EEDF");
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 3000);
+const controls = new MapControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .09; controls.screenSpacePanning = true;
+controls.minDistance = 35; controls.maxDistance = 1700; controls.minPolarAngle = .15; controls.maxPolarAngle = 1.3;
+controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+scene.add(new THREE.HemisphereLight("#fffaf0", "#d9c7aa", 1.6));
+const sun = new THREE.DirectionalLight("#fff3df", 2.0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left:-150, right:150, top:140, bottom:-140, near:10, far:700 });
+sun.shadow.bias = -.0006; sun.shadow.normalBias = .4;
+scene.add(sun, sun.target);
+
+const W = (p) => [p[0] - 112, p[1] - 100];
+const shapeOf = (pts) => new THREE.Shape(pts.map(p => { const [x, z] = W(p); return new THREE.Vector2(x, -z); }));
+const area = (pts) => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
+const norm = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+function inset(pts, d) { const s = area(pts) > 0 ? 1 : -1, n = pts.length, out = [];
+  for (let i = 0; i < n; i++) { const a = pts[(i - 1 + n) % n], b = pts[i], c = pts[(i + 1) % n];
+    const e1 = norm([b[0] - a[0], b[1] - a[1]]), e2 = norm([c[0] - b[0], c[1] - b[1]]);
+    const n1 = [-e1[1] * s, e1[0] * s], n2 = [-e2[1] * s, e2[0] * s], m = norm([n1[0] + n2[0], n1[1] + n2[1]]);
+    const cos = Math.max(.35, m[0] * n1[0] + m[1] * n1[1]); out.push([b[0] + m[0] * d / cos, b[1] + m[1] * d / cos]); }
+  return out; }
+const bbox = (pts) => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return { x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys) }; };
+const PASTEL = ["#F3C9A8","#A9D7C6","#F6E2A8","#BFD4EE","#F2B9B1","#CFE4B6","#E3CDEB","#F7D8BF","#B9DDE0","#F0CFDA"];
+const shade = (hex, f) => { const c = new THREE.Color(hex); c.offsetHSL(0, -.05, -f); return c; };
+const FLOORMATS = { LG:[], G:[], 1:[], 2:[], 3:[], 4:[] }, FLOORMESH = { LG:[], G:[], 1:[], 2:[], 3:[], 4:[] };
+const mat = (f, c, o = {}) => { const m = new THREE.MeshStandardMaterial({ color:c, roughness:.92, ...o }); FLOORMATS[f].push(m); return m; };
+const add = (f, m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; m.userData.cast = cast; FLOORMESH[f].push(m); scene.add(m); return m; };
+
+function roofTex(pts, fill, name, code, food) {
+  const b = bbox(pts), w = b.x1 - b.x0, h = b.y1 - b.y0, k = Math.min(12, 800 / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.max(4, Math.ceil(w * k)); c.height = Math.max(4, Math.ceil(h * k));
+  const g = c.getContext("2d"); g.fillStyle = fill; g.fillRect(0, 0, c.width, c.height);
+  g.save(); g.beginPath(); pts.forEach((p, i) => { const x = (p[0] - b.x0) * k, y = (p[1] - b.y0) * k; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath();
+  g.lineWidth = k * .5; g.strokeStyle = "rgba(255,255,255,.55)"; g.stroke(); g.clip();
+  if (food) { g.fillStyle = "rgba(255,255,255,.22)"; for (let x = -c.height; x < c.width; x += k * 2.4) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + k * 1.2, 0); g.lineTo(x + k * 1.2 + c.height, c.height); g.lineTo(x + c.height, c.height); g.fill(); } }
+  if (name) {
+    const vertical = h > w * 1.45; g.translate(c.width / 2, c.height / 2); if (vertical) g.rotate(-Math.PI / 2);
+    const span = (vertical ? h : w) * k * .86, room = (vertical ? w : h) * k; let fs = Math.min(room * .3, k * 2.6);
+    const font = (s, wgt = 700) => `${wgt} ${s}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;
+    g.font = font(fs); const tw = g.measureText(name).width; if (tw > span) { fs *= span / tw; g.font = font(fs); }
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "rgba(48,34,22,.78)";
+    const showCode = code && fs > k * .9 && room > k * 3.2; g.fillText(name, 0, showCode ? -fs * .3 : 0);
+    if (showCode) { g.font = font(fs * .55, 600); g.fillStyle = "rgba(48,34,22,.5)"; g.fillText(code, 0, fs * .62); }
+  }
+  g.restore(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function fixCapUV(geo, wx0, wz0, w, h) { const uv = geo.attributes.uv, pos = geo.attributes.position, nrm = geo.attributes.normal;
+  for (let i = 0; i < uv.count; i++) { if (Math.abs(nrm.getY(i)) < .9) continue; uv.setXY(i, (pos.getX(i) - wx0) / w, 1 - (pos.getZ(i) - wz0) / h); } uv.needsUpdate = true; }
+function extrude(pts, h, bevel = .18) { const g = new THREE.ExtrudeGeometry(shapeOf(pts), { depth:h, bevelEnabled:true, bevelSize:bevel, bevelThickness:bevel, bevelSegments:1 }); g.rotateX(-Math.PI / 2); return g; }
+const winTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
+  g.fillStyle = "#AFC0CE"; g.fillRect(0, 0, 64, 64); g.fillStyle = "#7f97ab"; for (let y = 6; y < 64; y += 16) for (let x = 4; x < 64; x += 12) g.fillRect(x, y, 8, 9);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(.12, .12); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const ringTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  g.fillStyle = "#F6F1E8"; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill(); g.setLineDash([10, 9]); g.lineWidth = 4; g.strokeStyle = "#b9946a"; g.beginPath(); g.arc(128, 128, 96, 0, 7); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const parkTex = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 128; const g = c.getContext("2d");
+  g.fillStyle = "#B9BCBF"; g.fillRect(0, 0, 512, 128); g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 3; for (let x = 8; x < 512; x += 22) { g.beginPath(); g.moveTo(x, 6); g.lineTo(x, 40); g.moveTo(x, 88); g.lineTo(x, 122); g.stroke(); }
+  g.fillStyle = "#3b3b3d"; g.fillRect(220, 46, 36, 36); g.fillStyle = "#fff"; g.font = "800 30px Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("P", 238, 65);
+  g.fillStyle = "#3b3b3d"; g.font = "700 18px Arial"; g.textAlign = "left"; g.fillText("Upper Level parking", 264, 65);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+
+const LMS = [];
+function lm(f, html, cls, p, y, style) { const e = document.createElement("div"); e.className = "lm " + (cls || ""); if (style) e.style.cssText = style; e.innerHTML = html; $(cls === "flr" ? "#flrLayer" : "#lmLayer").appendChild(e);
+  const [x, z] = W(p); const l = { f, el:e, v:new THREE.Vector3(x, fy(f) + y, z), cls }; LMS.push(l); return l; }
+
+const COURTCOL = { A:"#3d7a6a", F:"#1E6BB8", D:"#C2410C" };
+function buildFloor(f, F) {
+  const y0 = fy(f), byId = Object.fromEntries(FOOD.map((r) => [r.id, r]));
+  { const g = new THREE.ExtrudeGeometry(shapeOf(F.floor), { depth:3, bevelEnabled:true, bevelSize:.6, bevelThickness:.6, bevelSegments:2 }); g.rotateX(-Math.PI / 2); g.translate(0, y0 - 3, 0);
+    add(f, new THREE.Mesh(g, [mat(f, f === "4" ? "#E8EEDC" : "#EEE7DC", { roughness:.85 }), mat(f, "#E3D2B6")]), false); }
+  for (const p of F.walks) { const g = extrude(inset(p, .2), .25, .1); g.translate(0, y0, 0); add(f, new THREE.Mesh(g, [mat(f, "#CFE6F5", { roughness:.3 }), mat(f, "#B5D3EA")]), false); }
+  for (const [i, u] of F.units.entries()) {
+    const food = !!u.food, b0 = bbox(u.p), big = (b0.x1 - b0.x0) * (b0.y1 - b0.y0) > 700;
+    const h = u.k === "garden" ? .9 : food ? (big ? 1.4 : 4.6) : big ? 6 : 3 + ((i * 37) % 9) / 10;
+    const pts = inset(u.p, .3), b = bbox(pts), [wx0, wz0] = W([b.x0, b.y0]);
+    const col = u.k === "garden" ? "#BFDDA8" : food ? "#FFC79C" : u.k === "blue" ? "#CFE3F2" : PASTEL[(i * 7 + f.charCodeAt(0)) % PASTEL.length];
+    const name = food && !big ? u.food.map((id) => byId[id] && byId[id].name).filter(Boolean).join(" · ") : "";
+    const code = food && !big ? u.food.map((id) => byId[id] && byId[id].lot).filter(Boolean)[0] : "";
+    const g = extrude(pts, h); fixCapUV(g, wx0, wz0, b.x1 - b.x0, b.y1 - b.y0); g.translate(0, y0, 0);
+    const top = new THREE.MeshStandardMaterial({ map:roofTex(pts, col, name, code, food), roughness:.9 }); FLOORMATS[f].push(top);
+    add(f, new THREE.Mesh(g, [top, mat(f, shade(col, .1))]));
+  }
+  for (const p of F.greys) { const g = extrude(inset(p, .3), 5, .2); g.translate(0, y0, 0); add(f, new THREE.Mesh(g, [mat(f, "#D7DADD"), mat(f, "#C4C8CC")])); }
+  for (const [k, [x, z]] of Object.entries(F.atria)) { const [wx, wz] = W([x, z]); const m = new THREE.MeshStandardMaterial({ map:ringTex, transparent:true, roughness:.8 }); FLOORMATS[f].push(m);
+    const d = new THREE.Mesh(new THREE.CircleGeometry(7.5, 48), m); d.rotation.x = -Math.PI / 2; d.position.set(wx, y0 + .05, wz); add(f, d, false);
+    lm(f, k, "court", [x, z], .3, `background:${COURTCOL[k]}`); }
+  for (const [t, p, c] of F.labels) lm(f, esc(t), c, p, c === "ent" ? 0 : 6);
+  const tag = lm(f, `${TAG[f]}<small>${FLOOR_NAME[f]}</small>`, "flr", innerHeight > innerWidth ? [190, 196] : [236, 190], 0); { const [ax, az] = W([238, 110]); tag.vAll = new THREE.Vector3(ax, fy(f) + 2, az); } tag.el.addEventListener("click", () => focusFloor(f));
+}
+
+/* ---------- pins ---------- */
+for (const r of FOOD) {
+  const [x, z] = W(r.at); r.v = new THREE.Vector3(x, fy(r.f) + 4.9, z);
+  const el = document.createElement("button"); el.className = "pin"; el.type = "button"; el.setAttribute("aria-label", `${r.name}, ${r.dish}, ${FLOOR_NAME[r.f]}${RATINGS[r.id] ? `, ${RATINGS[r.id][0].toFixed(1)}/5` : ""}`);
+  el.innerHTML = `<div class="pin-head" style="animation-delay:-${(r.id.length % 7) * .5}s"><div class="pin-art"><img src="dishes/${esc(r.img)}.webp" alt=""></div><div class="ticket"><span><b>${esc(r.dish)}</b><i>${esc(r.name)}${RATINGS[r.id] ? ` <em>★ ${RATINGS[r.id][0].toFixed(1)}</em>` : ""}</i></span></div></div><div class="stem"><span class="anchor"></span></div>`;
+  el.addEventListener("click", (e) => { e.stopPropagation(); select(r); });
+  $("#pinLayer").appendChild(el); r.el = el;
+}
+
+/* ---------- filters ---------- */
+const FILTERS = [["all", "All food"], ["meal", "Meals"], ["drink", "Drinks"], ["sweet", "Desserts"]];
+let filter = "all", floor = "all", selected = null;
+$("#chips").innerHTML = FILTERS.map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${k === "all"}">${t}</button>`).join("");
+$("#chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.k;
+  for (const c of document.querySelectorAll(".chip")) c.setAttribute("aria-pressed", String(c === b)); });
+const visible = (r) => (filter === "all" || r.type === filter) && (floor === "all" || r.f === floor);
+$("#lift").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; b.dataset.f === "all" ? showAll(true) : focusFloor(b.dataset.f); });
+
+/* ---------- floors: fade the others ---------- */
+let fade = { LG:1, G:1, 1:1, 2:1, 3:1, 4:1 }, fadeTo = { LG:1, G:1, 1:1, 2:1, 3:1, 4:1 };
+function applyFade() {
+  for (const f of ORDER) { const o = fade[f];
+    for (const m of FLOORMATS[f]) { const t = o < .999; m.transparent = t || m.map === ringTex; m.opacity = o; m.depthWrite = o > .5; m.needsUpdate = true; }
+    for (const m of FLOORMESH[f]) { m.visible = o > .02; m.castShadow = m.userData.cast && o > .9 && (floor !== "all" || f === "G"); } }
+}
+function setFloorUI() { document.body.classList.toggle("allv", floor === "all"); for (const b of document.querySelectorAll("#lift button")) b.setAttribute("aria-pressed", String(b.dataset.f === floor)); }
+function focusFloor(f, keepSheet) {
+  floor = f; setFloorUI(); for (const g of ORDER) fadeTo[g] = g === f ? 1 : .1;
+  if (!keepSheet) close();
+  sun.position.set(-90, fy(f) + 160, 110); sun.target.position.set(0, fy(f), 0);
+  const portrait = innerHeight > innerWidth, wantW = portrait ? 135 : 300;
+  flyTo(new THREE.Vector3(portrait ? 8 : 0, fy(f), portrait ? 6 : 4), distFor(wantW), .82);
+}
+function showAll(animate) {
+  floor = "all"; setFloorUI(); for (const g of ORDER) fadeTo[g] = 1; close();
+  sun.position.set(-60, 360, 80); sun.target.position.set(0, 0, 0);
+  const portrait = innerHeight > innerWidth;
+  flyTo(new THREE.Vector3(portrait ? 6 : 0, GAP * (ORDER.length - 1) / 2 + (portrait ? 0 : 6), portrait ? 8 : 0), distFor(portrait ? 285 : 330) * (portrait ? 1.55 : 1.3), portrait ? .92 : 1.02, !animate);
+}
+function distFor(wantW) { if (!isFinite(camera.aspect) || camera.aspect <= 0) camera.aspect = innerWidth / Math.max(1, innerHeight); const hfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect); return Math.min(controls.maxDistance, (wantW / 2) / Math.tan(hfov / 2) * 1.05); }
+
+/* ---------- sheet ---------- */
+const sheet = $("#sheet");
+function select(r) {
+  if (floor !== r.f) focusFloor(r.f, true);
+  selected = r; for (const g of FOOD) g.el.classList.toggle("is-selected", g === r);
+  sheet.innerHTML = `<button class="close" id="closeSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="sheet-main"><div class="thumb"><img src="dishes/${esc(r.img)}.webp" alt=""></div><div>
+  <h2>${esc(r.name)}</h2><p class="rating">Recommended by ${RECS(r)} ${RECS(r) === 1 ? "guide" : "guides"}</p><p class="dish">${esc(r.dish)}</p>
+  <p class="meta">${FLOOR_NAME[r.f]} · ${esc(r.lot)}<br>${r.hours ? esc(r.hours) : "Hours not confirmed online"}</p></div></div>
+  <p class="note">${esc(r.note)}</p>
+  <div class="actions"><a class="btn primary" href="${esc(gmaps(r.name))}" target="_blank" rel="noopener">Google Maps</a><button class="btn ghost" id="flyTo">Show on map</button></div>
+  <p class="src">Sources: ${r.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`;
+  sheet.hidden = false; $("#closeSheet").onclick = close; $("#flyTo").onclick = () => flyTo(new THREE.Vector3(r.v.x, fy(r.f), r.v.z + 8), 70, .82);
+  flyTo(new THREE.Vector3(r.v.x, fy(r.f), r.v.z + (innerWidth < 700 ? 10 : 0)), 110, .82);
+}
+function close() { sheet.hidden = true; selected = null; for (const g of FOOD) g.el.classList.remove("is-selected"); }
+
+
+/* ---------- Most recommended: by how many independent food guides list each place ---------- */
+{ const tb = $("#topBtn"), ts = $("#topSheet"); let tab = "best", info = false;
+  document.addEventListener("click", (e) => { if (e.target.closest(".mitem") && !ts.hidden) try { sessionStorage.setItem("jm-top", "best"); } catch (x) {} }, true);
+  const XI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const shut = () => { ts.hidden = true; };
+  const paint = () => {
+    let L = FOOD.map((r) => ({ r, n: RECS(r) }));
+    if (tab === "best") L.sort((a, b) => b.n - a.n || ORDER.indexOf(a.r.f) - ORDER.indexOf(b.r.f));
+    else { const f = floor === "all" ? null : floor; if (f) L = L.filter((x) => x.r.f === f); L.sort((a, b) => ORDER.indexOf(a.r.f) - ORDER.indexOf(b.r.f) || b.n - a.n); }
+    const fl = floor === "all" ? "By floor" : "This floor (" + TAG[floor] + ")";
+    ts.innerHTML = `<button class="grab" aria-label="Close"></button>
+      <div class="ts-head"><div class="ts-cup" aria-hidden="true">🏆</div><div><h2>Most Recommended in LaLaport</h2><p>By how many food guides list them</p></div>
+        <div class="ts-btns"><button class="ts-i" aria-label="About this list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 11v6M12 7.2v.1"/></svg></button><button class="ts-x" aria-label="Close">${XI}</button></div></div>
+      ${info ? `<p class="ts-info">Counts the independent food guides, blogs and travel sites that recommend each place (linked on its card). The mall's own lot list isn't counted. No Google ratings are used.</p>` : ""}
+      <div class="ts-tabs"><button data-t="best" aria-pressed="${tab === "best"}">⭐ Most Recommended</button><button data-t="floor" aria-pressed="${tab === "floor"}">🛗 ${fl}</button></div>
+      <ol class="ts-list">${L.map((x, i) => `<li><button data-id="${esc(x.r.id)}"><span class="ts-rank ${tab !== "floor" && i < 3 ? "r" + (i + 1) : ""}">${tab === "floor" ? TAG[x.r.f] : i + 1}</span><img src="dishes/${esc(x.r.img)}.webp" alt="" loading="lazy"><span class="ts-txt"><b>${esc(x.r.dish)}</b><i>${esc(x.r.name)} · ${TAG[x.r.f]}</i></span><span class="ts-rate">${x.n}<small>${x.n === 1 ? "guide" : "guides"}</small></span></button></li>`).join("")}</ol>`;
+    ts.querySelector(".grab").onclick = shut; ts.querySelector(".ts-x").onclick = shut; ts.querySelector(".ts-i").onclick = () => { info = !info; paint(); };
+    for (const b of ts.querySelectorAll(".ts-tabs button")) b.onclick = () => { tab = b.dataset.t; paint(); };
+    for (const b of ts.querySelectorAll(".ts-list button")) b.onclick = () => { shut(); select(FOOD.find((r) => r.id === b.dataset.id)); };
+  };
+  tb.onclick = () => { if (!ts.hidden) return shut(); close(); paint(); ts.hidden = false; };
+}
+/* ---------- camera moves ---------- */
+let fly = null;
+function flyTo(tgt, dist, tilt, now) {
+  const az = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z) || 0;
+  const dir = new THREE.Vector3(Math.sin(az) * Math.sin(tilt), Math.cos(tilt), Math.cos(az) * Math.sin(tilt));
+  const pos = tgt.clone().add(dir.multiplyScalar(dist));
+  if (now) { camera.position.copy(pos); controls.target.copy(tgt); fly = null; return; }
+  fly = { t:0, fromT:controls.target.clone(), toT:tgt, fromP:camera.position.clone(), toP:pos };
+}
+function zoom(k) { const d = camera.position.clone().sub(controls.target); d.setLength(THREE.MathUtils.clamp(d.length() * k, controls.minDistance, controls.maxDistance)); fly = { t:0, fromT:controls.target.clone(), toT:controls.target.clone(), fromP:camera.position.clone(), toP:controls.target.clone().add(d) }; }
+function spin() { const d = camera.position.clone().sub(controls.target); d.applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4); fly = { t:0, fromT:controls.target.clone(), toT:controls.target.clone(), fromP:camera.position.clone(), toP:controls.target.clone().add(d) }; }
+$("#zin").onclick = () => zoom(.7); $("#zout").onclick = () => zoom(1.4); $("#spin").onclick = spin; $("#home").onclick = () => floor === "all" ? showAll(true) : focusFloor(floor);
+renderer.domElement.addEventListener("pointerdown", () => { fly = null; });
+let ready = false, userMoved = false; // the page can open in a tiny or 0-tall frame inside an app; re-frame once it gets its real size, unless the user has already moved the camera
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || h < 120) return; const a0 = camera.aspect; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (ready && !userMoved && Math.abs(camera.aspect - a0) / a0 > .05) { floor === "all" ? showAll(false) : focusFloor(floor, true); if (fly) { camera.position.copy(fly.toP); controls.target.copy(fly.toT); fly = null; } } }
+controls.addEventListener("start", () => (userMoved = true));
+new ResizeObserver(resize).observe(stage); resize();
+
+/* ---------- loop ---------- */
+const v = new THREE.Vector3(), ease = (t) => 1 - Math.pow(1 - t, 3);
+function place(el, vec, w, h, extra = "") { v.copy(vec).project(camera); if (v.z > 1 || v.z < -1) { el.style.visibility = "hidden"; return null; }
+  el.style.visibility = ""; const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)${extra}`; return [x, y]; }
+function frame() {
+  if (fly) { fly.t = Math.min(1, fly.t + .045); const e = ease(fly.t); controls.target.lerpVectors(fly.fromT, fly.toT, e); camera.position.lerpVectors(fly.fromP, fly.toP, e); if (fly.t >= 1) fly = null; }
+  let moved = false; for (const f of ORDER) { const d = fadeTo[f] - fade[f]; if (Math.abs(d) > .002) { fade[f] += d * .18; moved = true; } else if (fade[f] !== fadeTo[f]) { fade[f] = fadeTo[f]; moved = true; } }
+  if (moved) applyFade();
+  controls.update(); renderer.render(scene, camera);
+  const w = stage.clientWidth, h = stage.clientHeight, dist = camera.position.distanceTo(controls.target);
+  const t = THREE.MathUtils.clamp((dist - 60) / 380, 0, 1), s = Math.round(THREE.MathUtils.lerp(78, floor === "all" && w < 600 ? 27 : 40, t));
+  for (const r of FOOD) {
+    const show = visible(r); r.el.hidden = !show; if (!show) continue;
+    r.el.style.setProperty("--s", s + "px"); r.el.style.setProperty("--stem", Math.round(THREE.MathUtils.lerp(22, 8, t)) + "px");
+    r.el.classList.toggle("small", (dist > 520 || floor === "all") && r !== selected);
+    const p = place(r.el, r.v, w, h, " translateY(7px)"); if (p) r.el.style.zIndex = Math.round(p[1]);
+  }
+  for (const l of LMS) { const on = floor === "all" ? (l.cls === "flr" || l.cls === "lmk") : l.f === floor; l.el.style.opacity = on ? 1 : 0; if (on) place(l.el, floor === "all" && l.vAll ? l.vAll : l.v, w, h, l.cls === "court" ? " translateY(50%)" : l.cls === "flr" ? (floor === "all" ? " translate(calc(50% + 2px),50%)" : " translate(-40%,10%)") : ""); }
+  requestAnimationFrame(frame);
+}
+
+(async () => {
+  try {
+    const F = await (await fetch("floors.json")).json();
+    for (const f of ORDER) buildFloor(f, F[f]);
+    applyFade();
+    const want = (location.hash || "").slice(1).toUpperCase();
+    showAll(false); if (ORDER.includes(want)) focusFloor(want);
+    $("#loading").remove(); ready = true; frame();
+    if (/^#top$/i.test(location.hash)) { $("#topBtn").click(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } // arrived with the Top Rated list open on another area
+  } catch (e) { console.error(e); $("#loading").textContent = "The mall couldn't load: " + e.message; }
+})();
+}
+</script>
+</body>
+</html>

@@ -194,7 +194,7 @@ body:has(#mapMenu:not([hidden])) .topsheet{visibility:hidden} /* hide the Top Ra
 .hcard .hmascot{position:absolute;z-index:2;width:auto;filter:drop-shadow(0 6px 10px rgba(40,20,20,.20));pointer-events:none}
 .hcard[data-id=permas] .hmascot,.hcard[data-id=permasjb] .hmascot{right:-4%;bottom:-6%;height:100%}
 .hcard[data-id=ksl] .hmascot{right:-2px;bottom:-2px;height:96%}
-.hcard[data-id=pelangi] .hmascot{right:-3%;bottom:-8%;height:98%}.hcard[data-id=southkey] .hmascot{right:-1%;bottom:-4%;height:104%}.hcard[data-id=molek] .hmascot{right:1%;bottom:-6%;height:104%}.hcard[data-id=oldtown] .hmascot{right:0;bottom:-4%;height:100%}.hcard[data-id=austin] .hmascot{right:0;bottom:-4%;height:100%}.hcard[data-id=setia] .hmascot{display:none}.hcard[data-id=sentosa] .hmascot{display:none}.hcard[data-id=bintang] .hmascot{display:none}
+.hcard[data-id=pelangi] .hmascot{right:-3%;bottom:-8%;height:98%}.hcard[data-id=southkey] .hmascot{right:-1%;bottom:-4%;height:104%}.hcard[data-id=molek] .hmascot{right:1%;bottom:-6%;height:104%}.hcard[data-id=oldtown] .hmascot{right:0;bottom:-4%;height:100%}.hcard[data-id=austin] .hmascot{right:0;bottom:-4%;height:100%}.hcard[data-id=setia] .hmascot{display:none}.hcard[data-id=sentosa] .hmascot{display:none}.hcard[data-id=bintang] .hmascot{display:none}.hcard[data-id=lalaport] .hmascot{display:none}.hcard[data-id=lalaport]{background:#dbe6f7;--wash:rgba(219,230,247,.96)}.mitem[data-extra=lalaport]{--tint:#dbe6f7}
 .hcard .htext{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:0 0 0 22px;width:58%;user-select:text;-webkit-user-select:text}
 .hcard h3{margin:0;font:500 31px/1.06 var(--sf);letter-spacing:-.03em;color:#26221f}
 .hcard .hcount{display:flex;align-items:center;gap:7px;margin:12px 0 16px;font:400 15.5px/1.2 var(--sf);color:#3d3a37;letter-spacing:-.01em;white-space:nowrap}
@@ -324,7 +324,7 @@ const MAPS = {
     data: () => window.BINTANG },
 };
 // maps that live in their own page (indoor malls): shown on the level select and in the map menu, opened by link
-const EXTRA_MAPS = [{ id: "southkey", title: "Mid Valley Southkey", html: "Mid Valley<br>Southkey", sub: "Mall · LG to 3M", href: "southkey/index.html", count: 38 }];
+const EXTRA_MAPS = [{ id: "southkey", title: "Mid Valley Southkey", html: "Mid Valley<br>Southkey", sub: "Mall · LG to 3M", href: "southkey/index.html", count: 38 }, { id: "lalaport", title: "LaLaport BBCC", html: "LaLaport<br>BBCC", sub: "KL mall · LG to L4", href: "lalaport/index.html", count: 26 }];
 const qs = new URLSearchParams(location.search);
 function choose(id) {
   const u = new URLSearchParams(location.search); u.set("map", id);
@@ -2681,6 +2681,7 @@ const hashPick = () => { const h = decodeURIComponent(location.hash.slice(1)); c
 let PENDING = hashPick();
 const hashMap = () => { const h = decodeURIComponent(location.hash.slice(1)); return MAPS[h] ? h : null; };
 if (location.hash === "#southkey") location.replace("southkey/index.html");
+if (location.hash === "#lalaport") location.replace("lalaport/index.html");
 { const m0 = PENDING ? PENDING.m : hashMap() || qs.get("map"); if (location.hash === "#maps") showPicker(); else if (m0 && MAPS[m0]) choose(m0); else showPicker(); }
 // switching map or going home = set the hash and reload (only a plain #name survives inside claude.ai)
 addEventListener("hashchange", () => { const p = hashPick(), cur = window.__pj && window.__pj.mapId;
